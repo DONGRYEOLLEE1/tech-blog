@@ -31,5 +31,8 @@
   },
   "searchswarm": {
     "k-browsecomp": "두 연구 모두 BrowseComp을 평가에 포함하므로, deep research 에이전트의 평가 설정과 한국어 웹 브라우징 벤치마크를 비교해 볼 수 있습니다."
+  },
+  "speculative-decoding-paper": {
+    "dflash": "두 글 모두 초안 토큰을 만들고 target model이 병렬로 검증하는 speculative decoding을 다루며, DFlash는 초안까지 diffusion으로 한 번에 만드는 방식을 설명합니다."
   }
 }

@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "9582b56a5b9f91b92a2372d4509b18d42195c7a2a59d6fb4832644356417a335",
+    "inputHash": "825af6ac5375aeb4944a6e93506529e6aacadc13efe3295a40a02a5b5969f4ee",
     "status": "verified",
     "candidates": [
       {
@@ -160,6 +160,19 @@
         ]
       },
       {
+        "id": "emoticon-reranker",
+        "sourceBlocks": [
+          "[\"querying-the-dataset-using-dense-retrieval\",1]",
+          "[\"dense-retrieval\",3]",
+          "[\"chunking-the-articles\",11]"
+        ],
+        "targetBlocks": [
+          "[\"reranker\",1]",
+          "[\"tldr\",3]",
+          "[\"references\",4]"
+        ]
+      },
+      {
         "id": "few-shot-nlp",
         "sourceBlocks": [
           "[\"dense-retrieval\",3]",
@@ -223,26 +236,13 @@
           "[\"few-shot-learning이-뭘까\",1]",
           "[null,2]"
         ]
-      },
-      {
-        "id": "qlora",
-        "sourceBlocks": [
-          "[\"dense-retrieval\",3]",
-          "[\"querying-the-dataset-using-dense-retrieval\",2]",
-          "[\"chunking-the-articles\",1]"
-        ],
-        "targetBlocks": [
-          "[\"background\",1]",
-          "[\"introduction\",1]",
-          "[\"qlora-vs-standard-finetuning\",4]"
-        ]
       }
     ],
     "recommendations": [
       {
         "id": "semantic-search",
         "relation": "related_method",
-        "reason": "Dense Retrieval이 임베딩으로 유사 문서를 찾는 원리와 텍스트 조각 간 벡터 유사성을 함께 살펴볼 수 있습니다.",
+        "reason": "Dense Retrieval이 임베딩 벡터로 유사 문서를 찾는 원리와 벡터 유사도로 최적 문서를 고르는 방법을 함께 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "dense-retrieval",
           "blockId": "[\"querying-the-dataset-using-dense-retrieval\",1]",
@@ -252,16 +252,16 @@
         },
         "targetEvidence": {
           "articleId": "semantic-search",
-          "blockId": "[\"how-to-search-using-text-embedding\",1]",
-          "anchor": "how-to-search-using-text-embedding",
-          "quote": "임베딩은 각 문장에 숫자 목록인 벡터를 할당하는 방식입니다. Embedding의 가장 중요한 요소는 바로 텍스트 조각에 더 비슷한 vetor를 할당하는 것입니다. 예를들어 \"Hello, how are you?\" 문장과 \"Hi, what's up?\" 문장을 매우 유사한 수의 리스트 데이터가 할당될 것인데 반해, \"Tomorrow is Friday\" 문장과는 이전 문장과 다르게 꽤 다른 수의 리스트 데이터가 할당될 것입니다.",
-          "hash": "01d74c7cd003fae5b5348d8f7d0d1c57c1086fbe52d87c425f1661db9de991b8"
+          "blockId": "[\"using-similarity-to-find-the-best-document\",3]",
+          "anchor": "using-similarity-to-find-the-best-document",
+          "quote": "2개의 매우 유사한 텍스트 조각 사이의 유사도는 높은 수치이다.",
+          "hash": "587ff02488eb9f554085752a5b168d035a4443d9d60e8f171f865be01821f74f"
         }
       },
       {
         "id": "reranking",
         "relation": "related_method",
-        "reason": "Dense Retrieval과 함께 언급된 Reranking이 쿼리와 문서의 관련성을 점수화해 검색 결과를 정렬하는 방식을 배울 수 있습니다.",
+        "reason": "Dense Retrieval의 의미 기반 검색과 함께, 후보 문서의 관련도 점수를 매겨 순서를 다시 정하는 Reranking의 역할을 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "dense-retrieval",
           "blockId": "[\"dense-retrieval\",3]",
@@ -280,7 +280,7 @@
       {
         "id": "related-articles-graph",
         "relation": "application_example",
-        "reason": "문단별 임베딩으로 유사한 문서를 찾는 개념이 글의 블록 임베딩 비교 파이프라인에 어떻게 쓰이는지 알 수 있습니다.",
+        "reason": "문단을 임베딩해 검색하는 개념이 블록 단위 임베딩과 유사도 매칭을 이용한 글 연결에 어떻게 적용되는지 볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "dense-retrieval",
           "blockId": "[\"chunking-the-articles\",1]",
@@ -299,7 +299,7 @@
       {
         "id": "agent-memory-recall",
         "relation": "application_example",
-        "reason": "임베딩이 비슷한 텍스트를 가까운 벡터로 표현하는 원리가 기억 회상에서 문자 기반 점수와 결합되는 사례를 볼 수 있습니다.",
+        "reason": "임베딩으로 유사 문서를 찾는 Dense Retrieval과 달리, 기억 회상에서 임베딩 점수와 문자 겹침을 결합해 관련 기억을 고르는 사례를 볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "dense-retrieval",
           "blockId": "[\"querying-the-dataset-using-dense-retrieval\",1]",

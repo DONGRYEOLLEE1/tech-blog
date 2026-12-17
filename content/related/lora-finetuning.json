@@ -61,20 +61,20 @@
     "review": []
   },
   "entry": {
-    "inputHash": "4dfd08e388ae9be85b882b6630164d5cbdf1ff9c6d5cc248f3d684ecae72bbb7",
+    "inputHash": "dd00b489a3da5fb3957a340defe56e0f367a185f953830586ac8ca27038f1023",
     "status": "verified",
     "candidates": [
       {
-        "id": "polyglot-training-troubleshooting",
+        "id": "emoticon-reranker",
         "sourceBlocks": [
           "[\"dataset\",2]",
-          "[\"training\",1]",
+          "[\"model\",3]",
           "[\"envs\",7]"
         ],
         "targetBlocks": [
-          "[\"solution\",10]",
-          "[\"envs\",4]",
-          "[\"prob\",2]"
+          "[\"graded-labels\",1]",
+          "[\"training\",6]",
+          "[\"references\",5]"
         ]
       },
       {
@@ -104,16 +104,16 @@
         ]
       },
       {
-        "id": "developing-daily-05",
+        "id": "polyglot-training-troubleshooting",
         "sourceBlocks": [
           "[\"dataset\",2]",
           "[\"training\",1]",
           "[\"envs\",7]"
         ],
         "targetBlocks": [
-          "[\"data-processing\",1]",
-          "[\"sehongt5-large-questiongeneration\",2]",
-          "[\"question-generation-영어\",1]"
+          "[\"solution\",10]",
+          "[\"envs\",4]",
+          "[\"prob\",2]"
         ]
       },
       {
@@ -143,16 +143,16 @@
         ]
       },
       {
-        "id": "lora",
+        "id": "developing-daily-05",
         "sourceBlocks": [
-          "[\"model\",3]",
+          "[\"dataset\",2]",
           "[\"training\",1]",
           "[\"envs\",7]"
         ],
         "targetBlocks": [
-          "[\"introduction\",1]",
-          "[\"introduction\",2]",
-          "[\"introduction\",3]"
+          "[\"data-processing\",1]",
+          "[\"sehongt5-large-questiongeneration\",2]",
+          "[\"question-generation-영어\",1]"
         ]
       },
       {
@@ -169,16 +169,16 @@
         ]
       },
       {
-        "id": "regex-preprocessing",
+        "id": "lora",
         "sourceBlocks": [
-          "[\"dataset\",2]",
-          "[\"envs\",2]",
-          "[\"model\",2]"
+          "[\"model\",3]",
+          "[\"training\",1]",
+          "[\"envs\",7]"
         ],
         "targetBlocks": [
-          "[\"solution\",1]",
-          "[\"problem\",4]",
-          "[\"problem\",1]"
+          "[\"introduction\",1]",
+          "[\"introduction\",2]",
+          "[\"introduction\",3]"
         ]
       },
       {
@@ -208,16 +208,16 @@
         ]
       },
       {
-        "id": "eda",
+        "id": "regex-preprocessing",
         "sourceBlocks": [
           "[\"dataset\",2]",
-          "[\"envs\",1]",
-          "[\"training\",1]"
+          "[\"envs\",2]",
+          "[\"model\",2]"
         ],
         "targetBlocks": [
-          "[\"introduction\",3]",
-          "[\"training-set-sizing\",1]",
-          "[\"benchmark-dataset\",2]"
+          "[\"solution\",1]",
+          "[\"problem\",4]",
+          "[\"problem\",1]"
         ]
       },
       {
@@ -262,34 +262,15 @@
     ],
     "recommendations": [
       {
-        "id": "polyglot-lora-troubleshooting",
-        "relation": "related_method",
-        "reason": "Polyglot-ko에 query_key_value를 대상으로 LoRA를 적용하는 설정과 adapter 파일 용량 문제를 함께 살펴볼 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "lora-finetuning",
-          "blockId": "[\"training\",1]",
-          "anchor": "training",
-          "quote": "python finetune.py \\ --base_model '../model_file/polyglot-ko-5.8b' \\ --data_path './ko_alpaca_data.json' \\ --output_dir './output' \\ --batch_size 128 \\ --mircro_batch_size 4 \\ --num_epochs 3 \\ --learning_rate 2e-5 \\ --cutoff_len 512 \\ --val_set_size 2000 \\ --lora_r 8 \\ --lora_alpha 16 \\ --lora_dropout 0.05 \\ --lora_target_modules '[query_key_value]' \\ --train_on_inputs \\ --group_by_length",
-          "hash": "1d3ec647d3fc9aa157a76778d7d0beb955bd87a846aa384701e66384ac2707f9"
-        },
-        "targetEvidence": {
-          "articleId": "polyglot-lora-troubleshooting",
-          "blockId": "[\"issue\",7]",
-          "anchor": "issue",
-          "quote": "3️⃣ adapter_model.bin 파일의 용량이 443kb로 저장되었고 해당 이슈 조사 결과, peft의 버젼 문제로 인한 버그가 생긴듯함",
-          "hash": "6edc0d6b44a26d1ecadb94476ede84e3d9c3c56f0ebb536eb2f4812f254185f7"
-        }
-      },
-      {
         "id": "lora",
         "relation": "concept_explanation",
-        "reason": "파인튜닝에서 LoRA를 적용한 구현을 바탕으로, LoRA가 가중치를 고정하고 저랭크 행렬을 학습하는 방식을 이해할 수 있습니다.",
+        "reason": "LoRA가 dense layer의 rank decomposition을 최적화하고 기존 weight를 고정하는 원리를 설명해 실제 적용 설정의 배경을 이해할 수 있습니다.",
         "sourceEvidence": {
           "articleId": "lora-finetuning",
-          "blockId": "[\"training\",1]",
-          "anchor": "training",
-          "quote": "python finetune.py \\ --base_model '../model_file/polyglot-ko-5.8b' \\ --data_path './ko_alpaca_data.json' \\ --output_dir './output' \\ --batch_size 128 \\ --mircro_batch_size 4 \\ --num_epochs 3 \\ --learning_rate 2e-5 \\ --cutoff_len 512 \\ --val_set_size 2000 \\ --lora_r 8 \\ --lora_alpha 16 \\ --lora_dropout 0.05 \\ --lora_target_modules '[query_key_value]' \\ --train_on_inputs \\ --group_by_length",
-          "hash": "1d3ec647d3fc9aa157a76778d7d0beb955bd87a846aa384701e66384ac2707f9"
+          "blockId": "[\"model\",3]",
+          "anchor": "model",
+          "quote": "# finetune.py line 46 lora_dropout: float = 0.05, lora_target_modules: List[str] = [ \"query_key_value\" ], ... # finetune.py line 111 model = AutoModelForCausalLM.from_pretrained( base_model, load_in_8bit=True, torch_dtype=torch.float16, device_map=device_map, ) tokenizer = AutoTokenizer.from_pretrained(base_model)",
+          "hash": "e6f052c3acf21c2110ce132b28383a9a970cbee6e5bfacfbe40985d2b3a306d8"
         },
         "targetEvidence": {
           "articleId": "lora",
@@ -302,13 +283,13 @@
       {
         "id": "peft-target-modules",
         "relation": "concept_explanation",
-        "reason": "GPT-NeoX의 query_key_value가 PEFT에서 LoRA 대상으로 매핑된 근거를 확인할 수 있습니다.",
+        "reason": "GPT-NeoX의 LoRA 대상 모듈로 query_key_value를 제시해 설정한 대상 모듈이 모델별 매핑과 어떻게 맞는지 알 수 있습니다.",
         "sourceEvidence": {
           "articleId": "lora-finetuning",
-          "blockId": "[\"training\",1]",
-          "anchor": "training",
-          "quote": "python finetune.py \\ --base_model '../model_file/polyglot-ko-5.8b' \\ --data_path './ko_alpaca_data.json' \\ --output_dir './output' \\ --batch_size 128 \\ --mircro_batch_size 4 \\ --num_epochs 3 \\ --learning_rate 2e-5 \\ --cutoff_len 512 \\ --val_set_size 2000 \\ --lora_r 8 \\ --lora_alpha 16 \\ --lora_dropout 0.05 \\ --lora_target_modules '[query_key_value]' \\ --train_on_inputs \\ --group_by_length",
-          "hash": "1d3ec647d3fc9aa157a76778d7d0beb955bd87a846aa384701e66384ac2707f9"
+          "blockId": "[\"model\",3]",
+          "anchor": "model",
+          "quote": "# finetune.py line 46 lora_dropout: float = 0.05, lora_target_modules: List[str] = [ \"query_key_value\" ], ... # finetune.py line 111 model = AutoModelForCausalLM.from_pretrained( base_model, load_in_8bit=True, torch_dtype=torch.float16, device_map=device_map, ) tokenizer = AutoTokenizer.from_pretrained(base_model)",
+          "hash": "e6f052c3acf21c2110ce132b28383a9a970cbee6e5bfacfbe40985d2b3a306d8"
         },
         "targetEvidence": {
           "articleId": "peft-target-modules",
