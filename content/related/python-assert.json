@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "10da27c220539cc5399087409adb0e68bab6db7996f5f7d92efa9a3c1cc2f038",
+    "inputHash": "2ee8029dc79d46f27d0cbd024c3e9bc31ee0f5d97fc93ed5375bd1680a53f8c7",
     "status": "verified",
     "candidates": [
       {
@@ -160,16 +160,16 @@
         ]
       },
       {
-        "id": "model-input-length",
+        "id": "activation-functions",
         "sourceBlocks": [
           "[\"가정-설명문assert\",2]",
           "[\"assert가-필요한-이유\",5]",
           "[\"assert가-필요한-이유\",1]"
         ],
         "targetBlocks": [
-          "[\"model-input-sequence-length\",3]",
-          "[\"env\",1]",
-          "[\"model-input-sequence-length\",2]"
+          "[\"answer\",8]",
+          "[\"curiosity\",1]",
+          "[\"case-2\",1]"
         ]
       },
       {
@@ -186,16 +186,16 @@
         ]
       },
       {
-        "id": "activation-functions",
+        "id": "model-input-length",
         "sourceBlocks": [
           "[\"가정-설명문assert\",2]",
           "[\"assert가-필요한-이유\",5]",
           "[\"assert가-필요한-이유\",1]"
         ],
         "targetBlocks": [
-          "[\"answer\",8]",
-          "[\"curiosity\",1]",
-          "[\"case-2\",1]"
+          "[\"model-input-sequence-length\",3]",
+          "[\"env\",1]",
+          "[\"model-input-sequence-length\",2]"
         ]
       },
       {
@@ -225,16 +225,16 @@
         ]
       },
       {
-        "id": "bfcl-reasoning-option",
+        "id": "regex-preprocessing",
         "sourceBlocks": [
-          "[\"assert가-필요한-이유\",5]",
-          "[\"가정-설명문assert\",2]",
-          "[\"assert가-필요한-이유\",2]"
+          "[\"가정-설명문assert\",1]",
+          "[\"assert가-필요한-이유\",3]",
+          "[\"가정-설명문assert\",2]"
         ],
         "targetBlocks": [
-          "[\"refernce\",1]",
-          "[\"solution\",3]",
-          "[\"error\",5]"
+          "[\"solution\",1]",
+          "[\"problem\",1]",
+          "[\"problem\",4]"
         ]
       }
     ],
@@ -242,7 +242,7 @@
       {
         "id": "pytest",
         "relation": "related_method",
-        "reason": "assert로 조건을 검사하는 예시와 pytest에서 실패하는 assert 예시를 함께 보며 테스트 실패가 표시되는 방식을 배울 수 있습니다.",
+        "reason": "assert로 조건을 검사하는 코드가 pytest 테스트에서 어떻게 실행되고 실패 내용을 보여주는지 확인할 수 있습니다.",
         "sourceEvidence": {
           "articleId": "python-assert",
           "blockId": "[\"assert가-필요한-이유\",2]",

@@ -39,8 +39,8 @@
     "review": []
   },
   "entry": {
-    "inputHash": "2b5b72dc088e039edb3bbcc2547d4b4b19031ad30f33c68dca3c194e6e345cc2",
-    "status": "abstained",
+    "inputHash": "ba5077113d7e76c9366c7da07f63e68c228c94af04da4d6de1922ecea06097aa",
+    "status": "verified",
     "candidates": [
       {
         "id": "transformer",
@@ -147,6 +147,19 @@
         ]
       },
       {
+        "id": "toolorchestra",
+        "sourceBlocks": [
+          "[\"experiments\",1]",
+          "[\"효율--ultra-long-robustness\",1]",
+          "[\"정확도--near-lossless\",5]"
+        ],
+        "targetBlocks": [
+          "[\"experiments\",1]",
+          "[\"학습-절차\",3]",
+          "[\"메인-결과\",15]"
+        ]
+      },
+      {
         "id": "lora",
         "sourceBlocks": [
           "[\"introduction\",2]",
@@ -173,19 +186,6 @@
         ]
       },
       {
-        "id": "k-browsecomp",
-        "sourceBlocks": [
-          "[\"정확도--near-lossless\",9]",
-          "[\"효율--ultra-long-robustness\",1]",
-          "[\"introduction\",1]"
-        ],
-        "targetBlocks": [
-          "[\"main-results\",13]",
-          "[\"정리\",1]",
-          "[\"introduction\",1]"
-        ]
-      },
-      {
         "id": "dora",
         "sourceBlocks": [
           "[\"introduction\",1]",
@@ -199,16 +199,16 @@
         ]
       },
       {
-        "id": "prompt-tuning",
+        "id": "k-browsecomp",
         "sourceBlocks": [
-          "[\"introduction\",1]",
-          "[\"1-head-specialization--일부-head만-retrieval을-담당\",1]",
-          "[\"정확도--near-lossless\",1]"
+          "[\"정확도--near-lossless\",9]",
+          "[\"효율--ultra-long-robustness\",1]",
+          "[\"introduction\",1]"
         ],
         "targetBlocks": [
-          "[\"introduction\",4]",
-          "[\"interpretability\",5]",
-          "[\"results\",1]"
+          "[\"main-results\",13]",
+          "[\"정리\",1]",
+          "[\"introduction\",1]"
         ]
       },
       {
@@ -225,19 +225,77 @@
         ]
       },
       {
-        "id": "ia3-paper",
+        "id": "prompt-tuning",
         "sourceBlocks": [
           "[\"introduction\",1]",
-          "[\"1-head-specialization--일부-head만-retrieval을-담당\",2]",
-          "[\"adaptive-sparse-attention\",3]"
+          "[\"1-head-specialization--일부-head만-retrieval을-담당\",1]",
+          "[\"정확도--near-lossless\",1]"
         ],
         "targetBlocks": [
-          "[\"introduction\",6]",
-          "[\"peft\",1]",
-          "[\"의의\",3]"
+          "[\"introduction\",4]",
+          "[\"interpretability\",5]",
+          "[\"results\",1]"
         ]
       }
     ],
-    "recommendations": []
+    "recommendations": [
+      {
+        "id": "transformer",
+        "relation": "related_method",
+        "reason": "RTPurbo는 retrieval·local 기능을 나눈 attention head를 활용하고, Transformer 설명은 여러 attention head를 사용하는 구조를 소개해 연결점을 배울 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "rtpurbo",
+          "blockId": "[\"1-head-specialization--일부-head만-retrieval을-담당\",1]",
+          "anchor": "1-head-specialization--일부-head만-retrieval을-담당",
+          "quote": "사전학습된 LLM의 attention head는 동질적이지 않고 기능적으로 분화돼 있음. 멀리 떨어진 관련 내용을 검색하는 소수의 head(retrieval head)가 있고, 나머지는 주로 local 정보를 처리함. retrieval head는 의미적으로 관련된 과거 context에 강한 attention을 두는 information-retrieval 패턴을 보임. 아래 layer-head heatmap을 보면 retrieval score가 높은 head가 전체 중 소수에 집중돼 있음을 확인할 수 있음.",
+          "hash": "f38d892fec30a887eeee6c584dd735260f20ef01091ff96e3e3f9d9214d15e6d"
+        },
+        "targetEvidence": {
+          "articleId": "transformer",
+          "blockId": "[\"multi-head-attention\",1]",
+          "anchor": "multi-head-attention",
+          "quote": "지금까지 본 것은 single-head attention. Multi-head Attention은 하나의 경우의 수가 아닌 여러개의 경우의 수를 허용해 다수의 attention head 값(위 그림에선 Z 값)을 만들어내자 >> 여러개의 attention을 사용",
+          "hash": "06f6d56cc83f819fe3af3cd41bc6166d302afe12208465fa1d1b74d5fa29c8af"
+        }
+      },
+      {
+        "id": "vit",
+        "relation": "related_method",
+        "reason": "두 글 모두 attention head의 지역적 처리에 주목합니다. ViT 사례를 통해 local attention이 이미지 패치에서 어떻게 나타나는지 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "rtpurbo",
+          "blockId": "[\"1-head-specialization--일부-head만-retrieval을-담당\",1]",
+          "anchor": "1-head-specialization--일부-head만-retrieval을-담당",
+          "quote": "사전학습된 LLM의 attention head는 동질적이지 않고 기능적으로 분화돼 있음. 멀리 떨어진 관련 내용을 검색하는 소수의 head(retrieval head)가 있고, 나머지는 주로 local 정보를 처리함. retrieval head는 의미적으로 관련된 과거 context에 강한 attention을 두는 information-retrieval 패턴을 보임. 아래 layer-head heatmap을 보면 retrieval score가 높은 head가 전체 중 소수에 집중돼 있음을 확인할 수 있음.",
+          "hash": "f38d892fec30a887eeee6c584dd735260f20ef01091ff96e3e3f9d9214d15e6d"
+        },
+        "targetEvidence": {
+          "articleId": "vit",
+          "blockId": "[\"vision-transformer-탐색하기\",15]",
+          "anchor": "vision-transformer-탐색하기",
+          "quote": "또 다른 Attention Head는 밑단 Layer에서 일관적으로 작은 거리의 Patch에 집중하는 모습을 보였는데, 이렇게 지역적인 Attention은 하이브리드 모델에서는 좀처럼 나타나지 않는다. 즉, 이 Attnetion head는 CNN의 밑단에서 일어나는 것과 비슷한 작용을 하는 것이라고 유추할 수 있다.",
+          "hash": "6d9cae7278b11016ffc600e267640aed2ba942d2e522cbfc3ff4937ad31f4b86"
+        }
+      },
+      {
+        "id": "speculative-decoding-paper",
+        "relation": "related_method",
+        "reason": "RTPurbo는 sparse decoding으로 추론 비용을 줄이고, speculative decoding은 추론 가속 접근을 다룹니다. 두 방식의 효율화 관점을 비교해 볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "rtpurbo",
+          "blockId": "[\"introduction\",1]",
+          "anchor": "introduction",
+          "quote": "Long-context inference는 full attention의 quadratic cost에 발목 잡힘. 이를 줄이기 위한 기존 efficient 대안은 크게 두 갈래 — Kimi Delta Attention·DeepSeek Sparse Attention처럼 native sparse training을 하거나, heuristic하게 token을 eviction하는 방식. 둘 다 efficiency·training cost·accuracy 사이의 바람직하지 않은 trade-off를 만듦.",
+          "hash": "08a35454b93e68384e80f54da504ff0d3245ade67ff732a770140b0399370d0a"
+        },
+        "targetEvidence": {
+          "articleId": "speculative-decoding-paper",
+          "blockId": "[\"related-work\",1]",
+          "anchor": "related-work",
+          "quote": "Inference 가속 연구는 크게 두 갈래였음. (1) distillation, sparsification, quantization, 아키텍처 개선처럼 모든 토큰의 비용을 균일하게 줄이는 방법과, (2) early exit 계열처럼 문제 난이도에 따라 연산량을 조절하는 adaptive computation. 두 갈래 모두 실전에서 효과적이지만 대개 아키텍처·학습 절차 변경과 재학습이 필요하고, 결정적으로 target model과 동일한 출력을 보장하지 못함. 참고로 이 방법들은 memory/연산 비율을 개선하므로, 그 비율이 여전히 높다면 speculative decoding과 병행 사용이 가능함.",
+          "hash": "62c5347e785f14f8a90923bdf44bbc8e39fc5d77101f353742300a0f6a1c7ef8"
+        }
+      }
+    ]
   }
 }

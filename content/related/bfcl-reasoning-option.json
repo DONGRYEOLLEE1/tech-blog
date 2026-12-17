@@ -39,8 +39,8 @@
     "review": []
   },
   "entry": {
-    "inputHash": "04ed1c1522155d6506260053c86f5cdd50f70fe36aadb7511aaea090358c603e",
-    "status": "verified",
+    "inputHash": "b98d38c11a011dd1d368b1bf2820b04d3d9a9b6a497305dc3868fdbe3f3a821b",
+    "status": "abstained",
     "candidates": [
       {
         "id": "k-browsecomp",
@@ -82,16 +82,16 @@
         ]
       },
       {
-        "id": "agent-latency-harness",
+        "id": "toolorchestra",
         "sourceBlocks": [
           "[\"error\",1]",
           "[\"error\",3]",
-          "[\"refernce\",2]"
+          "[\"solution\",3]"
         ],
         "targetBlocks": [
-          "[null,3]",
-          "[\"prefetch\",1]",
-          "[\"references\",3]"
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"문제-정의\",2]"
         ]
       },
       {
@@ -105,6 +105,19 @@
           "[\"env\",4]",
           "[\"error\",1]",
           "[\"error-2\",2]"
+        ]
+      },
+      {
+        "id": "agent-latency-harness",
+        "sourceBlocks": [
+          "[\"error\",1]",
+          "[\"error\",3]",
+          "[\"refernce\",2]"
+        ],
+        "targetBlocks": [
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"references\",3]"
         ]
       },
       {
@@ -147,19 +160,6 @@
         ]
       },
       {
-        "id": "searchswarm",
-        "sourceBlocks": [
-          "[\"error\",1]",
-          "[\"solution\",3]",
-          "[\"reproduction\",1]"
-        ],
-        "targetBlocks": [
-          "[\"experiments\",1]",
-          "[\"supervised-fine-tuning\",2]",
-          "[\"harness의-효과\",2]"
-        ]
-      },
-      {
         "id": "developing-daily-06",
         "sourceBlocks": [
           "[\"error\",5]",
@@ -173,16 +173,16 @@
         ]
       },
       {
-        "id": "agent-memory-recall",
+        "id": "searchswarm",
         "sourceBlocks": [
           "[\"error\",1]",
-          "[\"reproduction\",1]",
-          "[\"environment\",2]"
+          "[\"solution\",3]",
+          "[\"reproduction\",1]"
         ],
         "targetBlocks": [
-          "[\"questions\",1]",
-          "[\"tldr\",11]",
-          "[null,5]"
+          "[\"experiments\",1]",
+          "[\"supervised-fine-tuning\",2]",
+          "[\"harness의-효과\",2]"
         ]
       },
       {
@@ -199,6 +199,19 @@
         ]
       },
       {
+        "id": "agent-memory-recall",
+        "sourceBlocks": [
+          "[\"error\",1]",
+          "[\"reproduction\",1]",
+          "[\"environment\",2]"
+        ],
+        "targetBlocks": [
+          "[\"questions\",1]",
+          "[\"tldr\",11]",
+          "[null,5]"
+        ]
+      },
+      {
         "id": "netplan-troubleshooting",
         "sourceBlocks": [
           "[\"error\",5]",
@@ -210,41 +223,8 @@
           "[\"issue\",1]",
           "[\"env\",2]"
         ]
-      },
-      {
-        "id": "inference-server",
-        "sourceBlocks": [
-          "[\"error\",1]",
-          "[\"solution\",5]",
-          "[\"reproduction\",1]"
-        ],
-        "targetBlocks": [
-          "[\"벤치마크\",4]",
-          "[\"모델-구성은-파일-하나로\",6]",
-          "[\"cuda-버전-필터가-정확-일치였음\",1]"
-        ]
       }
     ],
-    "recommendations": [
-      {
-        "id": "model-input-length",
-        "relation": "related_method",
-        "reason": "Responses API 요청에서 모델별 reasoning 옵션을 조건부로 설정하는 코드와, 입력 길이에 맞춰 tokenizer 옵션을 조정하는 사례를 함께 살펴봅니다.",
-        "sourceEvidence": {
-          "articleId": "bfcl-reasoning-option",
-          "blockId": "[\"solution\",4]",
-          "anchor": "solution",
-          "quote": "kwargs = { \"input\": message, \"model\": self.model_name.replace(\"-FC\", \"\"), \"store\": False, } # Only add reasoning parameters for OpenAI reasoning models if \"o3\" in self.model_name or \"o4-mini\" in self.model_name: kwargs[\"include\"] = [\"reasoning.encrypted_content\"] kwargs[\"reasoning\"] = {\"summary\": \"auto\"} else: kwargs[\"temperature\"] = self.temperature ...",
-          "hash": "762268e96781ad62cad9d56f53ee9c1af87d7332349d17e112d027d191ac18c7"
-        },
-        "targetEvidence": {
-          "articleId": "model-input-length",
-          "blockId": "[\"model-input-sequence-length\",2]",
-          "anchor": "model-input-sequence-length",
-          "quote": "물론 tokenizer의 padding = \"max_length\", truncation = True, max_length = 2048와 같은 옵션을 줘서 문장 길이를 맞춰줄 수도 있지만 backbone 모델의 input sequence length가 맞추려는 길이보다 짧을 경우 다음과 같은 에러 발생",
-          "hash": "5629ab0bfa58ae498e8ac300c4e5f06c74f54d2f72ac258a4ba8a7d58a57f468"
-        }
-      }
-    ]
+    "recommendations": []
   }
 }

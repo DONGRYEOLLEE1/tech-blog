@@ -28,7 +28,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "26c083be8e84344f8a980ec827e33feff9451078d8b7c83e8cda85487a3872c3",
+    "inputHash": "75f4c23fe340fc0ea00c2cc63bca8ad56e4ebf4337ee8a9c3faa315a114fe4de",
     "status": "verified",
     "candidates": [
       {
@@ -110,19 +110,6 @@
         ]
       },
       {
-        "id": "faster-r-cnn",
-        "sourceBlocks": [
-          "[\"abstract\",1]",
-          "[\"구조\",6]",
-          "[\"irnn\",12]"
-        ],
-        "targetBlocks": [
-          "[\"abstract\",3]",
-          "[\"2-rpnregion-proposal-network\",5]",
-          "[\"preview\",1]"
-        ]
-      },
-      {
         "id": "dora",
         "sourceBlocks": [
           "[\"gradient-vanishing\",4]",
@@ -133,6 +120,19 @@
           "[\"gradient-analysis-of-dora\",1]",
           "[\"robustness-of-dora-towards-different-rank-settings\",5]",
           "[\"weight-decomposition-analysis\",2]"
+        ]
+      },
+      {
+        "id": "faster-r-cnn",
+        "sourceBlocks": [
+          "[\"abstract\",1]",
+          "[\"구조\",6]",
+          "[\"irnn\",12]"
+        ],
+        "targetBlocks": [
+          "[\"abstract\",3]",
+          "[\"2-rpnregion-proposal-network\",5]",
+          "[\"preview\",1]"
         ]
       },
       {
@@ -201,16 +201,16 @@
         ]
       },
       {
-        "id": "ia3-paper",
+        "id": "object-detection-basics",
         "sourceBlocks": [
-          "[\"irnn\",5]",
-          "[\"요-약\",2]",
-          "[\"abstract\",1]"
+          "[\"abstract\",10]",
+          "[\"truncated-bptt\",1]",
+          "[\"요-약\",1]"
         ],
         "targetBlocks": [
-          "[\"peft-with-ia3\",5]",
-          "[\"introduction\",7]",
-          "[\"performance-on-real-world-few-shot-tasks-raft\",2]"
+          "[\"rpnregions-proposal-network\",2]",
+          "[\"rpns-loss\",3]",
+          "[\"end-to-end\",2]"
         ]
       },
       {
@@ -231,13 +231,13 @@
       {
         "id": "lstm",
         "relation": "related_method",
-        "reason": "RNN의 과거 은닉 상태가 현재 상태에 영향을 주는 구조와 LSTM의 chain 구조 및 여러 상호작용 구조를 함께 살펴볼 수 있습니다.",
+        "reason": "두 글에서 RNN의 vanishing gradient 문제와 LSTM의 구조 개선을 함께 다뤄, 장기 의존성 문제를 보완하는 방식을 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "rnn",
-          "blockId": "[\"abstract\",5]",
-          "anchor": "abstract",
-          "quote": "Hidden layer의 메모리셀은 각각의 시점(Time-step)에서 바로 이전 시점에서의 은닉층의 메모리 셀에서 나온 값을 자신의 입력으로 사용하는 재귀적(Recursive)활동을 하고 있습니다. 즉, 현재 시점 $t$ 에서의 메모리셀이 갖고있는 과거의 메모리 셀들의 값에 영향을 받은 것입니다.",
-          "hash": "b67bb60d56c5544217ba49e4e9aea4f116e81108193dafcd5495262d52763502"
+          "blockId": "[\"gradient-vanishing\",2]",
+          "anchor": "gradient-vanishing",
+          "quote": "선형 함수가 아닌 비선형 함수를 Activation Function으로 쓰는 것과 비슷한 이유로, 초기값에 따라 과거데이터를 계속 곱할수록, 작아지는 문제가 발생합니다. LSTM은 구조를 개선하여 이 문제를 해결하였습니다.",
+          "hash": "a6231f15256fe000d46fdd8df39de30a73275e3a0cfadddf9d4272e4b5a4ed57"
         },
         "targetEvidence": {
           "articleId": "lstm",
@@ -250,7 +250,7 @@
       {
         "id": "elmo",
         "relation": "related_method",
-        "reason": "RNN의 은닉 상태가 과거 시점의 영향을 받는 원리와 ELMo가 여러 BiLSTM 층의 은닉 상태를 조합하는 방식을 연결해 볼 수 있습니다.",
+        "reason": "RNN의 은닉 상태가 이전 시점의 정보를 반영하는 방식과 ELMO의 BiLSTM 기반 언어 모델 구조를 함께 알아볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "rnn",
           "blockId": "[\"abstract\",5]",

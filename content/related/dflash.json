@@ -28,7 +28,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "f476357dc04971eb8686f3ce8aa1fd473055159b3703b98ca538da1bec8035bf",
+    "inputHash": "23d94872ad50b2520bcd7dc2ce721eacc2e8a361c7bc64b15f7d814ccb2e1d15",
     "status": "verified",
     "candidates": [
       {
@@ -71,16 +71,16 @@
         ]
       },
       {
-        "id": "ia3-paper",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[\"introduction\",9]",
-          "[\"training\",5]",
-          "[\"ablations\",2]"
+          "[\"introduction\",6]",
+          "[\"experiments\",1]",
+          "[\"main-results-qwen3-thinking-off\",9]"
         ],
         "targetBlocks": [
           "[\"introduction\",6]",
-          "[\"unlikelihood-training-and-length-normalization\",1]",
-          "[\"ablation-experiments\",1]"
+          "[\"학습-절차\",3]",
+          "[\"메인-결과\",2]"
         ]
       },
       {
@@ -97,16 +97,16 @@
         ]
       },
       {
-        "id": "searchswarm",
+        "id": "ia3-paper",
         "sourceBlocks": [
+          "[\"introduction\",9]",
           "[\"training\",5]",
-          "[\"main-results-qwen3-thinking-off\",2]",
-          "[\"reasoning-models-thinking-on\",1]"
+          "[\"ablations\",2]"
         ],
         "targetBlocks": [
-          "[\"supervised-fine-tuning\",2]",
-          "[\"experiments\",8]",
-          "[\"main-distributes-sub-executes\",2]"
+          "[\"introduction\",6]",
+          "[\"unlikelihood-training-and-length-normalization\",1]",
+          "[\"ablation-experiments\",1]"
         ]
       },
       {
@@ -123,16 +123,16 @@
         ]
       },
       {
-        "id": "transformer",
+        "id": "searchswarm",
         "sourceBlocks": [
-          "[\"training\",1]",
-          "[\"inference\",7]",
-          "[\"introduction\",9]"
+          "[\"training\",5]",
+          "[\"main-results-qwen3-thinking-off\",2]",
+          "[\"reasoning-models-thinking-on\",1]"
         ],
         "targetBlocks": [
-          "[\"decoder-block\",2]",
-          "[\"masked-multi-head-attention\",1]",
-          "[\"self-attention-1\",33]"
+          "[\"supervised-fine-tuning\",2]",
+          "[\"experiments\",8]",
+          "[\"main-distributes-sub-executes\",2]"
         ]
       },
       {
@@ -149,16 +149,16 @@
         ]
       },
       {
-        "id": "bert",
+        "id": "transformer",
         "sourceBlocks": [
           "[\"training\",1]",
-          "[\"introduction\",9]",
-          "[\"inference\",1]"
+          "[\"inference\",7]",
+          "[\"introduction\",9]"
         ],
         "targetBlocks": [
-          "[\"task-1-masked-lm-mlm\",3]",
-          "[\"요약\",1]",
-          "[\"hyper-parameter\",5]"
+          "[\"decoder-block\",2]",
+          "[\"masked-multi-head-attention\",1]",
+          "[\"self-attention-1\",33]"
         ]
       },
       {
@@ -175,16 +175,16 @@
         ]
       },
       {
-        "id": "thinkingcap",
+        "id": "bert",
         "sourceBlocks": [
-          "[\"main-results-qwen3-thinking-off\",2]",
-          "[\"reasoning-models-thinking-on\",1]",
-          "[\"training\",5]"
+          "[\"training\",1]",
+          "[\"introduction\",9]",
+          "[\"inference\",1]"
         ],
         "targetBlocks": [
-          "[\"results\",1]",
-          "[\"resources\",2]",
-          "[\"followups\",6]"
+          "[\"task-1-masked-lm-mlm\",3]",
+          "[\"요약\",1]",
+          "[\"hyper-parameter\",5]"
         ]
       },
       {
@@ -201,16 +201,16 @@
         ]
       },
       {
-        "id": "constitutional-ai",
+        "id": "thinkingcap",
         "sourceBlocks": [
-          "[\"main-results-qwen3-thinking-off\",9]",
-          "[\"introduction\",6]",
-          "[\"preliminary\",7]"
+          "[\"main-results-qwen3-thinking-off\",2]",
+          "[\"reasoning-models-thinking-on\",1]",
+          "[\"training\",5]"
         ],
         "targetBlocks": [
-          "[\"rl-stage-rlaif\",3]",
-          "[\"introduction\",3]",
-          "[\"supervised-stage-critique--revision\",2]"
+          "[\"results\",1]",
+          "[\"resources\",2]",
+          "[\"followups\",6]"
         ]
       },
       {
@@ -231,13 +231,13 @@
       {
         "id": "speculative-decoding-paper",
         "relation": "related_method",
-        "reason": "작은 초안 모델이 토큰을 제안하고 target model이 병렬 검증해 원래 출력 분포를 보존하는 기본 절차를 DFlash의 diffusion 초안 방식과 비교해 배울 수 있습니다.",
+        "reason": "두 방식 모두 draft가 토큰을 제안하고 target model이 병렬 검증하는 speculative decoding 절차를 사용합니다.",
         "sourceEvidence": {
           "articleId": "dflash",
-          "blockId": "[\"introduction\",4]",
-          "anchor": "introduction",
-          "quote": "DFlash의 아이디어는 이 둘을 결합하는 것임. draft는 diffusion으로 병렬 생성하고, 검증은 고품질 AR target model에게 맡겨 lossless를 보장함. 핵심 인사이트는 \"the target knows best\" — 큰 AR 모델의 hidden feature에는 이미 미래 토큰들에 대한 정보가 암묵적으로 담겨 있으므로, 이 feature를 조건으로 주면 아주 작은 diffusion drafter도 높은 품질의 draft를 만들 수 있다는 것임. draft model이 사실상 target model의 깊은 context feature를 활용하는 diffusion adapter로 동작하게 됨.",
-          "hash": "dd3c99a0e0db007cb33fc899332a2d6036a158a2807a26f5cded6a40df9c561c"
+          "blockId": "[\"preliminary\",1]",
+          "anchor": "preliminary",
+          "quote": "Speculative decoding. target model $\\mathcal{M}_t$의 inference를 작은 draft model $\\mathcal{M}_d$로 가속함. 매 decoding cycle마다 draft model이 $\\gamma$개의 토큰을 제안하고 target model이 병렬로 검증함. 평균 per-token latency는",
+          "hash": "6c50b5fd4becbbe6ac2055c09253a33bfb1ea69b769690569937d187fbb51637"
         },
         "targetEvidence": {
           "articleId": "speculative-decoding-paper",

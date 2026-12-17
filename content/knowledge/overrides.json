@@ -1,5 +1,9 @@
 {
-  "pins": {},
+  "pins": {
+    "searchswarm": [
+      "k-browsecomp"
+    ]
+  },
   "excludes": {
     "bard-api-troubleshooting": [
       "pip-options"

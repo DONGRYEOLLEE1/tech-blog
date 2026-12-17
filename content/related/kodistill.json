@@ -72,7 +72,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "478bb81260e8f63d47d68d8119e6318d1d99e5cff444960025978429d5a2522e",
+    "inputHash": "60abca19166c9099d1aa8d180dc467746dca7263da5733f0a46d876beaa600d2",
     "status": "verified",
     "candidates": [
       {
@@ -115,16 +115,16 @@
         ]
       },
       {
-        "id": "alphallm",
+        "id": "polyglot-lora-troubleshooting",
         "sourceBlocks": [
-          "[\"3-continue-with-sft-and-verifiable-grpo\",10]",
+          "[\"3-continue-with-sft-and-verifiable-grpo\",1]",
           "[null,2]",
           "[\"at-a-glance\",1]"
         ],
         "targetBlocks": [
-          "[\"related-work\",3]",
-          "[\"introduction\",3]",
-          "[\"problem-formulation\",1]"
+          "[\"mission\",1]",
+          "[\"envs\",4]",
+          "[\"issue\",4]"
         ]
       },
       {
@@ -154,16 +154,16 @@
         ]
       },
       {
-        "id": "constitutional-ai",
+        "id": "alphallm",
         "sourceBlocks": [
           "[\"3-continue-with-sft-and-verifiable-grpo\",10]",
-          "[\"final-results\",11]",
-          "[\"what-the-training-curves-say\",1]"
+          "[null,2]",
+          "[\"at-a-glance\",1]"
         ],
         "targetBlocks": [
-          "[\"rl-stage-rlaif\",1]",
-          "[\"supervised-stage-critique--revision\",2]",
-          "[\"method\",1]"
+          "[\"related-work\",3]",
+          "[\"introduction\",3]",
+          "[\"problem-formulation\",1]"
         ]
       },
       {
@@ -193,16 +193,16 @@
         ]
       },
       {
-        "id": "polyglot-lora-troubleshooting",
+        "id": "constitutional-ai",
         "sourceBlocks": [
-          "[\"3-continue-with-sft-and-verifiable-grpo\",1]",
-          "[null,2]",
-          "[\"at-a-glance\",1]"
+          "[\"3-continue-with-sft-and-verifiable-grpo\",10]",
+          "[\"final-results\",11]",
+          "[\"what-the-training-curves-say\",1]"
         ],
         "targetBlocks": [
-          "[\"mission\",1]",
-          "[\"envs\",4]",
-          "[\"issue\",4]"
+          "[\"rl-stage-rlaif\",1]",
+          "[\"supervised-stage-critique--revision\",2]",
+          "[\"method\",1]"
         ]
       },
       {
@@ -232,16 +232,16 @@
         ]
       },
       {
-        "id": "lora",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[\"3-continue-with-sft-and-verifiable-grpo\",1]",
-          "[null,1]",
-          "[\"at-a-glance\",1]"
+          "[\"3-continue-with-sft-and-verifiable-grpo\",10]",
+          "[\"at-a-glance\",5]",
+          "[\"final-results\",11]"
         ],
         "targetBlocks": [
-          "[\"introduction\",1]",
-          "[\"introduction\",3]",
-          "[\"empirical-experiments\",1]"
+          "[\"introduction\",5]",
+          "[\"메인-결과\",1]",
+          "[\"학습-절차\",3]"
         ]
       },
       {
@@ -258,16 +258,16 @@
         ]
       },
       {
-        "id": "lora-finetuning",
+        "id": "lora",
         "sourceBlocks": [
           "[\"3-continue-with-sft-and-verifiable-grpo\",1]",
-          "[null,2]",
-          "[\"1-preserve-the-bilingual-foundation\",6]"
+          "[null,1]",
+          "[\"at-a-glance\",1]"
         ],
         "targetBlocks": [
-          "[\"model\",3]",
-          "[\"training\",1]",
-          "[\"dataset\",2]"
+          "[\"introduction\",1]",
+          "[\"introduction\",3]",
+          "[\"empirical-experiments\",1]"
         ]
       }
     ],
@@ -275,7 +275,7 @@
       {
         "id": "lora",
         "relation": "concept_explanation",
-        "reason": "SFT와 GRPO 단계에서 쓰는 LoRA가 가중치를 고정하고 저랭크 행렬을 학습하는 방식임을 설명합니다.",
+        "reason": "LoRA가 가중치를 동결한 채 저랭크 행렬을 최적화하는 원리를 설명해, 언어 쪽에 적용한 학습 설정을 이해하는 데 도움이 됩니다.",
         "sourceEvidence": {
           "articleId": "kodistill",
           "blockId": "[\"3-continue-with-sft-and-verifiable-grpo\",1]",
@@ -292,9 +292,9 @@
         }
       },
       {
-        "id": "lora-finetuning",
+        "id": "dora",
         "relation": "related_method",
-        "reason": "두 사례 모두 LoRA 어댑터를 사용한 파인튜닝 설정을 보여줘 적용 방식의 차이를 살펴볼 수 있습니다.",
+        "reason": "두 글 모두 LoRA 기반 미세조정을 다루므로, DoRA가 가중치를 크기와 방향으로 분해해 학습하는 방법을 비교해 볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "kodistill",
           "blockId": "[\"3-continue-with-sft-and-verifiable-grpo\",1]",
@@ -303,11 +303,11 @@
           "hash": "ed0487fdfb9605ff857fe7637eff7b4a82ad35ae213342dcfebb12910c6f8473"
         },
         "targetEvidence": {
-          "articleId": "lora-finetuning",
-          "blockId": "[\"training\",1]",
-          "anchor": "training",
-          "quote": "python finetune.py \\ --base_model '../model_file/polyglot-ko-5.8b' \\ --data_path './ko_alpaca_data.json' \\ --output_dir './output' \\ --batch_size 128 \\ --mircro_batch_size 4 \\ --num_epochs 3 \\ --learning_rate 2e-5 \\ --cutoff_len 512 \\ --val_set_size 2000 \\ --lora_r 8 \\ --lora_alpha 16 \\ --lora_dropout 0.05 \\ --lora_target_modules '[query_key_value]' \\ --train_on_inputs \\ --group_by_length",
-          "hash": "1d3ec647d3fc9aa157a76778d7d0beb955bd87a846aa384701e66384ac2707f9"
+          "articleId": "dora",
+          "blockId": "[\"introduction\",3]",
+          "anchor": "introduction",
+          "quote": "Weight Reparameterization을 통해 기울기의 조건을 개선함으로써 더 빠른 속도로 수렴하는 Weight Normalization에 따라, 연구진은 새로운 weight decomposition analysis을 소개합니다. 이는 규모나 직접적인 구성요소에 따라 초기에 모델의 가중치를 reparameterize하며 그 뒤에 LoRA와 FT에 의해 도입된 규모와 방향의 변화를 검토합니다. 연구진의 분석에 따르면 LoRA와 FT는 현저하게 다른 업데이트 패턴을 보여주며, 이러한 변이들이 각 방법의 학습 능력을 반영한다는 추측을 하게 됩니다. 연구진의 발견에 영감을 받아, 우리는 사전 훈련된 가중치를 크기와 방향 요소로 분해한 다음, 두 가지 모두를 fine-tuning하는 Weight-Decomposed Low-Rank Adaptation(DoRA)을 제안합니다.",
+          "hash": "c812afd12e5702831db109ecbcdfa96f17583ccb42af9842e01c42a1a6390270"
         }
       }
     ]

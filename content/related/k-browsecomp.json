@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "325f861c7810158d0adf68125d232d603c9650fb7bb25d56af9184043e414552",
+    "inputHash": "7b013edb7ba507bf51ba2c07b79ea5c1229310916edc24b88b62d7ad30445678",
     "status": "verified",
     "candidates": [
       {
@@ -56,6 +56,19 @@
         ]
       },
       {
+        "id": "toolorchestra",
+        "sourceBlocks": [
+          "[\"introduction\",4]",
+          "[\"정리\",1]",
+          "[\"setup\",2]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",1]"
+        ]
+      },
+      {
         "id": "searchswarm",
         "sourceBlocks": [
           "[\"정리\",1]",
@@ -66,6 +79,19 @@
           "[\"experiments\",1]",
           "[\"introduction\",3]",
           "[\"정리\",1]"
+        ]
+      },
+      {
+        "id": "kodistill",
+        "sourceBlocks": [
+          "[\"main-results\",1]",
+          "[\"setup\",2]",
+          "[\"introduction\",4]"
+        ],
+        "targetBlocks": [
+          "[\"final-results\",11]",
+          "[\"at-a-glance\",5]",
+          "[null,1]"
         ]
       },
       {
@@ -92,19 +118,6 @@
           "[\"정확도--near-lossless\",9]",
           "[\"효율--ultra-long-robustness\",1]",
           "[\"introduction\",1]"
-        ]
-      },
-      {
-        "id": "kodistill",
-        "sourceBlocks": [
-          "[\"main-results\",1]",
-          "[\"setup\",2]",
-          "[\"introduction\",4]"
-        ],
-        "targetBlocks": [
-          "[\"final-results\",11]",
-          "[\"at-a-glance\",5]",
-          "[null,1]"
         ]
       },
       {
@@ -210,26 +223,13 @@
           "[\"정리\",1]",
           "[\"preliminary--related-work\",1]"
         ]
-      },
-      {
-        "id": "flan",
-        "sourceBlocks": [
-          "[\"introduction\",1]",
-          "[\"정리\",1]",
-          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",2]"
-        ],
-        "targetBlocks": [
-          "[\"introduction\",5]",
-          "[\"flan--instruction-tuning-improves-zero-shot-learning\",1]",
-          "[\"role-of-instructions\",1]"
-        ]
       }
     ],
     "recommendations": [
       {
         "id": "searchswarm",
         "relation": "evaluation_comparison",
-        "reason": "두 연구 모두 BrowseComp를 포함한 browsing 평가를 다루므로, 한국어 agent 벤치마크와 deep research 평가의 범위를 비교해 볼 수 있습니다.",
+        "reason": "두 연구 모두 BrowseComp을 평가에 포함하므로, 한국어 웹 브라우징 벤치마크와 deep research 평가 설정의 차이를 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "k-browsecomp",
           "blockId": "[\"정리\",1]",
@@ -243,6 +243,25 @@
           "anchor": "experiments",
           "quote": "base model은 Tongyi DeepResearch-30B-A3B이며, BrowseComp·BrowseComp-ZH·GAIA·xbench-DeepSearch-2505 네 벤치마크로 평가함. (judge model은 DeepSeek-V4-Flash, 판정은 수기 검증)",
           "hash": "7814b0ea9aa504324e656a8083505a009feb780fd635ba1c6f27197727784642"
+        }
+      },
+      {
+        "id": "toolorchestra",
+        "relation": "related_method",
+        "reason": "tool calling을 다루는 벤치마크와 여러 도구에 과제를 위임하는 orchestrator를 비교해 에이전트의 도구 활용 방식을 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "k-browsecomp",
+          "blockId": "[\"introduction\",4]",
+          "anchor": "introduction",
+          "quote": "Browsing agent는 instruction following·tool calling·multi-turn interaction을 동시에 요구하는 compositional task라, 한국어 agentic 능력을 종합적으로 측정하는 testbed가 됨.",
+          "hash": "0d7ba0566800e2c82c330937c0bb67a8a9ad059e072fccb34065468c9c5e7a3f"
+        },
+        "targetEvidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"introduction\",2]",
+          "anchor": "introduction",
+          "quote": "저자들은 사람이 어려운 문제를 풀 때 전문가나 더 정교한 시스템을 불러 쓰듯, 모델도 자기보다 똑똑한 모델을 \"도구\"로 부를 수 있어야 한다고 봄. 이를 orchestration paradigm이라 부르고, 중심에 있는 orchestrator 모델이 과제를 잘게 나눠 적절한 도구(모델 포함)에 맡기는 composite system을 제안함. 도구마다 성능과 비용이 다르기 때문에, orchestrator는 정답률과 비용, 그리고 사용자가 원하는 도구 선호까지 함께 고려해야 함.",
+          "hash": "d3a0a28c85e92900ad61e83162bd97753ef0606a0e21bff4d77e83961a5bebf0"
         }
       }
     ]
