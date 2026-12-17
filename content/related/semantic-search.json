@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "75fb16f0202ca785b8276336c1ffd026669ad3eec9fea0974aa501064b7a8e93",
+    "inputHash": "025e7f4817bdc98498c7755dca090b5b9785d624cd91de52fc3e03b1cf305e1a",
     "status": "verified",
     "candidates": [
       {
@@ -142,8 +142,8 @@
         ],
         "targetBlocks": [
           "[\"reranker\",1]",
-          "[\"references\",4]",
-          "[\"before\",1]"
+          "[\"references\",15]",
+          "[\"generalization\",12]"
         ]
       },
       {
@@ -242,7 +242,7 @@
       {
         "id": "dense-retrieval",
         "relation": "related_method",
-        "reason": "Dense Retrieval은 text embedding으로 query와 유사한 문서를 찾으며, 의미가 비슷한 텍스트에 비슷한 벡터를 부여하는 방식을 배울 수 있습니다.",
+        "reason": "Dense Retrieval이 text embedding으로 의미가 비슷한 문서를 찾는 방식을 설명해 의미 검색의 벡터 유사도 원리를 구체적으로 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "semantic-search",
           "blockId": "[\"how-to-search-using-text-embedding\",1]",
@@ -261,7 +261,7 @@
       {
         "id": "agent-memory-recall",
         "relation": "application_example",
-        "reason": "임베딩 유사도를 활용하는 의미 검색이 에이전트 기억 회상에서 어휘가 다른 요청과 기억을 찾는 데 어떻게 적용되는지 살펴볼 수 있습니다.",
+        "reason": "텍스트와 임베딩 점수를 결합해 관련 기억을 고르는 회상 사례에서 벡터 유사도가 실제 검색에 적용되는 방식을 볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "semantic-search",
           "blockId": "[\"how-to-search-using-text-embedding\",1]",
@@ -271,29 +271,10 @@
         },
         "targetEvidence": {
           "articleId": "agent-memory-recall",
-          "blockId": "[\"leaks\",1]",
-          "anchor": "leaks",
-          "quote": "첫째, 어휘가 다르면 찾지 못한다. '재즈 바를 좋아한다'는 기억과 '이번 주말에 음악 들으면서 쉴 만한 곳 추천해 줘'라는 요청은 2-gram을 하나도 나누지 않는다. 사람이 보기에는 이 기억을 떠올려야 하는 요청이다.",
-          "hash": "cda19cd616d0af3abb33ea28a17c35c73f45013a11b226c5644a315d4e4cb0bf"
-        }
-      },
-      {
-        "id": "emoticon-reranker",
-        "relation": "application_example",
-        "reason": "임베딩으로 후보를 좁힌 뒤 교차 인코더로 순서를 다시 정하는 추천 파이프라인에서 유사도 기반 검색의 쓰임을 볼 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "semantic-search",
-          "blockId": "[\"what-is-not-semantic-search\",20]",
-          "anchor": "what-is-not-semantic-search",
-          "quote": "유사도를 사용하여 vector간에 query와 가장 비슷한 데이터를 찾습니다.",
-          "hash": "8a4cb42e63a9139ad1a43d46f4b9bf55f5875904c7d8e055b6439cda0c245cb1"
-        },
-        "targetEvidence": {
-          "articleId": "emoticon-reranker",
-          "blockId": "[\"reranker\",1]",
-          "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "blockId": "[\"scoring\",3]",
+          "anchor": "scoring",
+          "quote": "lex = hits / (hits + 2) # hits: 요청 전문(+힌트)과 기억(+키워드)의 2-gram 겹침 수 vec = cos >= 0.45 ? cos : 0 # 말뜻 채널의 하한 decay = kind == event ? 1 / (1 + age_days / 180) : 1 score = (lex + vec) * decay + 0.2 * importance / 5 + 0.2 * recency keep = (lex > 0 or vec > 0) and score >= 0.35",
+          "hash": "5f9b441ad589c50bd73c7d9432fbab119f054ff2c736b92689e35976842bc474"
         }
       }
     ]

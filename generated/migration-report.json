@@ -9073,20 +9073,23 @@
       "sourcePath": "_posts/2026-12-17-emoticon-reranker.md",
       "canonicalPath": "/research/emoticon-reranker/",
       "outputPath": "/research/emoticon-reranker/index.html",
-      "sourceDigest": "5cab92b5316347060ff23e3e1dff3622bebb583f9e7c6db28a1edeb733974b10",
+      "sourceDigest": "8fcd9e46058927137c3099820b5a265936133315cc6a40358971cf88dac0cd3e",
       "headingIds": [
         "tldr",
         "problem",
-        "before",
+        "baseline",
         "headroom",
         "training-labels",
+        "related-work",
+        "embedding-finetuning",
         "method",
         "reranker",
         "data-pipeline",
-        "image-to-text",
+        "captioning",
         "sentence-synthesis",
-        "graded-labels",
-        "training",
+        "labeling",
+        "training-method",
+        "training-pipeline",
         "evaluation",
         "fixed-test",
         "blind-judging",
@@ -9094,7 +9097,7 @@
         "validation",
         "main-result",
         "rank-quality",
-        "robustness",
+        "generalization",
         "hiding",
         "cost",
         "production",
@@ -9110,66 +9113,71 @@
         "h-problem": "problem",
         "문제-찾기는-했는데-순서가-맞지-않았다": "problem",
         "h-문제-찾기는-했는데-순서가-맞지-않았다": "problem",
-        "h-before": "before",
-        "기존-방식": "before",
-        "h-기존-방식": "before",
+        "h-baseline": "baseline",
         "h-headroom": "headroom",
         "장-안에는-이미-답이-있었다": "headroom",
         "h-장-안에는-이미-답이-있었다": "headroom",
         "h-training-labels": "training-labels",
-        "학습-자료에도-원인이-있었다": "training-labels",
-        "h-학습-자료에도-원인이-있었다": "training-labels",
+        "label에도-원인이-있었다": "training-labels",
+        "h-label에도-원인이-있었다": "training-labels",
+        "h-related-work": "related-work",
+        "선행-연구에서-확인한-것": "related-work",
+        "h-선행-연구에서-확인한-것": "related-work",
+        "h-embedding-finetuning": "embedding-finetuning",
+        "먼저-해-본-학습-임베딩-fine-tuning": "embedding-finetuning",
+        "h-먼저-해-본-학습-임베딩-fine-tuning": "embedding-finetuning",
         "h-method": "method",
         "방법": "method",
         "h-방법": "method",
         "h-reranker": "reranker",
-        "설명을-읽는-재정렬-모델리랭커": "reranker",
-        "h-설명을-읽는-재정렬-모델리랭커": "reranker",
         "h-data-pipeline": "data-pipeline",
-        "자료의-전체-흐름": "data-pipeline",
-        "h-자료의-전체-흐름": "data-pipeline",
-        "h-image-to-text": "image-to-text",
-        "그림을-글로-바꾸기": "image-to-text",
-        "h-그림을-글로-바꾸기": "image-to-text",
+        "데이터-파이프라인": "data-pipeline",
+        "h-데이터-파이프라인": "data-pipeline",
+        "h-captioning": "captioning",
+        "captioning-이미지를-텍스트로-바꾸기": "captioning",
+        "h-captioning-이미지를-텍스트로-바꾸기": "captioning",
         "h-sentence-synthesis": "sentence-synthesis",
-        "문장-합성과-거르기": "sentence-synthesis",
-        "h-문장-합성과-거르기": "sentence-synthesis",
-        "h-graded-labels": "graded-labels",
-        "한-문장에-30장씩-채점한-정답": "graded-labels",
-        "h-한-문장에-30장씩-채점한-정답": "graded-labels",
-        "h-training": "training",
-        "손실과-학습-설정": "training",
-        "h-손실과-학습-설정": "training",
+        "문장-합성과-filtering": "sentence-synthesis",
+        "h-문장-합성과-filtering": "sentence-synthesis",
+        "h-labeling": "labeling",
+        "labeling-한-문장에-30장씩-매긴-등급": "labeling",
+        "h-labeling-한-문장에-30장씩-매긴-등급": "labeling",
+        "h-training-method": "training-method",
+        "학습-방법-teacher의-등급을-label로-쓰는-supervised-learning": "training-method",
+        "h-학습-방법-teacher의-등급을-label로-쓰는-supervised-learning": "training-method",
+        "h-training-pipeline": "training-pipeline",
+        "학습-파이프라인": "training-pipeline",
+        "h-학습-파이프라인": "training-pipeline",
         "h-evaluation": "evaluation",
         "평가-설계": "evaluation",
         "h-평가-설계": "evaluation",
         "h-fixed-test": "fixed-test",
-        "시험을-먼저-고정했다": "fixed-test",
-        "h-시험을-먼저-고정했다": "fixed-test",
+        "test-set을-먼저-고정했다": "fixed-test",
+        "h-test-set을-먼저-고정했다": "fixed-test",
         "h-blind-judging": "blind-judging",
-        "어느-방식인지-가리고-판정하기": "blind-judging",
-        "h-어느-방식인지-가리고-판정하기": "blind-judging",
+        "llm-judge의-blind-평가": "blind-judging",
+        "h-llm-judge의-blind-평가": "blind-judging",
         "h-results": "results",
         "결과": "results",
         "h-결과": "results",
         "h-validation": "validation",
-        "검증-이득은-초반에-몰렸다": "validation",
-        "h-검증-이득은-초반에-몰렸다": "validation",
+        "validation-이득은-초반에-몰렸다": "validation",
+        "h-validation-이득은-초반에-몰렸다": "validation",
         "h-main-result": "main-result",
-        "시험-1위-어울림이-336에서-676로": "main-result",
-        "h-시험-1위-어울림이-336에서-676로": "main-result",
+        "test-p1이-336에서-676로": "main-result",
+        "h-test-p1이-336에서-676로": "main-result",
         "h-rank-quality": "rank-quality",
         "순서에-뜻이-생겼다": "rank-quality",
         "h-순서에-뜻이-생겼다": "rank-quality",
-        "h-robustness": "robustness",
-        "조건을-바꿔도-방향은-같았다": "robustness",
-        "h-조건을-바꿔도-방향은-같았다": "robustness",
+        "h-generalization": "generalization",
+        "처음-보는-데이터에서도-이득이-유지됐다": "generalization",
+        "h-처음-보는-데이터에서도-이득이-유지됐다": "generalization",
         "h-hiding": "hiding",
         "실패-자신-없는-추천을-숨기지-못했다": "hiding",
         "h-실패-자신-없는-추천을-숨기지-못했다": "hiding",
         "h-cost": "cost",
-        "지연과-메모리": "cost",
-        "h-지연과-메모리": "cost",
+        "latency와-메모리": "cost",
+        "h-latency와-메모리": "cost",
         "h-production": "production",
         "운영에-올린-결과": "production",
         "h-운영에-올린-결과": "production",
@@ -9225,152 +9233,172 @@
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig03_data.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig03_embedding.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig03_data.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig03_embedding.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig04_describe.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig04_data.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig04_describe.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig04_data.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig05_sentences.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig05_caption.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig05_sentences.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig05_caption.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig06_grading.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig06_sentences.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig06_grading.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig06_sentences.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig07_teacher.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig07_labeling.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig07_teacher.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig07_labeling.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig08_sources.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig08_teacher.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig08_sources.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig08_teacher.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig09_positives.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig09_sources.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig09_positives.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig09_sources.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig10_design.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig10_positives.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig10_design.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig10_positives.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig11_curve.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig11_training.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig11_curve.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig11_training.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig12_main.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig12_design.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig12_main.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig12_design.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig13_crosstab.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig13_curve.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig13_crosstab.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig13_curve.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig14_rank.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig14_main.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig14_rank.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig14_main.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig15_forest.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig15_crosstab.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig15_forest.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig15_crosstab.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig16_hide.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig16_rank.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig16_hide.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig16_rank.png",
           "tag": "img"
         },
         {
           "attribute": "href",
-          "value": "/assets/research/emoticon-reranker/figures/fig17_cost.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig17_forest.png",
           "tag": "a"
         },
         {
           "attribute": "src",
-          "value": "/assets/research/emoticon-reranker/figures/fig17_cost.png",
+          "value": "/assets/research/emoticon-reranker/figures/fig17_forest.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "href",
+          "value": "/assets/research/emoticon-reranker/figures/fig18_hide.png",
+          "tag": "a"
+        },
+        {
+          "attribute": "src",
+          "value": "/assets/research/emoticon-reranker/figures/fig18_hide.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "href",
+          "value": "/assets/research/emoticon-reranker/figures/fig19_cost.png",
+          "tag": "a"
+        },
+        {
+          "attribute": "src",
+          "value": "/assets/research/emoticon-reranker/figures/fig19_cost.png",
           "tag": "img"
         },
         {
@@ -9401,6 +9429,51 @@
         {
           "attribute": "href",
           "value": "https://github.com/songys/Chatbot_data",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2410.21801",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2306.06870",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2403.05428",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2403.05427",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2509.17749",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2007-40.pdf",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/1503.02531",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2203.05482",
+          "tag": "a"
+        },
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2309.10621",
           "tag": "a"
         }
       ],

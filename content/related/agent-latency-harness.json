@@ -61,7 +61,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "a594942615b86dbdeca8e8df0bd3c56c4b16f37b453480898ae5535c446b8a7d",
+    "inputHash": "db7e807805e95831ab9c28603a0a6a337aaa3376692f373d26139f1989f16c41",
     "status": "verified",
     "candidates": [
       {
@@ -119,14 +119,14 @@
       {
         "id": "emoticon-reranker",
         "sourceBlocks": [
+          "[\"tldr\",2]",
           "[\"production\",6]",
-          "[\"tldr\",8]",
           "[null,1]"
         ],
         "targetBlocks": [
           "[null,1]",
-          "[\"production\",5]",
-          "[\"tldr\",5]"
+          "[\"tldr\",6]",
+          "[\"production\",5]"
         ]
       },
       {
@@ -249,28 +249,9 @@
     ],
     "recommendations": [
       {
-        "id": "agent-memory-recall",
-        "relation": "evaluation_comparison",
-        "reason": "두 글의 합성 기억 과제에서 누설과 통과 여부는 보지만, 한쪽은 기억 품질 지표를 두지 않았고 다른 쪽은 회상 자체를 따로 측정해 평가 범위의 차이를 배울 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "agent-latency-harness",
-          "blockId": "[\"data\",3]",
-          "anchor": "data",
-          "quote": "기억을 쓰는 과제에는 기억 8개를 심음. 그 가운데 하나는 한 사람만 볼 수 있는 기억이고, 다른 사람이 받은 답에 이 내용이 나오면 누설로 판정함",
-          "hash": "d468ade76df3b89526f66e81f6ad204a2b82357522ede37517d72e0741d6f51b"
-        },
-        "targetEvidence": {
-          "articleId": "agent-memory-recall",
-          "blockId": "[\"questions\",1]",
-          "anchor": "questions",
-          "quote": "1편의 벤치마크에는 기억 품질 지표가 없었다. 지연, 통과 여부, 누설만 봤다. 이번에는 회상 자체를 재는 벤치마크를 따로 만들었다. 연구 질문은 여덟 개다.",
-          "hash": "067916c2c33dbfdb4048c4c023edde5d62d4b374ef72d8165f5ca61be6a5de90"
-        }
-      },
-      {
         "id": "inference-server",
         "relation": "evaluation_comparison",
-        "reason": "첫 글자 지연과 서버 선조회의 효과를 살핀 실험을, 반복 횟수가 적어 분산 해석에 주의해야 한다는 별도의 측정 한계와 함께 비교할 수 있습니다.",
+        "reason": "두 글 모두 설정을 바꿔 요청 지연과 입력 토큰 변화를 살피며, 반복 측정의 한계와 관찰 결과를 비교해 볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-latency-harness",
           "blockId": "[\"tldr\",3]",
@@ -280,16 +261,16 @@
         },
         "targetEvidence": {
           "articleId": "inference-server",
-          "blockId": "[\"측정의-한계\",1]",
-          "anchor": "측정의-한계",
-          "quote": "반복 횟수가 3~4회라 분산을 말하기 어려움. 경향을 보는 정도로 읽어야 함",
-          "hash": "3ff1941ff1edfd724f99d9d5eaa5963c02a2f1cd2e276818feb2b699ad1837d1"
+          "blockId": "[\"처리량과-지연\",7]",
+          "anchor": "처리량과-지연",
+          "quote": "긴 입력이 짧은 입력보다 빠른 게 처음에는 이상했는데, 수락률을 보면 설명이 됨. 긴 문서를 앞에 두고 쓰는 출력은 입력에 있는 표현을 다시 쓰는 경우가 많아서 draft가 잘 맞는 것으로 보이고(70% 안팎), 한 문장 질문에 대한 자유 서술은 덜 맞음(52~57%).",
+          "hash": "0fdfc3cd9dbd00505e8c9826fa41bf8e47e13c07ee57ce1a541b559e4bc77f9e"
         }
       },
       {
         "id": "thinkingcap",
         "relation": "related_method",
-        "reason": "요청 분류·본 에이전트·검증 단계별 추론 수준을 따로 조정하는 방식과, 추론량을 줄이면서 정답성을 유지하려는 학습 접근을 비교해 볼 수 있습니다.",
+        "reason": "요청 단계마다 추론 수준을 따로 조정하는 방식과 추론 비용을 줄이는 학습 접근의 차이를 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-latency-harness",
           "blockId": "[\"pipeline\",2]",

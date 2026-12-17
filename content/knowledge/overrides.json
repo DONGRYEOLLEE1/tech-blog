@@ -1,5 +1,8 @@
 {
   "pins": {
+    "agent-latency-harness": [
+      "agent-memory-recall"
+    ],
     "searchswarm": [
       "k-browsecomp"
     ]

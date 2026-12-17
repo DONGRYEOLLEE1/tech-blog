@@ -50,7 +50,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "787727d75248fbdf3661dc747482d02975fe5c58370af33818ff6852c74316ad",
+    "inputHash": "e5ada958514e441545937c9c15a6316922c00afd602565f64d306ea26859ae40",
     "status": "verified",
     "candidates": [
       {
@@ -132,16 +132,16 @@
         ]
       },
       {
-        "id": "agent-memory-recall",
+        "id": "emoticon-reranker",
         "sourceBlocks": [
-          "[\"candidates\",3]",
           "[\"candidates\",4]",
+          "[\"rerank\",2]",
           "[\"limitations\",1]"
         ],
         "targetBlocks": [
-          "[\"tldr\",1]",
-          "[\"scoring\",3]",
-          "[\"limitations\",4]"
+          "[\"reranker\",1]",
+          "[\"limitations\",1]",
+          "[\"tldr\",8]"
         ]
       },
       {
@@ -171,6 +171,19 @@
         ]
       },
       {
+        "id": "agent-memory-recall",
+        "sourceBlocks": [
+          "[\"candidates\",3]",
+          "[\"candidates\",4]",
+          "[\"limitations\",1]"
+        ],
+        "targetBlocks": [
+          "[\"tldr\",1]",
+          "[\"scoring\",3]",
+          "[\"limitations\",4]"
+        ]
+      },
+      {
         "id": "inference-server",
         "sourceBlocks": [
           "[\"failures\",1]",
@@ -194,19 +207,6 @@
           "[\"memory-efficient-layer-replication-with-lora\",19]",
           "[\"peft-v0100\",1]",
           "[\"ref\",2]"
-        ]
-      },
-      {
-        "id": "emoticon-reranker",
-        "sourceBlocks": [
-          "[\"candidates\",4]",
-          "[\"rerank\",2]",
-          "[\"tldr\",6]"
-        ],
-        "targetBlocks": [
-          "[\"reranker\",1]",
-          "[\"tldr\",8]",
-          "[\"limitations\",1]"
         ]
       },
       {
@@ -253,7 +253,7 @@
       {
         "id": "dense-retrieval",
         "relation": "concept_explanation",
-        "reason": "글을 블록으로 나누어 임베딩을 비교하는 구현이 dense retrieval의 문서·단락 벡터 검색과 어떻게 연결되는지 배울 수 있습니다.",
+        "reason": "문서를 블록으로 나누고 각 블록을 임베딩해 후보를 찾는 방식의 배경을 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
           "blockId": "[\"models\",30]",
@@ -272,7 +272,7 @@
       {
         "id": "reranking",
         "relation": "concept_explanation",
-        "reason": "후보별로 점수를 매겨 순서를 정하는 reranking의 기본 개념과, 후보 검색 뒤 상위 결과를 고르는 방식을 배울 수 있습니다.",
+        "reason": "후보마다 관련성 점수를 매겨 순서를 다시 정하는 reranking의 기본 개념을 익힐 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
           "blockId": "[\"rerank\",2]",
@@ -282,16 +282,16 @@
         },
         "targetEvidence": {
           "articleId": "reranking",
-          "blockId": "[\"결론\",1]",
-          "anchor": "결론",
-          "quote": "Reranking은 특정 쿼리에 가장 관련성이 높은 응답을 찾는 데 매우 유용한 방법입니다. 이는 dense retrieval을 개선하기 위한 키워드 검색의 보완 방식으로도 유용합니다. 이번 포스트에서는 키워드 검색을 통해 답을 포함할 가능성이 있는 20개의 문서를 먼저 검색한 뒤, 재정렬 엔드포인트를 사용하여 그 중 상위 3개를 선택함으로써 키워드 검색 결과를 크게 향상시켰습니다.",
-          "hash": "d03185c1f96687e82a0a21a6b9f63dba6fe3a917452f9793de8fe2ca09b0a0da"
+          "blockId": "[\"reranking\",1]",
+          "anchor": "reranking",
+          "quote": "Reranking은 다음과 같이 작동합니다: 각 (쿼리, 응답) 쌍에 대해 관련성 점수를 부여합니다. 이름에서 암시하듯이, 응답이 쿼리와 관련성이 높은 경우 높은 점수를 부여하고, 그렇지 않은 경우 낮은 점수를 부여합니다. 이 장에서는 이 모듈에서 이전에 찾은 위키피디아 검색 결과를 개선하기 위해 재정렬을 사용하는 방법에 대해 배울 것입니다.",
+          "hash": "4f0224bbf25b454693f37397948cea53af80d74aa9aaa9f4de74c1ea7f5cdf1c"
         }
       },
       {
         "id": "keyword-search",
         "relation": "concept_explanation",
-        "reason": "제목·본문의 단어를 활용하는 어휘 순위화가 키워드 검색과 어떻게 이어지는지 배울 수 있습니다.",
+        "reason": "단어를 기준으로 결과를 매칭하는 keyword search가 어휘 기반 후보 검색과 어떻게 연결되는지 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
           "blockId": "[\"candidates\",3]",
@@ -310,7 +310,7 @@
       {
         "id": "book-spine",
         "relation": "related_method",
-        "reason": "두 글 모두 후보를 먼저 검색한 뒤 재채점하며, 검색 단위와 유사도 기준이 어떻게 다른지 살펴볼 수 있습니다.",
+        "reason": "단어 기반 Jaccard 검색과 문자 n-gram BM25 검색의 후보 추출 방식을 비교해 볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
           "blockId": "[\"candidates\",3]",

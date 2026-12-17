@@ -28,7 +28,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "23d94872ad50b2520bcd7dc2ce721eacc2e8a361c7bc64b15f7d814ccb2e1d15",
+    "inputHash": "d41814000fcb6990676b8c88c51b91d20cf064bd62b6a369f83ef617a8bbfa83",
     "status": "verified",
     "candidates": [
       {
@@ -214,16 +214,16 @@
         ]
       },
       {
-        "id": "loftq",
+        "id": "emoticon-reranker",
         "sourceBlocks": [
-          "[\"main-results-qwen3-thinking-off\",2]",
-          "[\"introduction\",10]",
-          "[\"inference\",9]"
+          "[\"inference\",9]",
+          "[\"serving-framework-sglang\",1]",
+          "[\"training\",8]"
         ],
         "targetBlocks": [
-          "[\"glue-with-4-bit\",5]",
-          "[\"loftq\",1]",
-          "[\"experiments\",10]"
+          "[\"tldr\",6]",
+          "[\"training-pipeline\",4]",
+          "[\"cost\",2]"
         ]
       }
     ],
@@ -231,13 +231,13 @@
       {
         "id": "speculative-decoding-paper",
         "relation": "related_method",
-        "reason": "두 방식 모두 draft가 토큰을 제안하고 target model이 병렬 검증하는 speculative decoding 절차를 사용합니다.",
+        "reason": "DFlash는 diffusion으로 draft를 병렬 생성하고 AR target이 검증하며, 이 논문은 approximation model의 추측을 target model이 병렬 검증하는 speculative decoding을 설명합니다.",
         "sourceEvidence": {
           "articleId": "dflash",
-          "blockId": "[\"preliminary\",1]",
-          "anchor": "preliminary",
-          "quote": "Speculative decoding. target model $\\mathcal{M}_t$의 inference를 작은 draft model $\\mathcal{M}_d$로 가속함. 매 decoding cycle마다 draft model이 $\\gamma$개의 토큰을 제안하고 target model이 병렬로 검증함. 평균 per-token latency는",
-          "hash": "6c50b5fd4becbbe6ac2055c09253a33bfb1ea69b769690569937d187fbb51637"
+          "blockId": "[\"introduction\",4]",
+          "anchor": "introduction",
+          "quote": "DFlash의 아이디어는 이 둘을 결합하는 것임. draft는 diffusion으로 병렬 생성하고, 검증은 고품질 AR target model에게 맡겨 lossless를 보장함. 핵심 인사이트는 \"the target knows best\" — 큰 AR 모델의 hidden feature에는 이미 미래 토큰들에 대한 정보가 암묵적으로 담겨 있으므로, 이 feature를 조건으로 주면 아주 작은 diffusion drafter도 높은 품질의 draft를 만들 수 있다는 것임. draft model이 사실상 target model의 깊은 context feature를 활용하는 diffusion adapter로 동작하게 됨.",
+          "hash": "dd3c99a0e0db007cb33fc899332a2d6036a158a2807a26f5cded6a40df9c561c"
         },
         "targetEvidence": {
           "articleId": "speculative-decoding-paper",
