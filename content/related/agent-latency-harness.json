@@ -61,7 +61,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "4bb837fa9d857e4cc5a126f9b8782408d1bac58bf76e625c707ea4e0a2b46302",
+    "inputHash": "0ad141aa789a8de63b7056d5a40c191ad83e84aa041f56229977173feac98f6b",
     "status": "verified",
     "candidates": [
       {
@@ -117,16 +117,16 @@
         ]
       },
       {
-        "id": "speculative-decoding-paper",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[\"tldr\",3]",
-          "[\"cache\",1]",
-          "[\"closing\",3]"
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"closing\",5]"
         ],
         "targetBlocks": [
-          "[\"t5-xxl-walltime-실측\",15]",
-          "[\"introduction\",5]",
-          "[null,2]"
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",1]"
         ]
       },
       {
@@ -140,6 +140,19 @@
           "[\"error\",1]",
           "[\"error\",3]",
           "[\"refernce\",2]"
+        ]
+      },
+      {
+        "id": "speculative-decoding-paper",
+        "sourceBlocks": [
+          "[\"tldr\",3]",
+          "[\"cache\",1]",
+          "[\"closing\",3]"
+        ],
+        "targetBlocks": [
+          "[\"t5-xxl-walltime-실측\",15]",
+          "[\"introduction\",5]",
+          "[null,2]"
         ]
       },
       {
@@ -232,32 +245,38 @@
           "[\"input-embedding\",2]",
           "[\"self-attention\",5]"
         ]
-      },
-      {
-        "id": "related-articles-graph",
-        "sourceBlocks": [
-          "[\"router-effort\",1]",
-          "[\"limitations\",1]",
-          "[\"effort\",1]"
-        ],
-        "targetBlocks": [
-          "[\"candidates\",7]",
-          "[\"new-post\",6]",
-          "[\"limitations\",4]"
-        ]
       }
     ],
     "recommendations": [
       {
-        "id": "agent-memory-recall",
+        "id": "thinkingcap",
         "relation": "evaluation_comparison",
-        "reason": "두 글 모두 에이전트 과제를 합성 데이터로 평가하지만, 한쪽은 지연·통과·누설을 보고 다른 쪽은 회상 품질을 따로 측정합니다.",
+        "reason": "두 글 모두 에이전트 단계별 추론 설정을 바꿔 효율과 정확도 또는 지연의 변화를 살펴봅니다.",
         "sourceEvidence": {
           "articleId": "agent-latency-harness",
-          "blockId": "[null,3]",
-          "anchor": null,
-          "quote": "이 글은 근거 확인은 그대로 둔 채 요청 경로를 다시 짠 과정과, 그 결과를 합성 데이터 벤치마크로 잰 기록임. 측정은 2026년 9월 23–24일에 했고, 모델은 gpt-6-luna를 Responses API로 불렀음. 에이전트 루프는 OpenAI Agents SDK(JavaScript)로 돌렸고, 아래에서는 SDK라고 줄여 씀.",
-          "hash": "aa9c8c1c67900fab5a75db1b9f987e7ebec301352aa35cab4cb84848f984be02"
+          "blockId": "[\"router-effort\",1]",
+          "anchor": "router-effort",
+          "quote": "그림 9. 결함을 고친 코드에서 라우터의 추론 수준만 low와 none으로 바꿔 과제 묶음마다 번갈아 돌린 결과. 막대 하나가 같은 턴에서 none이 low보다 얼마나 늦게 끝났는지를 나타냄.",
+          "hash": "df0a4585ec8fdc646aed86aa89e50b7e4114301a3e109f67ffd60eb43545a99e"
+        },
+        "targetEvidence": {
+          "articleId": "thinkingcap",
+          "blockId": "[\"ablation\",1]",
+          "anchor": "ablation",
+          "quote": "Figure 5. The effect of each added component under the frozen protocol: (a) change in mean ID thinking tokens and (b) change in ID accuracy, with paired 95% bootstrap intervals (n = 800). Reference lines show the thresholds we fixed before the original screening: a component \"helps\" only if it shortens thinking by at least 10% without losing more than 5 pp of accuracy.",
+          "hash": "5b566111836d7ff936d919cc99ed5de02b8f5fa8ee78354b10178508785ee5c1"
+        }
+      },
+      {
+        "id": "agent-memory-recall",
+        "relation": "evaluation_comparison",
+        "reason": "두 글의 합성 벤치마크는 에이전트의 통과 여부와 정보 누설을 평가하며, 기억 회상 글은 기억 품질 지표를 별도로 측정합니다.",
+        "sourceEvidence": {
+          "articleId": "agent-latency-harness",
+          "blockId": "[\"principles\",2]",
+          "anchor": "principles",
+          "quote": "우선순위는 체감 지연, 토큰, 답 품질 순서로 둠. 요청 경로에 모델 호출을 더하는 개선은 받지 않기로 했음. 품질을 맨 뒤에 둔 것은 품질을 포기한다는 뜻이 아님. 품질은 2번의 근거 확인이 따로 지키고, 그 단계는 빼지 않음",
+          "hash": "7401648f1e83a7bb2a1a5920822507d4c71efa9407351ba8e46d08d4f99402aa"
         },
         "targetEvidence": {
           "articleId": "agent-memory-recall",

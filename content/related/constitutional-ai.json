@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "8f41713c331d13a4422edac554ac531f0bd5b7b4d28ee1df392b0c3bf7ff572b",
+    "inputHash": "bbe4b998f31d79919d139eed725b432eb5431b5b91986aef12cdf0d9acd46ccf",
     "status": "verified",
     "candidates": [
       {
@@ -56,16 +56,16 @@
         ]
       },
       {
-        "id": "prompt-tuning",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[\"introduction\",2]",
-          "[\"method\",1]",
-          "[\"supervised-stage-critique--revision\",2]"
+          "[\"rl-stage-rlaif\",1]",
+          "[\"정리\",1]",
+          "[\"introduction\",2]"
         ],
         "targetBlocks": [
-          "[\"introduction\",2]",
-          "[\"results\",1]",
-          "[\"ablation-study\",1]"
+          "[\"introduction\",5]",
+          "[\"비용-대비-성능\",1]",
+          "[\"toolscale-데이터-합성\",4]"
         ]
       },
       {
@@ -95,16 +95,16 @@
         ]
       },
       {
-        "id": "dflash",
+        "id": "prompt-tuning",
         "sourceBlocks": [
-          "[\"rl-stage-rlaif\",3]",
-          "[\"introduction\",3]",
+          "[\"introduction\",2]",
+          "[\"method\",1]",
           "[\"supervised-stage-critique--revision\",2]"
         ],
         "targetBlocks": [
-          "[\"main-results-qwen3-thinking-off\",9]",
-          "[\"introduction\",6]",
-          "[\"preliminary\",7]"
+          "[\"introduction\",2]",
+          "[\"results\",1]",
+          "[\"ablation-study\",1]"
         ]
       },
       {
@@ -118,6 +118,19 @@
           "[\"introduction\",1]",
           "[\"chain-of-thought-prompting\",1]",
           "[\"conclusions\",1]"
+        ]
+      },
+      {
+        "id": "dflash",
+        "sourceBlocks": [
+          "[\"rl-stage-rlaif\",3]",
+          "[\"introduction\",3]",
+          "[\"supervised-stage-critique--revision\",2]"
+        ],
+        "targetBlocks": [
+          "[\"main-results-qwen3-thinking-off\",9]",
+          "[\"introduction\",6]",
+          "[\"preliminary\",7]"
         ]
       },
       {
@@ -223,26 +236,13 @@
           "[\"peft-with-ia3\",14]",
           "[\"model-and-datasets\",4]"
         ]
-      },
-      {
-        "id": "zero-shot-learning",
-        "sourceBlocks": [
-          "[\"method\",1]",
-          "[\"introduction\",2]",
-          "[\"rl-stage-rlaif\",2]"
-        ],
-        "targetBlocks": [
-          "[\"when-some-annotated-data-is-available-1\",2]",
-          "[\"classification-as-nli\",7]",
-          "[null,5]"
-        ]
       }
     ],
     "recommendations": [
       {
         "id": "chain-of-thought",
         "relation": "related_method",
-        "reason": "AI 피드백 판단에 CoT를 적용하는 방식과 복잡한 추론을 중간 단계로 나누는 CoT prompting을 함께 살펴볼 수 있습니다.",
+        "reason": "AI 피드백 모델이 선호를 판단하기 전에 단계적 추론을 생성하는 방법을 CoT의 복잡한 문제 풀이와 함께 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "constitutional-ai",
           "blockId": "[\"rl-stage-rlaif\",2]",
@@ -256,6 +256,25 @@
           "anchor": "chain-of-thought-prompting",
           "quote": "여러 단계를 거쳐야하는 수학 문제와 같은 복잡한 추론을 통해 문제를 푸는 절차를 연구진은 고려하였음. 이건 전형적인 문제를 하나하나 분해하여 정답에 접근하는 방식임. 이 논문의 목표는 LLM에 유사한 CoT를 생성할 수 있는 기능을 부여하는 것입니다. 일관된 일련의 중간 추론 단계를 생성할 수 있는 능력을 LLM에 부여하는 것입니다.",
           "hash": "82ac1138b000944e339224661220eee68aa8b30584e7b60c99240027c33e995e"
+        }
+      },
+      {
+        "id": "alphallm",
+        "relation": "related_method",
+        "reason": "CAI의 자기 비판·수정으로 학습 데이터를 만드는 방식과 MCTS 결과로 LLM을 계속 훈련하는 자기 개선 접근을 비교해 볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "constitutional-ai",
+          "blockId": "[\"method\",1]",
+          "anchor": "method",
+          "quote": "CAI는 크게 두 단계로 구성됨. (1) Supervised stage — 모델의 self-critique·revision으로 SL 데이터를 만들어 초기 정렬을 잡고, (2) RL stage — AI가 만든 선호 라벨로 PM을 학습해 RLAIF로 성능을 끌어올림.",
+          "hash": "9c08f736e54f87525d67a09f1851f9faeeee66ed714dd8c0d89b3fa9bcb7de75"
+        },
+        "targetEvidence": {
+          "articleId": "alphallm",
+          "blockId": "[\"related-work\",3]",
+          "anchor": "related-work",
+          "quote": "이전 연구와는 달리, 우리는 LLM의 자기 개선을 위해 MCTS(Monte Carlo Tree Search)의 감독을 활용할 것을 제안합니다. MCTS의 output을 사용하여 LLM을 계속해서 훈련합니다. MCTS의 output은 기존의 sampling 데이터보다 더 품질이 더 좋기에 가능하며 이 품질의 차이는 LLM이 self-improving을 가능하게 만들어줍니다.",
+          "hash": "6f20c7c4d404228cddf29646d99e69ac40a0dff5c52a8dcb72f0e88b8119c51f"
         }
       }
     ]

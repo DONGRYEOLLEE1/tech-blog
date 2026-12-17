@@ -9067,6 +9067,83 @@
         }
       ],
       "pathEvidence": "explicit front matter permalink"
+    },
+    {
+      "id": "toolorchestra",
+      "sourcePath": "_posts/2026-12-17-toolorchestra.md",
+      "canonicalPath": "/paperreview/2026/12/17/toolorchestra.html",
+      "outputPath": "/paperreview/2026/12/17/toolorchestra.html",
+      "sourceDigest": "3aa44cfa4fb86198b58f8eb8b1b32fe298642a37a7559e40489347281dbc602f",
+      "headingIds": [
+        "introduction",
+        "related-work",
+        "method",
+        "문제-정의",
+        "orchestrator-8b와-도구-구성",
+        "reward-설계",
+        "학습-절차",
+        "toolscale-데이터-합성",
+        "experiments",
+        "메인-결과",
+        "도구-호출-분석",
+        "비용-대비-성능",
+        "일반화와-사용자-선호",
+        "conclusion"
+      ],
+      "legacyHeadingIds": {
+        "h-introduction": "introduction",
+        "h-related-work": "related-work",
+        "h-method": "method",
+        "h-문제-정의": "문제-정의",
+        "h-orchestrator-8b와-도구-구성": "orchestrator-8b와-도구-구성",
+        "h-reward-설계": "reward-설계",
+        "h-학습-절차": "학습-절차",
+        "h-toolscale-데이터-합성": "toolscale-데이터-합성",
+        "h-experiments": "experiments",
+        "h-메인-결과": "메인-결과",
+        "h-도구-호출-분석": "도구-호출-분석",
+        "h-비용-대비-성능": "비용-대비-성능",
+        "h-일반화와-사용자-선호": "일반화와-사용자-선호",
+        "h-conclusion": "conclusion"
+      },
+      "sourceResources": [
+        {
+          "attribute": "href",
+          "value": "https://arxiv.org/abs/2511.21689",
+          "tag": "a"
+        },
+        {
+          "attribute": "src",
+          "value": "/img/ToolOrchestra/figure2.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "src",
+          "value": "/img/ToolOrchestra/figure1.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "src",
+          "value": "/img/ToolOrchestra/figure3.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "src",
+          "value": "/img/ToolOrchestra/figure4.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "src",
+          "value": "/img/ToolOrchestra/figure5.png",
+          "tag": "img"
+        },
+        {
+          "attribute": "src",
+          "value": "/img/ToolOrchestra/figure6.png",
+          "tag": "img"
+        }
+      ],
+      "pathEvidence": "Jekyll default date/category/filename URL; live verification pending"
     }
   ],
   "warnings": [],

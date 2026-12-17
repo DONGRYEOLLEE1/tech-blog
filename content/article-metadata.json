@@ -1850,5 +1850,30 @@
       "alt": "정답 주입 상태별 두 판정 모두 통과 비율. 정답이 모두 주입된 39질의에서 luna 24, haiku 16. 일부만 주입된 18질의에서 0과 1. 하나도 주입되지 않은 25질의에서 둘 다 0. 정답 기억이 없는 R8 22질의에서 18과 16",
       "kind": "figure"
     }
+  },
+  "_posts/2026-12-17-toolorchestra.md": {
+    "id": "toolorchestra",
+    "description": "8B 모델이 GPT-5 같은 상위 모델과 검색·코드 도구를 언제 부를지 정확도·비용·사용자 선호 reward로 강화학습하는 NVIDIA의 ToolOrchestra 논문을 정리합니다.",
+    "language": "ko",
+    "contentType": "paper-review",
+    "conceptRefs": [
+      {
+        "id": "tool-use",
+        "role": "about"
+      },
+      {
+        "id": "reinforcement-learning",
+        "role": "applies"
+      },
+      {
+        "id": "agent-evaluation",
+        "role": "applies"
+      }
+    ],
+    "hero": {
+      "src": "/img/ToolOrchestra/figure4.png",
+      "alt": "HLE, FRAMES, Tau2-Bench에서 Orchestrator-8B, GPT-5, Claude Opus 4.1, Qwen3-235B-A22B의 정확도 막대그래프. Orchestrator-8B가 HLE 37.1, FRAMES 76.3, Tau2-Bench 80.2로 세 벤치마크 모두 가장 높음",
+      "kind": "figure"
+    }
   }
 }

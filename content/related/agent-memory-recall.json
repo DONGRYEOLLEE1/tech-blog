@@ -77,7 +77,7 @@
     ]
   },
   "entry": {
-    "inputHash": "dcce3be182d2408e75e8c108e5207542ec93d13eb94713a0b0927ba700c4e4f2",
+    "inputHash": "9efe644dfe4752d24ee28c5e635e6ae828c3ad27ae4c47f0c7dee124dd2596fd",
     "status": "verified",
     "candidates": [
       {
@@ -133,16 +133,16 @@
         ]
       },
       {
-        "id": "speculative-decoding-paper",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[\"cost-gap\",1]",
-          "[\"tldr\",9]",
-          "[\"references\",1]"
+          "[\"questions\",1]",
+          "[\"tldr\",11]",
+          "[\"cost-gap\",1]"
         ],
         "targetBlocks": [
-          "[\"연산량-트레이드오프\",3]",
-          "[\"다양한-모델에서의-empirical-α\",12]",
-          "[\"introduction\",10]"
+          "[\"experiments\",1]",
+          "[\"conclusion\",3]",
+          "[\"메인-결과\",15]"
         ]
       },
       {
@@ -172,6 +172,32 @@
         ]
       },
       {
+        "id": "speculative-decoding-paper",
+        "sourceBlocks": [
+          "[\"cost-gap\",1]",
+          "[\"tldr\",9]",
+          "[\"references\",1]"
+        ],
+        "targetBlocks": [
+          "[\"연산량-트레이드오프\",3]",
+          "[\"다양한-모델에서의-empirical-α\",12]",
+          "[\"introduction\",10]"
+        ]
+      },
+      {
+        "id": "related-articles-graph",
+        "sourceBlocks": [
+          "[\"tldr\",1]",
+          "[\"scoring\",3]",
+          "[\"limitations\",4]"
+        ],
+        "targetBlocks": [
+          "[\"candidates\",3]",
+          "[\"candidates\",4]",
+          "[\"limitations\",1]"
+        ]
+      },
+      {
         "id": "dflash",
         "sourceBlocks": [
           "[\"tldr\",9]",
@@ -198,19 +224,6 @@
         ]
       },
       {
-        "id": "related-articles-graph",
-        "sourceBlocks": [
-          "[\"tldr\",1]",
-          "[\"scoring\",3]",
-          "[\"limitations\",4]"
-        ],
-        "targetBlocks": [
-          "[\"candidates\",3]",
-          "[\"candidates\",4]",
-          "[\"limitations\",1]"
-        ]
-      },
-      {
         "id": "message-history",
         "sourceBlocks": [
           "[null,2]",
@@ -221,19 +234,6 @@
           "[\"message-history\",3]",
           "[\"message-history\",1]",
           "[\"message-history\",4]"
-        ]
-      },
-      {
-        "id": "transformer",
-        "sourceBlocks": [
-          "[\"embedding-table\",3]",
-          "[\"query-embedding\",1]",
-          "[\"references\",1]"
-        ],
-        "targetBlocks": [
-          "[\"input-embedding\",2]",
-          "[\"self-attention-1\",19]",
-          "[\"self-attention\",11]"
         ]
       },
       {
@@ -250,37 +250,56 @@
         ]
       },
       {
-        "id": "rnn",
+        "id": "transformer",
         "sourceBlocks": [
-          "[\"before\",1]",
-          "[\"conclusion\",1]",
-          "[\"design\",2]"
+          "[\"embedding-table\",3]",
+          "[\"query-embedding\",1]",
+          "[\"references\",1]"
         ],
         "targetBlocks": [
-          "[\"irnn\",5]",
-          "[\"long-term-dependency\",1]",
-          "[\"abstract\",5]"
+          "[\"input-embedding\",2]",
+          "[\"self-attention-1\",19]",
+          "[\"self-attention\",11]"
         ]
       },
       {
-        "id": "thinkingcap",
+        "id": "keyword-search",
         "sourceBlocks": [
-          "[\"statistics\",1]",
-          "[\"appendix-results\",17]",
-          "[\"result-answers\",2]"
+          "[\"tldr\",1]",
+          "[\"conclusion\",1]",
+          "[\"leaks\",1]"
         ],
         "targetBlocks": [
-          "[\"setup-eval\",6]",
-          "[\"followups\",5]",
-          "[\"ablation\",1]"
+          "[\"conclusion\",2]",
+          "[\"querying-the-wikipedia-dataset-using-keyword-matching\",4]",
+          "[\"conclusion\",5]"
         ]
       }
     ],
     "recommendations": [
       {
+        "id": "dense-retrieval",
+        "relation": "concept_explanation",
+        "reason": "회상에서 임베딩 점수를 글자 겹침과 결합하는 방식이 나오며, 이 글은 임베딩으로 의미가 비슷한 문서를 찾는 Dense Retrieval을 설명합니다.",
+        "sourceEvidence": {
+          "articleId": "agent-memory-recall",
+          "blockId": "[\"tldr\",1]",
+          "anchor": "tldr",
+          "quote": "회상을 바꿨다. 이전에는 라우터가 회상이라고 판단할 때만 글자 2-gram으로 찾고 기억 1,200자를 관련도와 상관없이 모든 답에 붙였다. 지금은 SQL 범위 조건을 먼저 건 뒤 웹 조사나 쓰기가 섞이지 않은 답 요청마다 글자와 임베딩 점수를 합쳐 하한을 넘는 기억만 넣고, 늘 붙는 기억은 사람이 직접 말한 부탁과 오늘 새로 기억한 것(400자)만 남겼다.",
+          "hash": "b3727f87b20c4d10c2c703d7eef2b600368fdc1ab0f54d6cc6c3d05216f8f15a"
+        },
+        "targetEvidence": {
+          "articleId": "dense-retrieval",
+          "blockId": "[\"querying-the-dataset-using-dense-retrieval\",1]",
+          "anchor": "querying-the-dataset-using-dense-retrieval",
+          "quote": "Dense Retrieval은 query와 유사한 문서를 찾기위해 text embedding을 사용합니다. Embedding은 숫자로 된 긴 리스트 데이터인 vector를 텍스트의 각각(token)에 할당합니다. Embedding에서의 주요 속성 중 하나는 비슷한 텍스트 조각이 비슷한 벡터로 이동한다는 것입니다.",
+          "hash": "f7396af47501ae2109752e37f93113ae64f0e1f15b7a584115a015b911de96bf"
+        }
+      },
+      {
         "id": "semantic-search",
         "relation": "concept_explanation",
-        "reason": "하이브리드 회상에서 임베딩으로 말뜻을 반영하는 방식을 쓰며, 이 글은 의미 검색과 임베딩이 비슷한 문장을 찾는 원리를 설명합니다.",
+        "reason": "회상에 임베딩 기반 말뜻 점수를 쓰므로, 이 글에서 임베딩이 문장 의미의 유사성을 표현하는 방식을 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-memory-recall",
           "blockId": "[\"scoring\",3]",
@@ -297,9 +316,9 @@
         }
       },
       {
-        "id": "dense-retrieval",
+        "id": "keyword-search",
         "relation": "concept_explanation",
-        "reason": "회상 점수에 임베딩 유사도를 더하는 방식을 쓰며, 이 글은 Dense Retrieval이 임베딩으로 의미가 비슷한 문서를 찾는 원리를 설명합니다.",
+        "reason": "회상은 글자 2-gram과 임베딩을 함께 쓰며, 이 글은 키워드 검색이 단어 일치에 의존하고 의미를 활용하지 못하는 점을 설명합니다.",
         "sourceEvidence": {
           "articleId": "agent-memory-recall",
           "blockId": "[\"tldr\",1]",
@@ -308,11 +327,11 @@
           "hash": "b3727f87b20c4d10c2c703d7eef2b600368fdc1ab0f54d6cc6c3d05216f8f15a"
         },
         "targetEvidence": {
-          "articleId": "dense-retrieval",
-          "blockId": "[\"querying-the-dataset-using-dense-retrieval\",1]",
-          "anchor": "querying-the-dataset-using-dense-retrieval",
-          "quote": "Dense Retrieval은 query와 유사한 문서를 찾기위해 text embedding을 사용합니다. Embedding은 숫자로 된 긴 리스트 데이터인 vector를 텍스트의 각각(token)에 할당합니다. Embedding에서의 주요 속성 중 하나는 비슷한 텍스트 조각이 비슷한 벡터로 이동한다는 것입니다.",
-          "hash": "f7396af47501ae2109752e37f93113ae64f0e1f15b7a584115a015b911de96bf"
+          "articleId": "keyword-search",
+          "blockId": "[\"conclusion\",2]",
+          "anchor": "conclusion",
+          "quote": "Keyword search는 단어들을 기준으로 결과값을 매칭하기에 문장의 의미를 활용하진 못합니다. 이는 다음과 같은 문장에 대해선 더 어려운 과제로 인식할 수 있습니다.",
+          "hash": "31a5b1df12eb14cccc7716f9f8d89a0275efb6302e89b69ea0aef2210a434ab0"
         }
       }
     ]

@@ -1,0 +1,280 @@
+{
+  "version": 2,
+  "id": "toolorchestra",
+  "model": "openai/gpt-6-luna",
+  "settings": {
+    "seed": 7,
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "embeddingProfile": "f04e459161521d4b",
+  "facts": {
+    "inputHash": "ea844b998cf6a6cbd45a26e61be259da221e2578c9f2f5912f78fc8fe7782d2c",
+    "status": "verified",
+    "facts": [
+      {
+        "id": "tool-use",
+        "role": "about",
+        "evidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"introduction\",2]",
+          "anchor": "introduction",
+          "quote": "저자들은 사람이 어려운 문제를 풀 때 전문가나 더 정교한 시스템을 불러 쓰듯, 모델도 자기보다 똑똑한 모델을 \"도구\"로 부를 수 있어야 한다고 봄. 이를 orchestration paradigm이라 부르고, 중심에 있는 orchestrator 모델이 과제를 잘게 나눠 적절한 도구(모델 포함)에 맡기는 composite system을 제안함. 도구마다 성능과 비용이 다르기 때문에, orchestrator는 정답률과 비용, 그리고 사용자가 원하는 도구 선호까지 함께 고려해야 함.",
+          "hash": "d3a0a28c85e92900ad61e83162bd97753ef0606a0e21bff4d77e83961a5bebf0"
+        }
+      },
+      {
+        "id": "reinforcement-learning",
+        "role": "applies",
+        "evidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"introduction\",5]",
+          "anchor": "introduction",
+          "quote": "그래서 저자들은 orchestration을 프롬프팅이 아닌 별도의 학습 문제로 다뤄야 한다고 결론 내리고, 작은 모델을 end-to-end RL로 학습시키는 ToolOrchestra를 제안함.",
+          "hash": "fd8b9831fe6590f9662888233cee71965c4fc243d10b34182987d10660d07bb4"
+        }
+      },
+      {
+        "id": "agent-evaluation",
+        "role": "applies",
+        "evidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "평가는 HLE(text-only subset), FRAMES(multi-hop factuality), τ2\\tau^2-Bench(대화형 function calling) 세 벤치마크에서 함. Baseline은 같은 LLM을 (1) 도구 없이, (2) basic tools만, (3) basic tools + specialized + generalist LLM 전체를 주고 프롬프트로 orchestrator를 시킨 세 설정임. 비용은 API 모델은 공식 가격, 오픈소스는 Together AI 가격으로 계산하고, temperature 0, 최대 50 turn으로 고정함.",
+          "hash": "7cd23d39e5026b813f0c56323eab86cd4de781d1cff316e5dbdfda185ea419d6"
+        }
+      }
+    ],
+    "review": []
+  },
+  "entry": {
+    "inputHash": "3c49d6f16bb928c3b6730d51775bd6619af9347654def485b89f1c4654e64aff",
+    "status": "verified",
+    "candidates": [
+      {
+        "id": "k-browsecomp",
+        "sourceBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",1]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",4]",
+          "[\"정리\",1]",
+          "[\"setup\",2]"
+        ]
+      },
+      {
+        "id": "speculative-decoding-paper",
+        "sourceBlocks": [
+          "[\"introduction\",6]",
+          "[\"related-work\",1]",
+          "[\"메인-결과\",2]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",8]",
+          "[\"related-work\",3]",
+          "[\"t5-xxl-walltime-실측\",7]"
+        ]
+      },
+      {
+        "id": "searchswarm",
+        "sourceBlocks": [
+          "[\"experiments\",1]",
+          "[\"related-work\",1]",
+          "[\"학습-절차\",2]"
+        ],
+        "targetBlocks": [
+          "[\"experiments\",1]",
+          "[\"harness의-효과\",1]",
+          "[\"supervised-fine-tuning\",2]"
+        ]
+      },
+      {
+        "id": "bfcl-reasoning-option",
+        "sourceBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"문제-정의\",2]"
+        ],
+        "targetBlocks": [
+          "[\"error\",1]",
+          "[\"error\",3]",
+          "[\"solution\",3]"
+        ]
+      },
+      {
+        "id": "dflash",
+        "sourceBlocks": [
+          "[\"introduction\",6]",
+          "[\"학습-절차\",3]",
+          "[\"메인-결과\",2]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",6]",
+          "[\"experiments\",1]",
+          "[\"main-results-qwen3-thinking-off\",9]"
+        ]
+      },
+      {
+        "id": "alphallm",
+        "sourceBlocks": [
+          "[\"introduction\",5]",
+          "[\"reward-설계\",2]",
+          "[\"orchestrator-8b와-도구-구성\",1]"
+        ],
+        "targetBlocks": [
+          "[\"related-work\",3]",
+          "[\"introduction\",12]",
+          "[\"problem-formulation\",1]"
+        ]
+      },
+      {
+        "id": "agent-latency-harness",
+        "sourceBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",1]"
+        ],
+        "targetBlocks": [
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"closing\",5]"
+        ]
+      },
+      {
+        "id": "constitutional-ai",
+        "sourceBlocks": [
+          "[\"introduction\",5]",
+          "[\"비용-대비-성능\",1]",
+          "[\"toolscale-데이터-합성\",4]"
+        ],
+        "targetBlocks": [
+          "[\"rl-stage-rlaif\",1]",
+          "[\"정리\",1]",
+          "[\"introduction\",2]"
+        ]
+      },
+      {
+        "id": "ziya2",
+        "sourceBlocks": [
+          "[\"메인-결과\",1]",
+          "[\"introduction\",7]",
+          "[\"experiments\",1]"
+        ],
+        "targetBlocks": [
+          "[\"baselines\",3]",
+          "[\"introduction\",9]",
+          "[\"evaluation\",1]"
+        ]
+      },
+      {
+        "id": "langgraph-structured-streaming",
+        "sourceBlocks": [
+          "[\"introduction\",2]",
+          "[\"conclusion\",4]",
+          "[\"일반화와-사용자-선호\",2]"
+        ],
+        "targetBlocks": [
+          "[\"baseline\",2]",
+          "[\"구조-분석\",2]",
+          "[\"environment\",1]"
+        ]
+      },
+      {
+        "id": "inference-server",
+        "sourceBlocks": [
+          "[\"메인-결과\",1]",
+          "[\"experiments\",1]",
+          "[\"conclusion\",3]"
+        ],
+        "targetBlocks": [
+          "[\"벤치마크\",4]",
+          "[\"처리량과-지연\",9]",
+          "[\"작업-유형별-수락률\",2]"
+        ]
+      },
+      {
+        "id": "qlora",
+        "sourceBlocks": [
+          "[\"introduction\",7]",
+          "[\"메인-결과\",1]",
+          "[\"학습-절차\",3]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",11]",
+          "[\"qlora-vs-standard-finetuning\",4]",
+          "[\"etc\",1]"
+        ]
+      },
+      {
+        "id": "thinkingcap",
+        "sourceBlocks": [
+          "[\"introduction\",5]",
+          "[\"conclusion\",1]",
+          "[\"related-work\",2]"
+        ],
+        "targetBlocks": [
+          "[\"conclusion\",1]",
+          "[\"tldr\",17]",
+          "[\"resources\",2]"
+        ]
+      },
+      {
+        "id": "agent-memory-recall",
+        "sourceBlocks": [
+          "[\"experiments\",1]",
+          "[\"conclusion\",3]",
+          "[\"메인-결과\",15]"
+        ],
+        "targetBlocks": [
+          "[\"questions\",1]",
+          "[\"tldr\",11]",
+          "[\"cost-gap\",1]"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "searchswarm",
+        "relation": "evaluation_comparison",
+        "reason": "두 연구 모두 에이전트 평가를 수행하지만, ToolOrchestra는 HLE·FRAMES·τ2-Bench를, SearchSwarm은 BrowseComp 계열·GAIA 등을 사용해 평가 과제 구성이 어떻게 다른지 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "평가는 HLE(text-only subset), FRAMES(multi-hop factuality), τ2\\tau^2-Bench(대화형 function calling) 세 벤치마크에서 함. Baseline은 같은 LLM을 (1) 도구 없이, (2) basic tools만, (3) basic tools + specialized + generalist LLM 전체를 주고 프롬프트로 orchestrator를 시킨 세 설정임. 비용은 API 모델은 공식 가격, 오픈소스는 Together AI 가격으로 계산하고, temperature 0, 최대 50 turn으로 고정함.",
+          "hash": "7cd23d39e5026b813f0c56323eab86cd4de781d1cff316e5dbdfda185ea419d6"
+        },
+        "targetEvidence": {
+          "articleId": "searchswarm",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "base model은 Tongyi DeepResearch-30B-A3B이며, BrowseComp·BrowseComp-ZH·GAIA·xbench-DeepSearch-2505 네 벤치마크로 평가함. (judge model은 DeepSeek-V4-Flash, 판정은 수기 검증)",
+          "hash": "7814b0ea9aa504324e656a8083505a009feb780fd635ba1c6f27197727784642"
+        }
+      },
+      {
+        "id": "agent-memory-recall",
+        "relation": "evaluation_comparison",
+        "reason": "ToolOrchestra는 HLE·FRAMES·τ2-Bench에서 도구 설정별 성능과 비용을 평가하고, 이 연구는 회상 품질을 별도 벤치마크로 측정해 평가 범위의 차이를 보여줍니다.",
+        "sourceEvidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "평가는 HLE(text-only subset), FRAMES(multi-hop factuality), τ2\\tau^2-Bench(대화형 function calling) 세 벤치마크에서 함. Baseline은 같은 LLM을 (1) 도구 없이, (2) basic tools만, (3) basic tools + specialized + generalist LLM 전체를 주고 프롬프트로 orchestrator를 시킨 세 설정임. 비용은 API 모델은 공식 가격, 오픈소스는 Together AI 가격으로 계산하고, temperature 0, 최대 50 turn으로 고정함.",
+          "hash": "7cd23d39e5026b813f0c56323eab86cd4de781d1cff316e5dbdfda185ea419d6"
+        },
+        "targetEvidence": {
+          "articleId": "agent-memory-recall",
+          "blockId": "[\"questions\",1]",
+          "anchor": "questions",
+          "quote": "1편의 벤치마크에는 기억 품질 지표가 없었다. 지연, 통과 여부, 누설만 봤다. 이번에는 회상 자체를 재는 벤치마크를 따로 만들었다. 연구 질문은 여덟 개다.",
+          "hash": "067916c2c33dbfdb4048c4c023edde5d62d4b374ef72d8165f5ca61be6a5de90"
+        }
+      }
+    ]
+  }
+}

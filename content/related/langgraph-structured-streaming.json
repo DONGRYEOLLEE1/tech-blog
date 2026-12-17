@@ -50,7 +50,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "49d25e24ea4e82b0b710bab12ecf157ffd61ddbd7d10660167f49970f206409c",
+    "inputHash": "9613c77aac6bc8e12fa5cc146adb0d326da08f75e2868ccea37adb207ad677c7",
     "status": "abstained",
     "candidates": [
       {
@@ -119,16 +119,16 @@
         ]
       },
       {
-        "id": "k-browsecomp",
+        "id": "searchswarm",
         "sourceBlocks": [
-          "[\"baseline\",2]",
+          "[\"baseline\",5]",
           "[\"구조-분석\",2]",
-          "[\"problem\",1]"
+          "[\"problem\",2]"
         ],
         "targetBlocks": [
-          "[\"introduction\",4]",
-          "[\"setup\",2]",
-          "[\"failure-mode-taxonomy-f0f8\",3]"
+          "[\"main-distributes-sub-executes\",2]",
+          "[\"supervised-fine-tuning\",1]",
+          "[\"harness의-효과\",2]"
         ]
       },
       {
@@ -145,16 +145,16 @@
         ]
       },
       {
-        "id": "searchswarm",
+        "id": "k-browsecomp",
         "sourceBlocks": [
-          "[\"baseline\",5]",
+          "[\"baseline\",2]",
           "[\"구조-분석\",2]",
-          "[\"problem\",2]"
+          "[\"problem\",1]"
         ],
         "targetBlocks": [
-          "[\"main-distributes-sub-executes\",2]",
-          "[\"supervised-fine-tuning\",1]",
-          "[\"harness의-효과\",2]"
+          "[\"introduction\",4]",
+          "[\"setup\",2]",
+          "[\"failure-mode-taxonomy-f0f8\",3]"
         ]
       },
       {
@@ -210,6 +210,19 @@
         ]
       },
       {
+        "id": "toolorchestra",
+        "sourceBlocks": [
+          "[\"baseline\",2]",
+          "[\"구조-분석\",2]",
+          "[\"environment\",1]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",2]",
+          "[\"conclusion\",4]",
+          "[\"일반화와-사용자-선호\",2]"
+        ]
+      },
+      {
         "id": "peft-features-0100",
         "sourceBlocks": [
           "[\"구조-분석\",2]",
@@ -220,19 +233,6 @@
           "[\"memory-efficient-layer-replication-with-lora\",7]",
           "[\"layer-replication\",2]",
           "[\"deprecations\",1]"
-        ]
-      },
-      {
-        "id": "bard-api-troubleshooting",
-        "sourceBlocks": [
-          "[\"구조-분석\",2]",
-          "[\"baseline\",4]",
-          "[\"problem\",1]"
-        ],
-        "targetBlocks": [
-          "[\"1️⃣\",1]",
-          "[\"2️⃣\",1]",
-          "[\"solution\",1]"
         ]
       }
     ],
