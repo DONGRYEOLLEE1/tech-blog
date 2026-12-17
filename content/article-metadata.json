@@ -1878,7 +1878,7 @@
   },
   "_posts/2026-12-17-emoticon-reranker.md": {
     "id": "emoticon-reranker",
-    "description": "메신저 이모티콘 추천의 1위 품질을 올리려고 LLM으로 문장을 합성하고 문장마다 그림 30장을 채점해 작은 리랭커를 학습한 뒤, 미리 고정한 시험 문장 250개로 기존 임베딩 방식과 비교한 기록입니다.",
+    "description": "메신저 이모티콘 추천의 P@1을 올리려고 LLM으로 문장을 합성하고 문장마다 이미지 30장을 채점해 작은 reranker를 학습한 기록입니다. 선행 연구, 데이터와 학습 파이프라인, loss 설계, 고정한 test set에서 한 비교까지 다룹니다.",
     "language": "ko",
     "contentType": "research",
     "conceptRefs": [
@@ -1900,8 +1900,8 @@
       }
     ],
     "hero": {
-      "src": "/assets/research/emoticon-reranker/figures/fig12_main.png",
-      "alt": "세 방식의 시험 결과 막대그래프. 1위가 어울린 비율은 기존 방식 33.6%, 설명만 추가 46.0%, 재정렬 모델 67.6%다. 1위가 딱 맞은 비율은 13.2%, 19.6%, 34.8%다. 상위 3장 안에 어울리는 그림이 있는 비율은 56.4%, 67.2%, 83.6%다. 상위 8장 안은 기존 방식 78.0%, 재정렬 모델 92.4%다",
+      "src": "/assets/research/emoticon-reranker/figures/fig14_main.png",
+      "alt": "세 방식의 test 결과 막대그래프. P@1은 baseline 33.6%, caption만 추가 46.0%, reranker 67.6%다. P@1 (strict)는 13.2%, 19.6%, 34.8%다. Hit@3은 56.4%, 67.2%, 83.6%다. Hit@8은 baseline 78.0%, reranker 92.4%다",
       "kind": "figure"
     }
   }

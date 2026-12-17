@@ -50,7 +50,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "f63c4c9a42f2de2ff9f52e12c4f7f57bc21d6db5d62ffbe21095065e4d8cd27f",
+    "inputHash": "eaa4b81ec954d1a336a5d81acdd5ca39b36f816091913df3242f2b7ec7faa1ff",
     "status": "verified",
     "candidates": [
       {
@@ -106,16 +106,16 @@
         ]
       },
       {
-        "id": "dflash",
+        "id": "emoticon-reranker",
         "sourceBlocks": [
-          "[\"introduction\",6]",
-          "[\"학습-절차\",3]",
-          "[\"메인-결과\",2]"
+          "[\"conclusion\",3]",
+          "[\"메인-결과\",1]",
+          "[\"introduction\",8]"
         ],
         "targetBlocks": [
-          "[\"introduction\",6]",
-          "[\"experiments\",1]",
-          "[\"main-results-qwen3-thinking-off\",9]"
+          "[\"conclusion\",1]",
+          "[\"tldr\",1]",
+          "[\"references\",7]"
         ]
       },
       {
@@ -142,6 +142,19 @@
           "[null,3]",
           "[\"prefetch\",1]",
           "[\"closing\",5]"
+        ]
+      },
+      {
+        "id": "dflash",
+        "sourceBlocks": [
+          "[\"introduction\",6]",
+          "[\"학습-절차\",3]",
+          "[\"메인-결과\",2]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",6]",
+          "[\"experiments\",1]",
+          "[\"main-results-qwen3-thinking-off\",9]"
         ]
       },
       {
@@ -181,19 +194,6 @@
           "[\"baseline\",2]",
           "[\"구조-분석\",2]",
           "[\"environment\",1]"
-        ]
-      },
-      {
-        "id": "emoticon-reranker",
-        "sourceBlocks": [
-          "[\"orchestrator-8b와-도구-구성\",1]",
-          "[\"conclusion\",3]",
-          "[\"introduction\",8]"
-        ],
-        "targetBlocks": [
-          "[\"tldr\",3]",
-          "[\"conclusion\",1]",
-          "[\"references\",4]"
         ]
       },
       {
@@ -239,8 +239,8 @@
     "recommendations": [
       {
         "id": "searchswarm",
-        "relation": "related_method",
-        "reason": "도구와 모델을 조합하는 오케스트레이션과 하위 에이전트 위임 하네스의 구체적 설계 차이를 살펴볼 수 있습니다.",
+        "relation": "evaluation_comparison",
+        "reason": "두 연구의 에이전트 평가에서 사용한 벤치마크와 설정을 비교해 평가 범위의 차이를 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "toolorchestra",
           "blockId": "[\"experiments\",1]",
@@ -250,10 +250,29 @@
         },
         "targetEvidence": {
           "articleId": "searchswarm",
-          "blockId": "[\"harness의-효과\",1]",
-          "anchor": "harness의-효과",
-          "quote": "200문항 BrowseComp subset에서 DeepSeek V3.2로 ablation을 수행: (1) 원래 Tongyi DeepResearch framework 47.7 → (2) call_sub_agent 도구를 schema만 알려준 경우 50.0 (+2.3) → (3) full harness 57.7 (+10.0). 도구만 제공하면 향상은 미미하고, 위임 장려·포괄적 brief·citation 보고 같은 설계 원칙을 갖춘 full harness에서 큰 폭의 향상이 나옴.",
-          "hash": "765d4f753b53a0e5f12fdc3cac283d9e37dbe2870470cd8762492b9cad8d4812"
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "base model은 Tongyi DeepResearch-30B-A3B이며, BrowseComp·BrowseComp-ZH·GAIA·xbench-DeepSearch-2505 네 벤치마크로 평가함. (judge model은 DeepSeek-V4-Flash, 판정은 수기 검증)",
+          "hash": "7814b0ea9aa504324e656a8083505a009feb780fd635ba1c6f27197727784642"
+        }
+      },
+      {
+        "id": "agent-latency-harness",
+        "relation": "application_example",
+        "reason": "모델이 도구에 과제를 맡기는 오케스트레이션 개념이 실제 에이전트 요청 경로 재설계에서 어떻게 적용되는지 볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"introduction\",2]",
+          "anchor": "introduction",
+          "quote": "저자들은 사람이 어려운 문제를 풀 때 전문가나 더 정교한 시스템을 불러 쓰듯, 모델도 자기보다 똑똑한 모델을 \"도구\"로 부를 수 있어야 한다고 봄. 이를 orchestration paradigm이라 부르고, 중심에 있는 orchestrator 모델이 과제를 잘게 나눠 적절한 도구(모델 포함)에 맡기는 composite system을 제안함. 도구마다 성능과 비용이 다르기 때문에, orchestrator는 정답률과 비용, 그리고 사용자가 원하는 도구 선호까지 함께 고려해야 함.",
+          "hash": "d3a0a28c85e92900ad61e83162bd97753ef0606a0e21bff4d77e83961a5bebf0"
+        },
+        "targetEvidence": {
+          "articleId": "agent-latency-harness",
+          "blockId": "[\"prefetch\",1]",
+          "anchor": "prefetch",
+          "quote": "분류 결과에 기간이나 검색어가 있으면 서버가 모델을 부르지 않고 일정과 가계부를 미리 읽고 페이지 검색도 미리 돌려 둠. 조회끼리는 병렬로 돌고, 하나가 실패하면 본 에이전트가 직접 읽게 둠.",
+          "hash": "23de7ae411c19330eeb33afb7d77e3efa131d5e999b21569e5bd8419b0f5aad0"
         }
       }
     ]

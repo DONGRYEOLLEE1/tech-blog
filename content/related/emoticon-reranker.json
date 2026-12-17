@@ -10,7 +10,7 @@
   },
   "embeddingProfile": "f04e459161521d4b",
   "facts": {
-    "inputHash": "fc574041cde32b6a20938f9be65969752c7656a2c96a889aaa91c1ae579fa1ac",
+    "inputHash": "1724ce3be19ff2538e407600d90d27ccf8054734af48359a5a194f62d33f891a",
     "status": "verified",
     "facts": [
       {
@@ -20,8 +20,8 @@
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
           "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
         }
       },
       {
@@ -31,8 +31,8 @@
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
           "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
         }
       },
       {
@@ -40,10 +40,10 @@
         "role": "applies",
         "evidence": {
           "articleId": "emoticon-reranker",
-          "blockId": "[\"graded-labels\",1]",
-          "anchor": "graded-labels",
-          "quote": "문장마다 그림 30장을 골라 전부 채점했다. 채점은 GPT-6.2 Sol이 맡았고, 이 글에서는 정답을 만드는 이 모델을 교사 모델이라고 부른다. 학습 문장의 후보는 그림 6의 네 방법으로 골랐고, 검증 문장의 후보는 시험과 같은 규칙(기존 방식의 상위 20장과 설명 임베딩의 상위 10장)으로 골랐다.",
-          "hash": "72fbaf20405e48a949a6896c5555741bfe051959d1794ee388d999602426e12a"
+          "blockId": "[\"data-pipeline\",1]",
+          "anchor": "data-pipeline",
+          "quote": "학습에는 문장과 이미지, 둘이 얼마나 어울리는지 나타낸 점수가 필요하다. 문장과 이미지를 따로 준비해 train, validation, test로 나누고, train과 validation에 점수를 붙였다.",
+          "hash": "a71ae4be15ce15d928160ba45a19213b712e230328d4f8c96533986a78d457d5"
         }
       },
       {
@@ -51,17 +51,17 @@
         "role": "applies",
         "evidence": {
           "articleId": "emoticon-reranker",
-          "blockId": "[\"training\",6]",
-          "anchor": "training",
-          "quote": "| 학습 방식 | | LoRA(참고 5) r 32, alpha 64. 점수를 내는 마지막 층은 전체 학습, 32비트 정밀도 |",
-          "hash": "0994dd34f7a52e6a7507153b210296cb39a992191c22329335baa57109f33c0e"
+          "blockId": "[\"training-pipeline\",4]",
+          "anchor": "training-pipeline",
+          "quote": "| 학습한 파라미터 | | LoRA r 32, alpha 64, dropout 0.05. attention과 MLP의 linear layer에 붙였다. 점수를 내는 head는 전체 학습. 모두 735만 개(4.7%) |",
+          "hash": "c661d0126583e0b10e55b416244717972848ee06ef1307e2ccf31f3d2fca9160"
         }
       }
     ],
     "review": []
   },
   "entry": {
-    "inputHash": "416b5849d28aad04f842a5caf59d35da75316565bcb503c8b424f9f2de830043",
+    "inputHash": "61683bc3cac107e49fcb7814a3d794bc0ae578378c5a52015d2ce7647e28a056",
     "status": "verified",
     "candidates": [
       {
@@ -69,12 +69,12 @@
         "sourceBlocks": [
           "[null,1]",
           "[\"reranker\",1]",
-          "[\"limitations\",2]"
+          "[\"tldr\",1]"
         ],
         "targetBlocks": [
           "[\"scoring\",3]",
           "[null,1]",
-          "[\"limitations\",3]"
+          "[\"tldr\",7]"
         ]
       },
       {
@@ -82,7 +82,7 @@
         "sourceBlocks": [
           "[\"reranker\",1]",
           "[\"references\",4]",
-          "[\"tldr\",3]"
+          "[\"tldr\",1]"
         ],
         "targetBlocks": [
           "[\"reranking\",1]",
@@ -94,12 +94,12 @@
         "id": "agent-latency-harness",
         "sourceBlocks": [
           "[null,1]",
-          "[\"production\",5]",
-          "[\"tldr\",5]"
+          "[\"tldr\",6]",
+          "[\"production\",5]"
         ],
         "targetBlocks": [
+          "[\"tldr\",2]",
           "[\"production\",6]",
-          "[\"tldr\",8]",
           "[null,1]"
         ]
       },
@@ -107,33 +107,33 @@
         "id": "related-articles-graph",
         "sourceBlocks": [
           "[\"reranker\",1]",
-          "[\"tldr\",8]",
-          "[\"limitations\",1]"
+          "[\"limitations\",1]",
+          "[\"tldr\",8]"
         ],
         "targetBlocks": [
           "[\"candidates\",4]",
           "[\"rerank\",2]",
-          "[\"tldr\",6]"
+          "[\"limitations\",1]"
         ]
       },
       {
-        "id": "inference-server",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[null,1]",
-          "[\"tldr\",5]",
-          "[\"production\",5]"
+          "[\"conclusion\",1]",
+          "[\"tldr\",1]",
+          "[\"references\",7]"
         ],
         "targetBlocks": [
-          "[null,1]",
-          "[\"kv-cache-오프로딩은-안-하기로-함\",4]",
-          "[\"처리량과-지연\",7]"
+          "[\"conclusion\",3]",
+          "[\"메인-결과\",1]",
+          "[\"introduction\",8]"
         ]
       },
       {
         "id": "lora-finetuning",
         "sourceBlocks": [
-          "[\"graded-labels\",1]",
-          "[\"training\",6]",
+          "[\"data-pipeline\",1]",
+          "[\"training-pipeline\",4]",
           "[\"references\",5]"
         ],
         "targetBlocks": [
@@ -143,63 +143,24 @@
         ]
       },
       {
-        "id": "toolorchestra",
+        "id": "inference-server",
         "sourceBlocks": [
-          "[\"tldr\",3]",
-          "[\"conclusion\",1]",
-          "[\"references\",4]"
-        ],
-        "targetBlocks": [
-          "[\"orchestrator-8b와-도구-구성\",1]",
-          "[\"conclusion\",3]",
-          "[\"introduction\",8]"
-        ]
-      },
-      {
-        "id": "speculative-decoding-paper",
-        "sourceBlocks": [
-          "[\"tldr\",5]",
-          "[\"production\",3]",
-          "[\"references\",5]"
-        ],
-        "targetBlocks": [
-          "[\"introduction\",4]",
-          "[\"t5-xxl-walltime-실측\",3]",
-          "[\"lenience--분포-변화를-조금-허용한다면\",6]"
-        ]
-      },
-      {
-        "id": "book-spine",
-        "sourceBlocks": [
-          "[\"reranker\",1]",
+          "[null,1]",
           "[\"tldr\",6]",
-          "[\"blind-judging\",3]"
+          "[\"production\",4]"
         ],
         "targetBlocks": [
-          "[\"system\",4]",
-          "[\"tldr\",4]",
-          "[\"open-set\",1]"
-        ]
-      },
-      {
-        "id": "vit",
-        "sourceBlocks": [
-          "[\"references\",1]",
-          "[\"tldr\",3]",
-          "[\"before\",1]"
-        ],
-        "targetBlocks": [
-          "[\"요약\",16]",
-          "[\"의의\",3]",
-          "[\"model\",1]"
+          "[null,1]",
+          "[\"kv-cache-오프로딩은-안-하기로-함\",3]",
+          "[\"처리량과-지연\",7]"
         ]
       },
       {
         "id": "lora",
         "sourceBlocks": [
-          "[\"training\",6]",
+          "[\"training-pipeline\",4]",
           "[\"references\",5]",
-          "[\"tldr\",4]"
+          "[\"baseline\",1]"
         ],
         "targetBlocks": [
           "[\"introduction\",3]",
@@ -208,10 +169,62 @@
         ]
       },
       {
+        "id": "speculative-decoding-paper",
+        "sourceBlocks": [
+          "[\"tldr\",6]",
+          "[\"references\",15]",
+          "[\"production\",3]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",4]",
+          "[\"lenience--분포-변화를-조금-허용한다면\",6]",
+          "[\"t5-xxl-walltime-실측\",15]"
+        ]
+      },
+      {
+        "id": "book-spine",
+        "sourceBlocks": [
+          "[\"reranker\",1]",
+          "[\"fixed-test\",4]",
+          "[\"conclusion\",7]"
+        ],
+        "targetBlocks": [
+          "[\"system\",4]",
+          "[\"open-set\",1]",
+          "[\"reranker\",18]"
+        ]
+      },
+      {
+        "id": "dflash",
+        "sourceBlocks": [
+          "[\"tldr\",6]",
+          "[\"training-pipeline\",4]",
+          "[\"cost\",2]"
+        ],
+        "targetBlocks": [
+          "[\"inference\",9]",
+          "[\"serving-framework-sglang\",1]",
+          "[\"training\",8]"
+        ]
+      },
+      {
+        "id": "semantic-search",
+        "sourceBlocks": [
+          "[\"reranker\",1]",
+          "[\"references\",15]",
+          "[\"generalization\",12]"
+        ],
+        "targetBlocks": [
+          "[\"what-is-not-semantic-search\",20]",
+          "[\"using-similarity-to-find-the-best-document\",7]",
+          "[\"how-to-search-using-text-embedding\",1]"
+        ]
+      },
+      {
         "id": "dense-retrieval",
         "sourceBlocks": [
           "[\"reranker\",1]",
-          "[\"tldr\",3]",
+          "[\"tldr\",2]",
           "[\"references\",4]"
         ],
         "targetBlocks": [
@@ -221,42 +234,29 @@
         ]
       },
       {
-        "id": "transformer",
+        "id": "vit",
         "sourceBlocks": [
-          "[\"training\",5]",
-          "[\"references\",2]",
-          "[\"tldr\",3]"
+          "[\"tldr\",2]",
+          "[\"baseline\",1]",
+          "[\"references\",7]"
         ],
         "targetBlocks": [
-          "[\"input-embedding\",4]",
-          "[\"self-attention\",2]",
-          "[\"self-attention-1\",30]"
+          "[\"요약\",16]",
+          "[\"model\",1]",
+          "[\"의의\",3]"
         ]
       },
       {
-        "id": "semantic-search",
+        "id": "dora",
         "sourceBlocks": [
-          "[\"reranker\",1]",
-          "[\"references\",4]",
-          "[\"before\",1]"
+          "[\"training-pipeline\",4]",
+          "[\"references\",5]",
+          "[\"embedding-finetuning\",4]"
         ],
         "targetBlocks": [
-          "[\"what-is-not-semantic-search\",20]",
-          "[\"using-similarity-to-find-the-best-document\",7]",
-          "[\"how-to-search-using-text-embedding\",1]"
-        ]
-      },
-      {
-        "id": "dflash",
-        "sourceBlocks": [
-          "[\"tldr\",5]",
-          "[\"production\",3]",
-          "[\"training\",6]"
-        ],
-        "targetBlocks": [
-          "[\"inference\",3]",
-          "[\"serving-framework-sglang\",1]",
-          "[\"introduction\",10]"
+          "[\"introduction\",3]",
+          "[\"weight-decomposed-low-rank-adaptation\",1]",
+          "[\"의의\",2]"
         ]
       }
     ],
@@ -264,13 +264,13 @@
       {
         "id": "reranking",
         "relation": "related_method",
-        "reason": "이모티콘 후보마다 관련성 점수를 매겨 순서를 다시 정하는 방식과 쿼리·응답 점수로 검색 결과를 재정렬하는 방법을 함께 살펴봅니다.",
+        "reason": "cross-encoder로 후보별 관련성 점수를 매겨 순서를 바꾸는 방식과 reranking의 쿼리-응답 관련성 점수화를 함께 살펴봅니다.",
         "sourceEvidence": {
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
           "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
         },
         "targetEvidence": {
           "articleId": "reranking",
@@ -281,34 +281,34 @@
         }
       },
       {
-        "id": "book-spine",
-        "relation": "related_method",
-        "reason": "이모티콘 후보를 교차 인코더로 재정렬하는 방법과 책 제목 후보를 문자열 유사도 및 규칙으로 다시 채점하는 방법을 비교해 배웁니다.",
+        "id": "semantic-search",
+        "relation": "concept_explanation",
+        "reason": "임베딩으로 후보를 추리는 단계에서 텍스트를 벡터화해 의미가 비슷한 항목을 찾는 원리를 배웁니다.",
         "sourceEvidence": {
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
           "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
         },
         "targetEvidence": {
-          "articleId": "book-spine",
-          "blockId": "[\"system\",4]",
-          "anchor": "system",
-          "quote": "Matching normalizes the query, retrieves 50 candidates from a 50,000-book dictionary with character 2-gram and 3-gram BM25, and rescores them with string similarity plus a few rules (Section 5). Each spine ends in one of three states: confirmed (the dictionary entry is taken as the answer), review (candidates are shown and the user picks), or unmatched.",
-          "hash": "42e4da97f352cf20759e335c63c692349941e96920844bb8ef223bed57187f05"
+          "articleId": "semantic-search",
+          "blockId": "[\"how-to-search-using-text-embedding\",1]",
+          "anchor": "how-to-search-using-text-embedding",
+          "quote": "임베딩은 각 문장에 숫자 목록인 벡터를 할당하는 방식입니다. Embedding의 가장 중요한 요소는 바로 텍스트 조각에 더 비슷한 vetor를 할당하는 것입니다. 예를들어 \"Hello, how are you?\" 문장과 \"Hi, what's up?\" 문장을 매우 유사한 수의 리스트 데이터가 할당될 것인데 반해, \"Tomorrow is Friday\" 문장과는 이전 문장과 다르게 꽤 다른 수의 리스트 데이터가 할당될 것입니다.",
+          "hash": "01d74c7cd003fae5b5348d8f7d0d1c57c1086fbe52d87c425f1661db9de991b8"
         }
       },
       {
         "id": "dense-retrieval",
         "relation": "concept_explanation",
-        "reason": "빠른 임베딩으로 후보를 추리는 데 쓰이는 Dense Retrieval이 텍스트 임베딩으로 유사한 문서를 찾는 방식임을 설명합니다.",
+        "reason": "임베딩으로 후보를 먼저 추리는 retrieve-and-rerank 흐름에 쓰이는 Dense Retrieval의 작동 원리를 설명합니다.",
         "sourceEvidence": {
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
           "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
         },
         "targetEvidence": {
           "articleId": "dense-retrieval",
@@ -316,6 +316,25 @@
           "anchor": "querying-the-dataset-using-dense-retrieval",
           "quote": "Dense Retrieval은 query와 유사한 문서를 찾기위해 text embedding을 사용합니다. Embedding은 숫자로 된 긴 리스트 데이터인 vector를 텍스트의 각각(token)에 할당합니다. Embedding에서의 주요 속성 중 하나는 비슷한 텍스트 조각이 비슷한 벡터로 이동한다는 것입니다.",
           "hash": "f7396af47501ae2109752e37f93113ae64f0e1f15b7a584115a015b911de96bf"
+        }
+      },
+      {
+        "id": "book-spine",
+        "relation": "related_method",
+        "reason": "후보를 모은 뒤 유사도 기반 점수로 재정렬하는 두 시스템의 방식과, 후보 안에 정답이 있는지에 따른 평가 한계를 비교합니다.",
+        "sourceEvidence": {
+          "articleId": "emoticon-reranker",
+          "blockId": "[\"reranker\",1]",
+          "anchor": "reranker",
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
+        },
+        "targetEvidence": {
+          "articleId": "book-spine",
+          "blockId": "[\"open-set\",1]",
+          "anchor": "open-set",
+          "quote": "The first reranker scored each candidate with the maximum of three RapidFuzz similarities: token_set_ratio, ratio on space-free strings, and partial_ratio. It had been evaluated only against the closed list of 90 titles used in Section 4, where the answer is always among the candidates.",
+          "hash": "36a824df433cfa957b73cc1d19e9bb1bf55d080cac83cfe8143310dc28e28ca5"
         }
       }
     ]

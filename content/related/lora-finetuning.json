@@ -61,7 +61,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "dd00b489a3da5fb3957a340defe56e0f367a185f953830586ac8ca27038f1023",
+    "inputHash": "0ace05393a31b756dd1900d2ff80dc76381d0499d8ea36d94708f1647c1d475d",
     "status": "verified",
     "candidates": [
       {
@@ -72,8 +72,8 @@
           "[\"envs\",7]"
         ],
         "targetBlocks": [
-          "[\"graded-labels\",1]",
-          "[\"training\",6]",
+          "[\"data-pipeline\",1]",
+          "[\"training-pipeline\",4]",
           "[\"references\",5]"
         ]
       },
@@ -264,7 +264,7 @@
       {
         "id": "lora",
         "relation": "concept_explanation",
-        "reason": "LoRA가 dense layer의 rank decomposition을 최적화하고 기존 weight를 고정하는 원리를 설명해 실제 적용 설정의 배경을 이해할 수 있습니다.",
+        "reason": "LoRA 학습 코드와 개념 설명을 함께 보면 동결된 가중치와 저랭크 행렬 최적화가 파인튜닝에 어떻게 쓰이는지 알 수 있습니다.",
         "sourceEvidence": {
           "articleId": "lora-finetuning",
           "blockId": "[\"model\",3]",
@@ -283,7 +283,7 @@
       {
         "id": "peft-target-modules",
         "relation": "concept_explanation",
-        "reason": "GPT-NeoX의 LoRA 대상 모듈로 query_key_value를 제시해 설정한 대상 모듈이 모델별 매핑과 어떻게 맞는지 알 수 있습니다.",
+        "reason": "학습 설정의 query_key_value가 GPT-NeoX의 LoRA 대상 모듈 매핑에 해당하는지 확인하는 방법을 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "lora-finetuning",
           "blockId": "[\"model\",3]",
@@ -297,6 +297,25 @@
           "anchor": null,
           "quote": "# peft/utils/other.py in line 328 TRANSFORMERS_MODELS_TO_LORA_TARGET_MODULES_MAPPING = { \"t5\": [\"q\", \"v\"], \"mt5\": [\"q\", \"v\"], \"bart\": [\"q_proj\", \"v_proj\"], \"gpt2\": [\"c_attn\"], \"bloom\": [\"query_key_value\"], \"blip-2\": [\"q\", \"v\", \"q_proj\", \"v_proj\"], \"opt\": [\"q_proj\", \"v_proj\"], \"gptj\": [\"q_proj\", \"v_proj\"], \"gpt_neox\": [\"query_key_value\"], \"gpt_neo\": [\"q_proj\", \"v_proj\"], \"bert\": [\"query\", \"value\"], \"roberta\": [\"query\", \"value\"], \"xlm-roberta\": [\"query\", \"value\"], \"electra\":",
           "hash": "b0dc93edb070d31e4f57be2457664c20130561af39054733ee01cfb9f5be00be"
+        }
+      },
+      {
+        "id": "tgi-implementation",
+        "relation": "related_method",
+        "reason": "LoRA 파인튜닝 설정과 어댑터를 베이스 모델에 불러와 standalone 모델로 변환하는 과정을 함께 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "lora-finetuning",
+          "blockId": "[\"model\",3]",
+          "anchor": "model",
+          "quote": "# finetune.py line 46 lora_dropout: float = 0.05, lora_target_modules: List[str] = [ \"query_key_value\" ], ... # finetune.py line 111 model = AutoModelForCausalLM.from_pretrained( base_model, load_in_8bit=True, torch_dtype=torch.float16, device_map=device_map, ) tokenizer = AutoTokenizer.from_pretrained(base_model)",
+          "hash": "e6f052c3acf21c2110ce132b28383a9a970cbee6e5bfacfbe40985d2b3a306d8"
+        },
+        "targetEvidence": {
+          "articleId": "tgi-implementation",
+          "blockId": "[\"1\",2]",
+          "anchor": "1",
+          "quote": "def main( base_model_id: str, lora_model_id: str, output_dir: str ): tokenizer = AutoTokenizer.from_pretrained(base_model_id) base_model = AutoModelForCausalLM.from_pretrained(base_model_id, device_map = 'auto') try: config = PeftConfig.from_pretrained(lora_model_id) lora_model = get_peft_model(base_model, config) except RuntimeError as re: lora_model = PeftModel.from_pretrained( base_model, lora_model_id, device_map = {\"\" : \"cpu\"}) base_vocab_size =",
+          "hash": "2c9d7c64158ebe2fc9c234b8fa1ddd50317d5ceb499a2c35ac1821b668d189a4"
         }
       }
     ]

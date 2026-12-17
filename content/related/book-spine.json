@@ -83,7 +83,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "955aa45960abff62edd6ff24bf7d6abef74a7189c6750939ca937912e6ef796e",
+    "inputHash": "1994a5e3026abe4fb59b86caa8349459ba7e06518c3564b9d32805c02a2ad418",
     "status": "verified",
     "candidates": [
       {
@@ -207,13 +207,13 @@
         "id": "emoticon-reranker",
         "sourceBlocks": [
           "[\"system\",4]",
-          "[\"tldr\",4]",
-          "[\"open-set\",1]"
+          "[\"open-set\",1]",
+          "[\"reranker\",18]"
         ],
         "targetBlocks": [
           "[\"reranker\",1]",
-          "[\"tldr\",6]",
-          "[\"blind-judging\",3]"
+          "[\"fixed-test\",4]",
+          "[\"conclusion\",7]"
         ]
       },
       {
@@ -286,7 +286,7 @@
       {
         "id": "reranking",
         "relation": "concept_explanation",
-        "reason": "책 제목 후보를 점수화해 재정렬하는 과정과, 관련성 점수를 기준으로 응답 순서를 바꾸는 리랭킹의 기본 개념을 함께 살펴볼 수 있습니다.",
+        "reason": "책 제목 후보를 유사도와 규칙으로 재채점하는 과정이 쿼리와 후보별 관련성 점수로 순서를 다시 정하는 방식을 설명합니다.",
         "sourceEvidence": {
           "articleId": "book-spine",
           "blockId": "[\"system\",4]",
@@ -303,22 +303,22 @@
         }
       },
       {
-        "id": "emoticon-reranker",
-        "relation": "related_method",
-        "reason": "책 제목 후보를 재정렬하는 방식과 임베딩으로 이모티콘 후보를 추린 뒤 교차 인코더로 순서를 정하는 2단계 구조를 비교할 수 있습니다.",
+        "id": "overfeat",
+        "relation": "concept_explanation",
+        "reason": "책등의 객체 탐지에 쓰인 OBB 검출기를 소개한 뒤, OverFeat의 분류·위치추정·탐지 활용을 설명합니다.",
         "sourceEvidence": {
           "articleId": "book-spine",
-          "blockId": "[\"system\",4]",
+          "blockId": "[\"system\",2]",
           "anchor": "system",
-          "quote": "Matching normalizes the query, retrieves 50 candidates from a 50,000-book dictionary with character 2-gram and 3-gram BM25, and rescores them with string similarity plus a few rules (Section 5). Each spine ends in one of three states: confirmed (the dictionary entry is taken as the answer), review (candidates are shown and the user picks), or unmatched.",
-          "hash": "42e4da97f352cf20759e335c63c692349941e96920844bb8ef223bed57187f05"
+          "quote": "A photo is first downscaled so that its long side is at most 1,600 px. A one-class oriented bounding box (OBB) detector finds the spines. Near-duplicate boxes are merged (Section 3.5), and the number of boxes scoring 0.4 or more is the book count. Each box is then cut out with a margin of 8% of its short side, rotated so that its long side is vertical, and upscaled if its short side is below 96 px.",
+          "hash": "47a6b7f2df9dece4417da0ca5bd70c47f8e2d281e5d4511a6cf0cf29c50c19b1"
         },
         "targetEvidence": {
-          "articleId": "emoticon-reranker",
-          "blockId": "[\"reranker\",1]",
-          "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
+          "articleId": "overfeat",
+          "blockId": "[\"overfeat-detection-network\",12]",
+          "anchor": "overfeat-detection-network",
+          "quote": "Overfeat 모델은 Classification, Localization, Detection task에 모두 사용할 수 있습니다. Overfeat을 Classification task를 위해 학습시킨 후, fc layer를 제거하여 feature extractor로 활용하여 localization, detection task에 사용될 수 있습니다.",
+          "hash": "c1a6c0caad769f70ace07c0aed7ab121122a0f892daed4e1bae383aec5710cd4"
         }
       }
     ]

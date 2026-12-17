@@ -50,7 +50,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "f7845ecbceb6d68dfbc35451140e4f2903c1a79afd8c3aaaeb7dffbabb9ad020",
+    "inputHash": "58e6a9bf59c7d8ac61b0306378aac1c0526f94b0cfd29cd4e44136dee0f52c6c",
     "status": "verified",
     "candidates": [
       {
@@ -119,19 +119,6 @@
         ]
       },
       {
-        "id": "emoticon-reranker",
-        "sourceBlocks": [
-          "[\"reranking\",1]",
-          "[\"using-rerank-to-improve-keyword-search\",1]",
-          "[\"결론\",1]"
-        ],
-        "targetBlocks": [
-          "[\"reranker\",1]",
-          "[\"references\",4]",
-          "[\"tldr\",3]"
-        ]
-      },
-      {
         "id": "python-args-kwargs",
         "sourceBlocks": [
           "[\"using-rerank-to-improve-keyword-search\",1]",
@@ -142,6 +129,19 @@
           "[\"kwargs-사용\",1]",
           "[\"args-사용\",5]",
           "[\"args와-kwargs를-같이-사용하는-방법\",1]"
+        ]
+      },
+      {
+        "id": "emoticon-reranker",
+        "sourceBlocks": [
+          "[\"reranking\",1]",
+          "[\"using-rerank-to-improve-keyword-search\",1]",
+          "[\"결론\",1]"
+        ],
+        "targetBlocks": [
+          "[\"reranker\",1]",
+          "[\"references\",4]",
+          "[\"tldr\",1]"
         ]
       },
       {
@@ -251,9 +251,47 @@
     ],
     "recommendations": [
       {
+        "id": "emoticon-reranker",
+        "relation": "related_method",
+        "reason": "검색 후보를 먼저 모은 뒤 관련도 점수로 순서를 다시 정하는 reranking 방식이 이모티콘 추천 파이프라인에도 적용된 사례를 볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "reranking",
+          "blockId": "[\"using-rerank-to-improve-keyword-search\",1]",
+          "anchor": "using-rerank-to-improve-keyword-search",
+          "quote": "Reranking은 기존의 search system의 성능을 끌어올려주는 굉장한 방법론입니다. 짧게 말해서, reranking은 query와 response를 받고 그들끼리의 relevance score를 리턴합니다. 이를 통해 어떤 검색 시스템이든 활용하여 query에 대한 답을 포함할 가능성이 있는 여러 문서를 찾아낸 뒤, reranking 엔드포인트를 사용하여 이 문서들을 정렬할 수 있습니다.",
+          "hash": "bd34ba188d485a61e9674aaa5ddb0ac41172d935fd54f83aa981721e4dc36b60"
+        },
+        "targetEvidence": {
+          "articleId": "emoticon-reranker",
+          "blockId": "[\"reranker\",1]",
+          "anchor": "reranker",
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
+        }
+      },
+      {
+        "id": "book-spine",
+        "relation": "application_example",
+        "reason": "쿼리로 후보를 검색한 뒤 점수와 규칙으로 재평가하는 과정이 책 제목 매칭에서 어떻게 쓰이는지 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "reranking",
+          "blockId": "[\"reranking\",1]",
+          "anchor": "reranking",
+          "quote": "Reranking은 다음과 같이 작동합니다: 각 (쿼리, 응답) 쌍에 대해 관련성 점수를 부여합니다. 이름에서 암시하듯이, 응답이 쿼리와 관련성이 높은 경우 높은 점수를 부여하고, 그렇지 않은 경우 낮은 점수를 부여합니다. 이 장에서는 이 모듈에서 이전에 찾은 위키피디아 검색 결과를 개선하기 위해 재정렬을 사용하는 방법에 대해 배울 것입니다.",
+          "hash": "4f0224bbf25b454693f37397948cea53af80d74aa9aaa9f4de74c1ea7f5cdf1c"
+        },
+        "targetEvidence": {
+          "articleId": "book-spine",
+          "blockId": "[\"system\",4]",
+          "anchor": "system",
+          "quote": "Matching normalizes the query, retrieves 50 candidates from a 50,000-book dictionary with character 2-gram and 3-gram BM25, and rescores them with string similarity plus a few rules (Section 5). Each spine ends in one of three states: confirmed (the dictionary entry is taken as the answer), review (candidates are shown and the user picks), or unmatched.",
+          "hash": "42e4da97f352cf20759e335c63c692349941e96920844bb8ef223bed57187f05"
+        }
+      },
+      {
         "id": "dense-retrieval",
         "relation": "related_method",
-        "reason": "키워드 검색으로 후보를 찾은 뒤 재정렬하는 흐름과, Dense Retrieval이 검색 후보를 찾는 방식의 차이를 살펴볼 수 있습니다.",
+        "reason": "키워드 검색 결과를 reranking으로 개선하는 흐름과 대비해, Dense Retrieval이 임베딩 벡터로 문서를 찾는 방식을 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "reranking",
           "blockId": "[\"using-rerank-to-improve-keyword-search\",1]",
@@ -263,48 +301,10 @@
         },
         "targetEvidence": {
           "articleId": "dense-retrieval",
-          "blockId": "[\"dense-retrieval\",3]",
-          "anchor": "dense-retrieval",
-          "quote": "Keyword search를 통해 첫번째 query는 잘 작동했지만 두번째 query는 그렇지 못했습니다. 두번째 query에는 실제로 많은 document에 query에 있는 단어들이 불필요하게 많이 포함되어 있기 때문입니다. 좋은 결과를 얻어내는 방법으론 모델이 '잘 이해할 수 있는' 질문을 하는 것입니다. 바로 이 부분에서 Semantic Search가 기인합니다. Semantic Search는 단순한 키워드 매칭이 아닌 의미를 파악하여 검색합니다. 언어 모델들은 두 가지 주된 semantic search 방법론(Dense Retrieval & Re-ranking)을 활용합니다. 그 중 Dense Retrieval을 살펴봅시다.",
-          "hash": "a3ec66ba0c3617c61a34c9ad411b2c0e30abaa76308bc4087a61ee2d087e3624"
-        }
-      },
-      {
-        "id": "emoticon-reranker",
-        "relation": "related_method",
-        "reason": "키워드 검색 결과를 관련성 점수로 재정렬하는 개념을, 빠른 임베딩 후보 검색과 교차 인코더 재채점의 두 단계 구조와 비교해 볼 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "reranking",
-          "blockId": "[\"결론\",1]",
-          "anchor": "결론",
-          "quote": "Reranking은 특정 쿼리에 가장 관련성이 높은 응답을 찾는 데 매우 유용한 방법입니다. 이는 dense retrieval을 개선하기 위한 키워드 검색의 보완 방식으로도 유용합니다. 이번 포스트에서는 키워드 검색을 통해 답을 포함할 가능성이 있는 20개의 문서를 먼저 검색한 뒤, 재정렬 엔드포인트를 사용하여 그 중 상위 3개를 선택함으로써 키워드 검색 결과를 크게 향상시켰습니다.",
-          "hash": "d03185c1f96687e82a0a21a6b9f63dba6fe3a917452f9793de8fe2ca09b0a0da"
-        },
-        "targetEvidence": {
-          "articleId": "emoticon-reranker",
-          "blockId": "[\"reranker\",1]",
-          "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
-        }
-      },
-      {
-        "id": "book-spine",
-        "relation": "related_method",
-        "reason": "후보를 먼저 검색한 뒤 재점수화하는 공통 흐름과 함께, 책 제목 매칭에서 문자열 유사도와 규칙을 사용하는 방식을 배울 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "reranking",
-          "blockId": "[\"using-rerank-to-improve-keyword-search\",10]",
-          "anchor": "using-rerank-to-improve-keyword-search",
-          "quote": "Peter Mullan",
-          "hash": "6bcda128645406c8d25ba19da7aeb231796ff2b6bdae8cc7f5fe9037216bed6a"
-        },
-        "targetEvidence": {
-          "articleId": "book-spine",
-          "blockId": "[\"system\",4]",
-          "anchor": "system",
-          "quote": "Matching normalizes the query, retrieves 50 candidates from a 50,000-book dictionary with character 2-gram and 3-gram BM25, and rescores them with string similarity plus a few rules (Section 5). Each spine ends in one of three states: confirmed (the dictionary entry is taken as the answer), review (candidates are shown and the user picks), or unmatched.",
-          "hash": "42e4da97f352cf20759e335c63c692349941e96920844bb8ef223bed57187f05"
+          "blockId": "[\"querying-the-dataset-using-dense-retrieval\",4]",
+          "anchor": "querying-the-dataset-using-dense-retrieval",
+          "quote": "각각의 응답에 상응하는 embedding vector를 찾는 것 (이번의 경우엔 Wikipedia article이 되겠음)",
+          "hash": "0e948e613108d296aebd1db028a2e8301431bce8f88a96ac3b0aebaeccf8c2d6"
         }
       }
     ]
