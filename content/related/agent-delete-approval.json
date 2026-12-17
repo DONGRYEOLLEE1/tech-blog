@@ -1,0 +1,230 @@
+{
+  "version": 2,
+  "id": "agent-delete-approval",
+  "model": "openai/gpt-6-luna",
+  "settings": {
+    "seed": 7,
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "embeddingProfile": "f04e459161521d4b",
+  "facts": {
+    "inputHash": "935ca3e1de25cc4236ebc1efdd7b407a89544f98f2133a8786110a9980e5758a",
+    "status": "verified",
+    "facts": [
+      {
+        "id": "tool-use",
+        "role": "about",
+        "evidence": {
+          "articleId": "agent-delete-approval",
+          "blockId": "[\"two-runs\",4]",
+          "anchor": "two-runs",
+          "quote": "승인이 오면 두 번째 실행이 시작된다. 이 실행에서는 모델을 부르지 않는다. 무엇을 지울지는 이미 기록에 있으므로 모델이 다시 판단할 일이 없다. 모델을 부르지 않으면 사람이 승인한 대상이 모델의 해석을 거치며 바뀔 여지도 없다.",
+          "hash": "7936e9b8f7b31eada65529883cd5f7a01b26ac1bb1fc4a986628a8eaf27f825b"
+        }
+      },
+      {
+        "id": "testing",
+        "role": "applies",
+        "evidence": {
+          "articleId": "agent-delete-approval",
+          "blockId": "[\"setup\",2]",
+          "anchor": "setup",
+          "quote": "실제 서버 프로세스를 띄우고 HTTP로 AG-UI 요청을 보냈다. DB와 문서 저장도 실제 코드를 그대로 썼고, 일정의 변경은 두 번째 사용자의 실시간 연결로 넣었다. 모델만 정해진 대로 답하는 가짜로 바꿨다. 여기서 보려는 것은 모델의 판단이 아니라 승인 이후 서버의 동작이기 때문이다. 일정은 시드를 고정해 만든 합성 데이터다.",
+          "hash": "bd1d10e60f0499778dbc3c19344604d7f5dbb9c0154fad04ed2527781040ccd6"
+        }
+      }
+    ],
+    "review": []
+  },
+  "entry": {
+    "inputHash": "c44f56242a70b51e739ab6098d8e49779755972184b2d3b0b59b37ecb2e28f28",
+    "status": "abstained",
+    "candidates": [
+      {
+        "id": "agent-memory-recall",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"limitations\",6]",
+          "[\"gap\",5]"
+        ],
+        "targetBlocks": [
+          "[\"questions\",1]",
+          "[null,1]",
+          "[\"limitations\",6]"
+        ]
+      },
+      {
+        "id": "agent-latency-harness",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"why-agui\",1]",
+          "[\"two-runs\",4]"
+        ],
+        "targetBlocks": [
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"limitations\",8]"
+        ]
+      },
+      {
+        "id": "k-browsecomp",
+        "sourceBlocks": [
+          "[\"two-runs\",4]",
+          "[\"tldr\",5]",
+          "[\"gap\",3]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",4]",
+          "[\"정리\",1]",
+          "[\"search-effort과-failure-persistence\",1]"
+        ]
+      },
+      {
+        "id": "emoticon-reranker",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"conclusion\",3]",
+          "[\"setup\",3]"
+        ],
+        "targetBlocks": [
+          "[null,1]",
+          "[\"conclusion\",9]",
+          "[\"fixed-test\",1]"
+        ]
+      },
+      {
+        "id": "toolorchestra",
+        "sourceBlocks": [
+          "[\"two-runs\",4]",
+          "[\"tldr\",5]",
+          "[\"references\",15]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",14]"
+        ]
+      },
+      {
+        "id": "inference-server",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"limitations\",7]",
+          "[\"tldr\",5]"
+        ],
+        "targetBlocks": [
+          "[null,1]",
+          "[\"측정의-한계\",4]",
+          "[\"처리량과-지연\",7]"
+        ]
+      },
+      {
+        "id": "bfcl-reasoning-option",
+        "sourceBlocks": [
+          "[\"two-runs\",4]",
+          "[\"results\",2]",
+          "[\"references\",5]"
+        ],
+        "targetBlocks": [
+          "[\"error\",1]",
+          "[\"error\",3]",
+          "[\"environment\",2]"
+        ]
+      },
+      {
+        "id": "speculative-decoding-paper",
+        "sourceBlocks": [
+          "[\"latency\",10]",
+          "[\"tldr\",5]",
+          "[\"limitations\",7]"
+        ],
+        "targetBlocks": [
+          "[\"lenience--분포-변화를-조금-허용한다면\",6]",
+          "[\"t5-xxl-walltime-실측\",15]",
+          "[\"introduction\",5]"
+        ]
+      },
+      {
+        "id": "prompt-engineering",
+        "sourceBlocks": [
+          "[\"references\",5]",
+          "[\"setup\",5]",
+          "[\"tldr\",5]"
+        ],
+        "targetBlocks": [
+          "[\"to-do-or-not-to-do\",5]",
+          "[\"zero-shot-cot-prompting\",4]",
+          "[\"cot-prompting\",5]"
+        ]
+      },
+      {
+        "id": "langgraph-structured-streaming",
+        "sourceBlocks": [
+          "[\"two-runs\",4]",
+          "[\"references\",7]",
+          "[null,1]"
+        ],
+        "targetBlocks": [
+          "[\"baseline\",2]",
+          "[\"environment\",1]",
+          "[\"problem\",1]"
+        ]
+      },
+      {
+        "id": "constitutional-ai",
+        "sourceBlocks": [
+          "[\"tldr\",6]",
+          "[\"references\",5]",
+          "[\"conclusion\",1]"
+        ],
+        "targetBlocks": [
+          "[\"experiments\",3]",
+          "[\"introduction\",2]",
+          "[\"method\",1]"
+        ]
+      },
+      {
+        "id": "searchswarm",
+        "sourceBlocks": [
+          "[\"references\",15]",
+          "[null,1]",
+          "[\"tldr\",5]"
+        ],
+        "targetBlocks": [
+          "[\"experiments\",1]",
+          "[\"harness-design\",2]",
+          "[\"introduction\",1]"
+        ]
+      },
+      {
+        "id": "thinkingcap",
+        "sourceBlocks": [
+          "[\"tldr\",5]",
+          "[\"latency\",10]",
+          "[\"references\",5]"
+        ],
+        "targetBlocks": [
+          "[\"ablation\",1]",
+          "[\"resources\",2]",
+          "[\"tldr\",11]"
+        ]
+      },
+      {
+        "id": "yolo-v1",
+        "sourceBlocks": [
+          "[\"limitations\",3]",
+          "[\"tldr\",5]",
+          "[null,2]"
+        ],
+        "targetBlocks": [
+          "[\"limitations-of-yolo\",1]",
+          "[\"introduction\",2]",
+          "[\"network-design\",1]"
+        ]
+      }
+    ],
+    "recommendations": []
+  }
+}

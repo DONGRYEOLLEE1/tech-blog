@@ -61,7 +61,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "6bbb64da3661c80e03695017675e14a5248d67c27ca96ad61b8b1632a66ebacd",
+    "inputHash": "9e38a4926973c1750111c91e551eb73c6688d8c8402e43834c32f8e6e7ce773b",
     "status": "verified",
     "candidates": [
       {
@@ -156,16 +156,16 @@
         ]
       },
       {
-        "id": "emoticon-reranker",
+        "id": "agent-delete-approval",
         "sourceBlocks": [
           "[null,1]",
-          "[\"kv-cache-오프로딩은-안-하기로-함\",3]",
+          "[\"측정의-한계\",4]",
           "[\"처리량과-지연\",7]"
         ],
         "targetBlocks": [
           "[null,1]",
-          "[\"tldr\",6]",
-          "[\"production\",4]"
+          "[\"limitations\",7]",
+          "[\"tldr\",5]"
         ]
       },
       {
@@ -182,6 +182,19 @@
         ]
       },
       {
+        "id": "emoticon-reranker",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"kv-cache-오프로딩은-안-하기로-함\",3]",
+          "[\"처리량과-지연\",7]"
+        ],
+        "targetBlocks": [
+          "[null,1]",
+          "[\"tldr\",6]",
+          "[\"production\",4]"
+        ]
+      },
+      {
         "id": "finetuning-notes",
         "sourceBlocks": [
           "[\"전체-구성\",1]",
@@ -195,19 +208,6 @@
         ]
       },
       {
-        "id": "toolorchestra",
-        "sourceBlocks": [
-          "[\"벤치마크\",4]",
-          "[\"처리량과-지연\",9]",
-          "[\"작업-유형별-수락률\",2]"
-        ],
-        "targetBlocks": [
-          "[\"메인-결과\",1]",
-          "[\"experiments\",1]",
-          "[\"conclusion\",3]"
-        ]
-      },
-      {
         "id": "lm-evaluation-harness-oom",
         "sourceBlocks": [
           "[\"전체-구성\",1]",
@@ -218,6 +218,19 @@
           "[\"solution\",3]",
           "[\"error\",2]",
           "[\"env\",2]"
+        ]
+      },
+      {
+        "id": "toolorchestra",
+        "sourceBlocks": [
+          "[\"벤치마크\",4]",
+          "[\"처리량과-지연\",9]",
+          "[\"작업-유형별-수락률\",2]"
+        ],
+        "targetBlocks": [
+          "[\"메인-결과\",1]",
+          "[\"experiments\",1]",
+          "[\"conclusion\",3]"
         ]
       },
       {
@@ -245,26 +258,13 @@
           "[\"error2\",2]",
           "[\"solution-1\",1]"
         ]
-      },
-      {
-        "id": "peft-features-090",
-        "sourceBlocks": [
-          "[null,3]",
-          "[\"runpod에서는-ple-오프로드가-안-됨\",3]",
-          "[\"모델-구성은-파일-하나로\",6]"
-        ],
-        "targetBlocks": [
-          "[\"merging-lora-weights\",12]",
-          "[\"ref\",1]",
-          "[\"peft-v090\",1]"
-        ]
       }
     ],
     "recommendations": [
       {
         "id": "speculative-decoding-paper",
         "relation": "concept_explanation",
-        "reason": "MTP를 speculative decoding의 한 방식으로 운영하는 사례와 draft 생성·target 검증의 기본 구조를 함께 이해할 수 있습니다.",
+        "reason": "MTP를 speculative decoding의 한 방식으로 적용한 구성을 읽은 뒤, draft 생성과 target 검증 및 출력 분포 보장을 설명하는 원리를 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "inference-server",
           "blockId": "[\"위치별-수락률\",3]",
@@ -281,9 +281,28 @@
         }
       },
       {
+        "id": "dflash",
+        "relation": "related_method",
+        "reason": "MTP로 여러 토큰을 예측하는 구성과 diffusion draft를 target 모델이 검증하는 DFlash 구조를 비교해 speculative decoding의 서로 다른 구현을 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "inference-server",
+          "blockId": "[\"위치별-수락률\",3]",
+          "anchor": "위치별-수락률",
+          "quote": "speculative decoding 자체는 예전에 원조 논문과 DFlash를 리뷰하면서 정리한 적이 있음. MTP는 별도 draft 모델 없이 체크포인트에 내장된 헤드가 다음 토큰 여러 개를 한 번에 예측하는 방식이라, draft 모델을 따로 받아 올릴 필요가 없다는 게 운영 입장에서 편했음.",
+          "hash": "1d6accd7f45e8ae1cedb8a00a50d18bbbc46ea0c3fcbf2acd0719efb39111bcb"
+        },
+        "targetEvidence": {
+          "articleId": "dflash",
+          "blockId": "[\"inference\",1]",
+          "anchor": "inference",
+          "quote": "위 그림이 DFlash의 전체 inference 구조임. target model이 prefill/decode 과정에서 만든 hidden feature(파란색)를 융합해 각 draft layer의 KV cache에 주입하고, draft model은 target이 마지막으로 확정한 토큰(노란색) 뒤에 mask 토큰들(초록색)을 붙여 bidirectional attention으로 한 번에 denoise함. 그 결과 나온 draft block을 target LM head가 있는 target model이 병렬 검증하는 구조임.",
+          "hash": "f714d81adeddad9107f4481402b2fe3b083eb18c472226ee13a888e61af08f98"
+        }
+      },
+      {
         "id": "vllm-tensor-parallel-troubleshooting",
         "relation": "related_method",
-        "reason": "NCCL을 끈 뒤 custom all-reduce에서 멈춘 사례와 해당 플래그가 NCCL 기본 구현으로 전환하는 방식을 살펴볼 수 있습니다.",
+        "reason": "NCCL P2P를 끈 뒤 custom all-reduce에서 멈춘 경험과, 해당 기능을 비활성화해 NCCL로 전환하는 방법을 함께 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "inference-server",
           "blockId": "[\"nccl-초기화에서-무한-대기\",2]",

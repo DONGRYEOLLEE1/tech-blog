@@ -1904,5 +1904,30 @@
       "alt": "세 방식의 test 결과 막대그래프. P@1은 baseline 33.6%, caption만 추가 46.0%, reranker 67.6%다. P@1 (strict)는 13.2%, 19.6%, 34.8%다. Hit@3은 56.4%, 67.2%, 83.6%다. Hit@8은 baseline 78.0%, reranker 92.4%다",
       "kind": "figure"
     }
+  },
+  "_posts/2026-12-17-agent-delete-approval.md": {
+    "id": "agent-delete-approval",
+    "description": "AI 에이전트의 일정 삭제를 사람이 승인한 뒤에 실행하도록 바꾼 기록입니다. AG-UI의 interrupt와 resume을 적용한 방법, 승인과 실행 사이에 생기는 상황 14가지의 시험, 안전장치를 하나씩 뺀 비교를 다룹니다.",
+    "language": "ko",
+    "contentType": "research",
+    "conceptRefs": [
+      {
+        "id": "tool-use",
+        "role": "about"
+      },
+      {
+        "id": "agent-evaluation",
+        "role": "applies"
+      },
+      {
+        "id": "testing",
+        "role": "applies"
+      }
+    ],
+    "hero": {
+      "src": "/assets/research/agent-delete-approval/figures/fig08_race.png",
+      "alt": "가로축은 다른 사용자의 변경 시각에서 승인 요청 시각을 뺀 값이다. fingerprint 비교를 뺀 구현은 변경 전에 지운 것 48번, 바뀐 일정을 그대로 지운 것 52번이다. 현재 구현은 변경 전에 지운 것 47번, 바뀐 것을 알고 다시 물은 것 53번이며 바뀐 일정을 지운 것은 없다",
+      "kind": "figure"
+    }
   }
 }

@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "45a440d58f44137ae9467e37bec4105fba52d75db7a8db6e133e8c1993183e4c",
+    "inputHash": "34924a32b02e6ec1a8425752aedd4b469630127c9b8e9bc2ad1ca525bbbff7de",
     "status": "verified",
     "candidates": [
       {
@@ -95,16 +95,16 @@
         ]
       },
       {
-        "id": "agent-latency-harness",
+        "id": "agent-delete-approval",
         "sourceBlocks": [
           "[\"introduction\",4]",
           "[\"정리\",1]",
-          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",8]"
+          "[\"search-effort과-failure-persistence\",1]"
         ],
         "targetBlocks": [
-          "[null,3]",
-          "[\"prefetch\",1]",
-          "[\"limitations\",7]"
+          "[\"two-runs\",4]",
+          "[\"tldr\",5]",
+          "[\"gap\",3]"
         ]
       },
       {
@@ -118,6 +118,19 @@
           "[\"정확도--near-lossless\",9]",
           "[\"효율--ultra-long-robustness\",1]",
           "[\"introduction\",1]"
+        ]
+      },
+      {
+        "id": "agent-latency-harness",
+        "sourceBlocks": [
+          "[\"introduction\",4]",
+          "[\"정리\",1]",
+          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",8]"
+        ],
+        "targetBlocks": [
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"limitations\",7]"
         ]
       },
       {
@@ -173,19 +186,6 @@
         ]
       },
       {
-        "id": "agent-memory-recall",
-        "sourceBlocks": [
-          "[\"정리\",1]",
-          "[\"search-effort과-failure-persistence\",1]",
-          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",8]"
-        ],
-        "targetBlocks": [
-          "[\"questions\",1]",
-          "[\"cost-gap\",1]",
-          "[\"tldr\",3]"
-        ]
-      },
-      {
         "id": "emoticon-reranker",
         "sourceBlocks": [
           "[\"정리\",1]",
@@ -196,6 +196,19 @@
           "[\"tldr\",1]",
           "[\"references\",7]",
           "[\"conclusion\",7]"
+        ]
+      },
+      {
+        "id": "agent-memory-recall",
+        "sourceBlocks": [
+          "[\"정리\",1]",
+          "[\"search-effort과-failure-persistence\",1]",
+          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",8]"
+        ],
+        "targetBlocks": [
+          "[\"questions\",1]",
+          "[\"cost-gap\",1]",
+          "[\"tldr\",3]"
         ]
       },
       {
@@ -210,26 +223,32 @@
           "[\"experiments\",1]",
           "[\"introduction\",7]"
         ]
-      },
-      {
-        "id": "constitutional-ai",
-        "sourceBlocks": [
-          "[\"introduction\",1]",
-          "[\"정리\",1]",
-          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",2]"
-        ],
-        "targetBlocks": [
-          "[\"introduction\",2]",
-          "[\"정리\",1]",
-          "[\"preliminary--related-work\",1]"
-        ]
       }
     ],
     "recommendations": [
       {
+        "id": "toolorchestra",
+        "relation": "evaluation_comparison",
+        "reason": "두 연구의 평가 설정을 비교하며, K-BrowseComp의 한국어 browsing 과제와 ToolOrchestra의 factuality·대화형 function calling 평가가 어떻게 다른지 알 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "k-browsecomp",
+          "blockId": "[\"introduction\",4]",
+          "anchor": "introduction",
+          "quote": "Browsing agent는 instruction following·tool calling·multi-turn interaction을 동시에 요구하는 compositional task라, 한국어 agentic 능력을 종합적으로 측정하는 testbed가 됨.",
+          "hash": "0d7ba0566800e2c82c330937c0bb67a8a9ad059e072fccb34065468c9c5e7a3f"
+        },
+        "targetEvidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "평가는 HLE(text-only subset), FRAMES(multi-hop factuality), τ2\\tau^2-Bench(대화형 function calling) 세 벤치마크에서 함. Baseline은 같은 LLM을 (1) 도구 없이, (2) basic tools만, (3) basic tools + specialized + generalist LLM 전체를 주고 프롬프트로 orchestrator를 시킨 세 설정임. 비용은 API 모델은 공식 가격, 오픈소스는 Together AI 가격으로 계산하고, temperature 0, 최대 50 turn으로 고정함.",
+          "hash": "7cd23d39e5026b813f0c56323eab86cd4de781d1cff316e5dbdfda185ea419d6"
+        }
+      },
+      {
         "id": "searchswarm",
         "relation": "evaluation_comparison",
-        "reason": "두 연구 모두 BrowseComp을 활용해 browsing 에이전트를 평가하므로, 한국어 맥락 벤치마크와 deep research 벤치마크 설정의 차이를 살펴볼 수 있습니다.",
+        "reason": "한국어 browsing 벤치마크와 deep research 벤치마크의 과제·평가 구성을 비교해 에이전트 능력을 측정하는 서로 다른 조건을 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "k-browsecomp",
           "blockId": "[\"정리\",1]",
@@ -243,44 +262,6 @@
           "anchor": "experiments",
           "quote": "base model은 Tongyi DeepResearch-30B-A3B이며, BrowseComp·BrowseComp-ZH·GAIA·xbench-DeepSearch-2505 네 벤치마크로 평가함. (judge model은 DeepSeek-V4-Flash, 판정은 수기 검증)",
           "hash": "7814b0ea9aa504324e656a8083505a009feb780fd635ba1c6f27197727784642"
-        }
-      },
-      {
-        "id": "toolorchestra",
-        "relation": "related_method",
-        "reason": "K-BrowseComp은 tool calling과 다중 턴 상호작용을 평가하고, ToolOrchestra는 도구를 선택·위임하는 오케스트레이션 방식을 제시합니다.",
-        "sourceEvidence": {
-          "articleId": "k-browsecomp",
-          "blockId": "[\"introduction\",4]",
-          "anchor": "introduction",
-          "quote": "Browsing agent는 instruction following·tool calling·multi-turn interaction을 동시에 요구하는 compositional task라, 한국어 agentic 능력을 종합적으로 측정하는 testbed가 됨.",
-          "hash": "0d7ba0566800e2c82c330937c0bb67a8a9ad059e072fccb34065468c9c5e7a3f"
-        },
-        "targetEvidence": {
-          "articleId": "toolorchestra",
-          "blockId": "[\"introduction\",2]",
-          "anchor": "introduction",
-          "quote": "저자들은 사람이 어려운 문제를 풀 때 전문가나 더 정교한 시스템을 불러 쓰듯, 모델도 자기보다 똑똑한 모델을 \"도구\"로 부를 수 있어야 한다고 봄. 이를 orchestration paradigm이라 부르고, 중심에 있는 orchestrator 모델이 과제를 잘게 나눠 적절한 도구(모델 포함)에 맡기는 composite system을 제안함. 도구마다 성능과 비용이 다르기 때문에, orchestrator는 정답률과 비용, 그리고 사용자가 원하는 도구 선호까지 함께 고려해야 함.",
-          "hash": "d3a0a28c85e92900ad61e83162bd97753ef0606a0e21bff4d77e83961a5bebf0"
-        }
-      },
-      {
-        "id": "agent-latency-harness",
-        "relation": "related_method",
-        "reason": "두 글은 에이전트 요청 경로와 browsing 과정의 문제를 다루며, 합성 벤치마크로 에이전트 동작을 측정하는 접근을 비교해 볼 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "k-browsecomp",
-          "blockId": "[\"synthetic-split-100문제--이-논문의-핵심-기여\",8]",
-          "anchor": "synthetic-split-100문제--이-논문의-핵심-기여",
-          "quote": "통계: 생성한 268개 후보 중 100개가 필터를 통과(37.3% yield). 채택 문제는 1~4회차에 각각 55·32·10·3개. failure mode 분포는 F4(59)·F7(21)·F2(14)·F8(13)·F3(13)·F6(8)·F5(6)·F1(1)로, semi-structured parsing(F4)과 constraint accumulation(F7)이 가장 자주 악용된 약점. 반려된 168개는 대부분 seed page가 이미 검색에 완전히 노출된 경우였음.",
-          "hash": "b504082f0db571a1ed6b43e729d2c1bd789be995229b0171f32cefa8e8bdcade"
-        },
-        "targetEvidence": {
-          "articleId": "agent-latency-harness",
-          "blockId": "[null,3]",
-          "anchor": null,
-          "quote": "이 글은 근거 확인은 그대로 둔 채 요청 경로를 다시 짠 과정과, 그 결과를 합성 데이터 벤치마크로 잰 기록임. 측정은 2026년 9월 23–24일에 했고, 모델은 gpt-6-luna를 Responses API로 불렀음. 에이전트 루프는 OpenAI Agents SDK(JavaScript)로 돌렸고, 아래에서는 SDK라고 줄여 씀.",
-          "hash": "aa9c8c1c67900fab5a75db1b9f987e7ebec301352aa35cab4cb84848f984be02"
         }
       }
     ]

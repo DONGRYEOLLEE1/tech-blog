@@ -61,7 +61,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "61683bc3cac107e49fcb7814a3d794bc0ae578378c5a52015d2ce7647e28a056",
+    "inputHash": "738415eb92c95e0b4db32811238e3e8e388fd0a47a694c1fefc232328fb9691b",
     "status": "verified",
     "candidates": [
       {
@@ -104,6 +104,19 @@
         ]
       },
       {
+        "id": "agent-delete-approval",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"conclusion\",9]",
+          "[\"fixed-test\",1]"
+        ],
+        "targetBlocks": [
+          "[null,1]",
+          "[\"conclusion\",3]",
+          "[\"setup\",3]"
+        ]
+      },
+      {
         "id": "related-articles-graph",
         "sourceBlocks": [
           "[\"reranker\",1]",
@@ -114,19 +127,6 @@
           "[\"candidates\",4]",
           "[\"rerank\",2]",
           "[\"limitations\",1]"
-        ]
-      },
-      {
-        "id": "toolorchestra",
-        "sourceBlocks": [
-          "[\"conclusion\",1]",
-          "[\"tldr\",1]",
-          "[\"references\",7]"
-        ],
-        "targetBlocks": [
-          "[\"conclusion\",3]",
-          "[\"메인-결과\",1]",
-          "[\"introduction\",8]"
         ]
       },
       {
@@ -143,16 +143,16 @@
         ]
       },
       {
-        "id": "inference-server",
+        "id": "toolorchestra",
         "sourceBlocks": [
-          "[null,1]",
-          "[\"tldr\",6]",
-          "[\"production\",4]"
+          "[\"conclusion\",1]",
+          "[\"tldr\",1]",
+          "[\"references\",7]"
         ],
         "targetBlocks": [
-          "[null,1]",
-          "[\"kv-cache-오프로딩은-안-하기로-함\",3]",
-          "[\"처리량과-지연\",7]"
+          "[\"conclusion\",3]",
+          "[\"메인-결과\",1]",
+          "[\"introduction\",8]"
         ]
       },
       {
@@ -169,16 +169,16 @@
         ]
       },
       {
-        "id": "speculative-decoding-paper",
+        "id": "inference-server",
         "sourceBlocks": [
+          "[null,1]",
           "[\"tldr\",6]",
-          "[\"references\",15]",
-          "[\"production\",3]"
+          "[\"production\",4]"
         ],
         "targetBlocks": [
-          "[\"introduction\",4]",
-          "[\"lenience--분포-변화를-조금-허용한다면\",6]",
-          "[\"t5-xxl-walltime-실측\",15]"
+          "[null,1]",
+          "[\"kv-cache-오프로딩은-안-하기로-함\",3]",
+          "[\"처리량과-지연\",7]"
         ]
       },
       {
@@ -195,16 +195,16 @@
         ]
       },
       {
-        "id": "dflash",
+        "id": "speculative-decoding-paper",
         "sourceBlocks": [
           "[\"tldr\",6]",
-          "[\"training-pipeline\",4]",
-          "[\"cost\",2]"
+          "[\"references\",15]",
+          "[\"production\",3]"
         ],
         "targetBlocks": [
-          "[\"inference\",9]",
-          "[\"serving-framework-sglang\",1]",
-          "[\"training\",8]"
+          "[\"introduction\",4]",
+          "[\"lenience--분포-변화를-조금-허용한다면\",6]",
+          "[\"t5-xxl-walltime-실측\",15]"
         ]
       },
       {
@@ -221,6 +221,19 @@
         ]
       },
       {
+        "id": "dflash",
+        "sourceBlocks": [
+          "[\"tldr\",6]",
+          "[\"training-pipeline\",4]",
+          "[\"cost\",2]"
+        ],
+        "targetBlocks": [
+          "[\"inference\",9]",
+          "[\"serving-framework-sglang\",1]",
+          "[\"training\",8]"
+        ]
+      },
+      {
         "id": "dense-retrieval",
         "sourceBlocks": [
           "[\"reranker\",1]",
@@ -231,19 +244,6 @@
           "[\"querying-the-dataset-using-dense-retrieval\",1]",
           "[\"dense-retrieval\",3]",
           "[\"chunking-the-articles\",11]"
-        ]
-      },
-      {
-        "id": "vit",
-        "sourceBlocks": [
-          "[\"tldr\",2]",
-          "[\"baseline\",1]",
-          "[\"references\",7]"
-        ],
-        "targetBlocks": [
-          "[\"요약\",16]",
-          "[\"model\",1]",
-          "[\"의의\",3]"
         ]
       },
       {
@@ -264,7 +264,7 @@
       {
         "id": "reranking",
         "relation": "related_method",
-        "reason": "cross-encoder로 후보별 관련성 점수를 매겨 순서를 바꾸는 방식과 reranking의 쿼리-응답 관련성 점수화를 함께 살펴봅니다.",
+        "reason": "임베딩으로 후보를 추린 뒤 query와 후보의 관련성을 다시 점수화하는 reranking 구조를 구체적으로 살펴봅니다.",
         "sourceEvidence": {
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
@@ -274,16 +274,35 @@
         },
         "targetEvidence": {
           "articleId": "reranking",
-          "blockId": "[\"reranking\",1]",
-          "anchor": "reranking",
-          "quote": "Reranking은 다음과 같이 작동합니다: 각 (쿼리, 응답) 쌍에 대해 관련성 점수를 부여합니다. 이름에서 암시하듯이, 응답이 쿼리와 관련성이 높은 경우 높은 점수를 부여하고, 그렇지 않은 경우 낮은 점수를 부여합니다. 이 장에서는 이 모듈에서 이전에 찾은 위키피디아 검색 결과를 개선하기 위해 재정렬을 사용하는 방법에 대해 배울 것입니다.",
-          "hash": "4f0224bbf25b454693f37397948cea53af80d74aa9aaa9f4de74c1ea7f5cdf1c"
+          "blockId": "[\"using-rerank-to-improve-keyword-search\",1]",
+          "anchor": "using-rerank-to-improve-keyword-search",
+          "quote": "Reranking은 기존의 search system의 성능을 끌어올려주는 굉장한 방법론입니다. 짧게 말해서, reranking은 query와 response를 받고 그들끼리의 relevance score를 리턴합니다. 이를 통해 어떤 검색 시스템이든 활용하여 query에 대한 답을 포함할 가능성이 있는 여러 문서를 찾아낸 뒤, reranking 엔드포인트를 사용하여 이 문서들을 정렬할 수 있습니다.",
+          "hash": "bd34ba188d485a61e9674aaa5ddb0ac41172d935fd54f83aa981721e4dc36b60"
+        }
+      },
+      {
+        "id": "related-articles-graph",
+        "relation": "related_method",
+        "reason": "후보별 점수로 순서를 정하는 방식과, reranking 호출에 후보 블록을 함께 넣어 결과를 고르는 절차를 배울 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "emoticon-reranker",
+          "blockId": "[\"reranker\",1]",
+          "anchor": "reranker",
+          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
+        },
+        "targetEvidence": {
+          "articleId": "related-articles-graph",
+          "blockId": "[\"rerank\",2]",
+          "anchor": "rerank",
+          "quote": "Reranking is one call per post. The request holds all candidates with their blocks (about 20,600 characters on average), and the answer is a list of 0 to 4 picks, best first. Each pick gives the target, a relation type, one Korean sentence and the index of one block on each side. An empty list is a valid answer, and 14 posts got one.",
+          "hash": "ec0644bbca985e8e87693b70711dc77349f07da6ccddbe195f02307fe0c3df9b"
         }
       },
       {
         "id": "semantic-search",
         "relation": "concept_explanation",
-        "reason": "임베딩으로 후보를 추리는 단계에서 텍스트를 벡터화해 의미가 비슷한 항목을 찾는 원리를 배웁니다.",
+        "reason": "후보를 빠르게 추리는 데 쓰이는 임베딩과 벡터 유사도 검색의 기본 원리를 설명합니다.",
         "sourceEvidence": {
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
@@ -302,7 +321,7 @@
       {
         "id": "dense-retrieval",
         "relation": "concept_explanation",
-        "reason": "임베딩으로 후보를 먼저 추리는 retrieve-and-rerank 흐름에 쓰이는 Dense Retrieval의 작동 원리를 설명합니다.",
+        "reason": "임베딩 벡터로 query와 의미가 비슷한 문서를 찾는 dense retrieval의 작동 원리를 설명합니다.",
         "sourceEvidence": {
           "articleId": "emoticon-reranker",
           "blockId": "[\"reranker\",1]",
@@ -316,25 +335,6 @@
           "anchor": "querying-the-dataset-using-dense-retrieval",
           "quote": "Dense Retrieval은 query와 유사한 문서를 찾기위해 text embedding을 사용합니다. Embedding은 숫자로 된 긴 리스트 데이터인 vector를 텍스트의 각각(token)에 할당합니다. Embedding에서의 주요 속성 중 하나는 비슷한 텍스트 조각이 비슷한 벡터로 이동한다는 것입니다.",
           "hash": "f7396af47501ae2109752e37f93113ae64f0e1f15b7a584115a015b911de96bf"
-        }
-      },
-      {
-        "id": "book-spine",
-        "relation": "related_method",
-        "reason": "후보를 모은 뒤 유사도 기반 점수로 재정렬하는 두 시스템의 방식과, 후보 안에 정답이 있는지에 따른 평가 한계를 비교합니다.",
-        "sourceEvidence": {
-          "articleId": "emoticon-reranker",
-          "blockId": "[\"reranker\",1]",
-          "anchor": "reranker",
-          "quote": "검색에서 널리 쓰는 retrieve-and-rerank 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, query와 후보를 한 입력으로 읽는 cross-encoder가 순서를 다시 정한다. cross-encoder는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
-          "hash": "d8365616b0c4e00a83892fca3728722b94a08528424334fa2ee8b8e55b181bd8"
-        },
-        "targetEvidence": {
-          "articleId": "book-spine",
-          "blockId": "[\"open-set\",1]",
-          "anchor": "open-set",
-          "quote": "The first reranker scored each candidate with the maximum of three RapidFuzz similarities: token_set_ratio, ratio on space-free strings, and partial_ratio. It had been evaluated only against the closed list of 90 titles used in Section 4, where the answer is always among the candidates.",
-          "hash": "36a824df433cfa957b73cc1d19e9bb1bf55d080cac83cfe8143310dc28e28ca5"
         }
       }
     ]

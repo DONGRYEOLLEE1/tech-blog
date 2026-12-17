@@ -1,13 +1,24 @@
 {
   "pins": {
+    "agent-delete-approval": [
+      "agent-latency-harness",
+      "agent-memory-recall"
+    ],
     "agent-latency-harness": [
       "agent-memory-recall"
+    ],
+    "agent-memory-recall": [
+      "agent-delete-approval"
     ],
     "searchswarm": [
       "k-browsecomp"
     ]
   },
   "excludes": {
+    "agent-delete-approval": [
+      "pytest",
+      "python-assert"
+    ],
     "bard-api-troubleshooting": [
       "pip-options"
     ],

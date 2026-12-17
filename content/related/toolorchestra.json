@@ -50,7 +50,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "eaa4b81ec954d1a336a5d81acdd5ca39b36f816091913df3242f2b7ec7faa1ff",
+    "inputHash": "de5a224e4725a7f24fd8aeb4c5a1f45b3a59f283edb629c8223611a79ccc30c7",
     "status": "verified",
     "candidates": [
       {
@@ -132,16 +132,16 @@
         ]
       },
       {
-        "id": "agent-latency-harness",
+        "id": "agent-delete-approval",
         "sourceBlocks": [
           "[\"introduction\",2]",
           "[\"experiments\",1]",
-          "[\"메인-결과\",1]"
+          "[\"메인-결과\",14]"
         ],
         "targetBlocks": [
-          "[null,3]",
-          "[\"prefetch\",1]",
-          "[\"closing\",5]"
+          "[\"two-runs\",4]",
+          "[\"tldr\",5]",
+          "[\"references\",15]"
         ]
       },
       {
@@ -155,6 +155,19 @@
           "[\"introduction\",6]",
           "[\"experiments\",1]",
           "[\"main-results-qwen3-thinking-off\",9]"
+        ]
+      },
+      {
+        "id": "agent-latency-harness",
+        "sourceBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",1]"
+        ],
+        "targetBlocks": [
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"closing\",5]"
         ]
       },
       {
@@ -210,29 +223,16 @@
         ]
       },
       {
-        "id": "thinkingcap",
+        "id": "chain-of-thought",
         "sourceBlocks": [
+          "[\"introduction\",7]",
+          "[\"conclusion\",2]",
+          "[\"메인-결과\",1]"
+        ],
+        "targetBlocks": [
           "[\"introduction\",5]",
-          "[\"conclusion\",1]",
-          "[\"related-work\",2]"
-        ],
-        "targetBlocks": [
-          "[\"conclusion\",1]",
-          "[\"tldr\",17]",
-          "[\"resources\",2]"
-        ]
-      },
-      {
-        "id": "inference-server",
-        "sourceBlocks": [
-          "[\"메인-결과\",1]",
-          "[\"experiments\",1]",
-          "[\"conclusion\",3]"
-        ],
-        "targetBlocks": [
-          "[\"벤치마크\",4]",
-          "[\"처리량과-지연\",9]",
-          "[\"작업-유형별-수락률\",2]"
+          "[\"conclusions\",1]",
+          "[\"chain-of-thought-prompting\",1]"
         ]
       }
     ],
@@ -240,7 +240,7 @@
       {
         "id": "searchswarm",
         "relation": "evaluation_comparison",
-        "reason": "두 연구의 에이전트 평가에서 사용한 벤치마크와 설정을 비교해 평가 범위의 차이를 살펴볼 수 있습니다.",
+        "reason": "두 연구 모두 에이전트의 도구 사용을 평가하지만, ToolOrchestra는 HLE·FRAMES·τ2-Bench를, SearchSwarm은 BrowseComp 계열·GAIA 등을 사용해 평가 구성이 어떻게 다른지 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "toolorchestra",
           "blockId": "[\"experiments\",1]",
@@ -254,25 +254,6 @@
           "anchor": "experiments",
           "quote": "base model은 Tongyi DeepResearch-30B-A3B이며, BrowseComp·BrowseComp-ZH·GAIA·xbench-DeepSearch-2505 네 벤치마크로 평가함. (judge model은 DeepSeek-V4-Flash, 판정은 수기 검증)",
           "hash": "7814b0ea9aa504324e656a8083505a009feb780fd635ba1c6f27197727784642"
-        }
-      },
-      {
-        "id": "agent-latency-harness",
-        "relation": "application_example",
-        "reason": "모델이 도구에 과제를 맡기는 오케스트레이션 개념이 실제 에이전트 요청 경로 재설계에서 어떻게 적용되는지 볼 수 있습니다.",
-        "sourceEvidence": {
-          "articleId": "toolorchestra",
-          "blockId": "[\"introduction\",2]",
-          "anchor": "introduction",
-          "quote": "저자들은 사람이 어려운 문제를 풀 때 전문가나 더 정교한 시스템을 불러 쓰듯, 모델도 자기보다 똑똑한 모델을 \"도구\"로 부를 수 있어야 한다고 봄. 이를 orchestration paradigm이라 부르고, 중심에 있는 orchestrator 모델이 과제를 잘게 나눠 적절한 도구(모델 포함)에 맡기는 composite system을 제안함. 도구마다 성능과 비용이 다르기 때문에, orchestrator는 정답률과 비용, 그리고 사용자가 원하는 도구 선호까지 함께 고려해야 함.",
-          "hash": "d3a0a28c85e92900ad61e83162bd97753ef0606a0e21bff4d77e83961a5bebf0"
-        },
-        "targetEvidence": {
-          "articleId": "agent-latency-harness",
-          "blockId": "[\"prefetch\",1]",
-          "anchor": "prefetch",
-          "quote": "분류 결과에 기간이나 검색어가 있으면 서버가 모델을 부르지 않고 일정과 가계부를 미리 읽고 페이지 검색도 미리 돌려 둠. 조회끼리는 병렬로 돌고, 하나가 실패하면 본 에이전트가 직접 읽게 둠.",
-          "hash": "23de7ae411c19330eeb33afb7d77e3efa131d5e999b21569e5bd8419b0f5aad0"
         }
       }
     ]
