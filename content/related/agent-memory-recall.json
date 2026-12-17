@@ -77,7 +77,7 @@
     ]
   },
   "entry": {
-    "inputHash": "9efe644dfe4752d24ee28c5e635e6ae828c3ad27ae4c47f0c7dee124dd2596fd",
+    "inputHash": "1080c3326f3a693df01b8d2906dc80075d967d43a34e14776b8684b35b9e903a",
     "status": "verified",
     "candidates": [
       {
@@ -91,6 +91,19 @@
           "[null,3]",
           "[\"data\",3]",
           "[\"principles\",2]"
+        ]
+      },
+      {
+        "id": "emoticon-reranker",
+        "sourceBlocks": [
+          "[\"scoring\",3]",
+          "[null,1]",
+          "[\"limitations\",3]"
+        ],
+        "targetBlocks": [
+          "[null,1]",
+          "[\"reranker\",1]",
+          "[\"limitations\",2]"
         ]
       },
       {
@@ -261,32 +274,19 @@
           "[\"self-attention-1\",19]",
           "[\"self-attention\",11]"
         ]
-      },
-      {
-        "id": "keyword-search",
-        "sourceBlocks": [
-          "[\"tldr\",1]",
-          "[\"conclusion\",1]",
-          "[\"leaks\",1]"
-        ],
-        "targetBlocks": [
-          "[\"conclusion\",2]",
-          "[\"querying-the-wikipedia-dataset-using-keyword-matching\",4]",
-          "[\"conclusion\",5]"
-        ]
       }
     ],
     "recommendations": [
       {
         "id": "dense-retrieval",
         "relation": "concept_explanation",
-        "reason": "회상에서 임베딩 점수를 글자 겹침과 결합하는 방식이 나오며, 이 글은 임베딩으로 의미가 비슷한 문서를 찾는 Dense Retrieval을 설명합니다.",
+        "reason": "회상에 임베딩 점수를 결합하는 방식과 Dense Retrieval이 의미 유사도로 문서를 찾는 원리를 함께 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-memory-recall",
-          "blockId": "[\"tldr\",1]",
-          "anchor": "tldr",
-          "quote": "회상을 바꿨다. 이전에는 라우터가 회상이라고 판단할 때만 글자 2-gram으로 찾고 기억 1,200자를 관련도와 상관없이 모든 답에 붙였다. 지금은 SQL 범위 조건을 먼저 건 뒤 웹 조사나 쓰기가 섞이지 않은 답 요청마다 글자와 임베딩 점수를 합쳐 하한을 넘는 기억만 넣고, 늘 붙는 기억은 사람이 직접 말한 부탁과 오늘 새로 기억한 것(400자)만 남겼다.",
-          "hash": "b3727f87b20c4d10c2c703d7eef2b600368fdc1ab0f54d6cc6c3d05216f8f15a"
+          "blockId": "[\"scoring\",3]",
+          "anchor": "scoring",
+          "quote": "lex = hits / (hits + 2) # hits: 요청 전문(+힌트)과 기억(+키워드)의 2-gram 겹침 수 vec = cos >= 0.45 ? cos : 0 # 말뜻 채널의 하한 decay = kind == event ? 1 / (1 + age_days / 180) : 1 score = (lex + vec) * decay + 0.2 * importance / 5 + 0.2 * recency keep = (lex > 0 or vec > 0) and score >= 0.35",
+          "hash": "5f9b441ad589c50bd73c7d9432fbab119f054ff2c736b92689e35976842bc474"
         },
         "targetEvidence": {
           "articleId": "dense-retrieval",
@@ -299,13 +299,13 @@
       {
         "id": "semantic-search",
         "relation": "concept_explanation",
-        "reason": "회상에 임베딩 기반 말뜻 점수를 쓰므로, 이 글에서 임베딩이 문장 의미의 유사성을 표현하는 방식을 배울 수 있습니다.",
+        "reason": "회상에서 임베딩을 활용하는 맥락을 확인하고, 임베딩 기반 의미 검색의 기본 원리를 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-memory-recall",
-          "blockId": "[\"scoring\",3]",
-          "anchor": "scoring",
-          "quote": "lex = hits / (hits + 2) # hits: 요청 전문(+힌트)과 기억(+키워드)의 2-gram 겹침 수 vec = cos >= 0.45 ? cos : 0 # 말뜻 채널의 하한 decay = kind == event ? 1 / (1 + age_days / 180) : 1 score = (lex + vec) * decay + 0.2 * importance / 5 + 0.2 * recency keep = (lex > 0 or vec > 0) and score >= 0.35",
-          "hash": "5f9b441ad589c50bd73c7d9432fbab119f054ff2c736b92689e35976842bc474"
+          "blockId": "[\"tldr\",1]",
+          "anchor": "tldr",
+          "quote": "회상을 바꿨다. 이전에는 라우터가 회상이라고 판단할 때만 글자 2-gram으로 찾고 기억 1,200자를 관련도와 상관없이 모든 답에 붙였다. 지금은 SQL 범위 조건을 먼저 건 뒤 웹 조사나 쓰기가 섞이지 않은 답 요청마다 글자와 임베딩 점수를 합쳐 하한을 넘는 기억만 넣고, 늘 붙는 기억은 사람이 직접 말한 부탁과 오늘 새로 기억한 것(400자)만 남겼다.",
+          "hash": "b3727f87b20c4d10c2c703d7eef2b600368fdc1ab0f54d6cc6c3d05216f8f15a"
         },
         "targetEvidence": {
           "articleId": "semantic-search",
@@ -316,22 +316,22 @@
         }
       },
       {
-        "id": "keyword-search",
-        "relation": "concept_explanation",
-        "reason": "회상은 글자 2-gram과 임베딩을 함께 쓰며, 이 글은 키워드 검색이 단어 일치에 의존하고 의미를 활용하지 못하는 점을 설명합니다.",
+        "id": "emoticon-reranker",
+        "relation": "related_method",
+        "reason": "기억 회상과 이모티콘 추천 모두 임베딩을 활용하며, 이 글은 후보를 재정렬하는 검색 단계를 설명합니다.",
         "sourceEvidence": {
           "articleId": "agent-memory-recall",
-          "blockId": "[\"tldr\",1]",
-          "anchor": "tldr",
-          "quote": "회상을 바꿨다. 이전에는 라우터가 회상이라고 판단할 때만 글자 2-gram으로 찾고 기억 1,200자를 관련도와 상관없이 모든 답에 붙였다. 지금은 SQL 범위 조건을 먼저 건 뒤 웹 조사나 쓰기가 섞이지 않은 답 요청마다 글자와 임베딩 점수를 합쳐 하한을 넘는 기억만 넣고, 늘 붙는 기억은 사람이 직접 말한 부탁과 오늘 새로 기억한 것(400자)만 남겼다.",
-          "hash": "b3727f87b20c4d10c2c703d7eef2b600368fdc1ab0f54d6cc6c3d05216f8f15a"
+          "blockId": "[\"scoring\",3]",
+          "anchor": "scoring",
+          "quote": "lex = hits / (hits + 2) # hits: 요청 전문(+힌트)과 기억(+키워드)의 2-gram 겹침 수 vec = cos >= 0.45 ? cos : 0 # 말뜻 채널의 하한 decay = kind == event ? 1 / (1 + age_days / 180) : 1 score = (lex + vec) * decay + 0.2 * importance / 5 + 0.2 * recency keep = (lex > 0 or vec > 0) and score >= 0.35",
+          "hash": "5f9b441ad589c50bd73c7d9432fbab119f054ff2c736b92689e35976842bc474"
         },
         "targetEvidence": {
-          "articleId": "keyword-search",
-          "blockId": "[\"conclusion\",2]",
-          "anchor": "conclusion",
-          "quote": "Keyword search는 단어들을 기준으로 결과값을 매칭하기에 문장의 의미를 활용하진 못합니다. 이는 다음과 같은 문장에 대해선 더 어려운 과제로 인식할 수 있습니다.",
-          "hash": "31a5b1df12eb14cccc7716f9f8d89a0275efb6302e89b69ea0aef2210a434ab0"
+          "articleId": "emoticon-reranker",
+          "blockId": "[\"reranker\",1]",
+          "anchor": "reranker",
+          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
         }
       }
     ]

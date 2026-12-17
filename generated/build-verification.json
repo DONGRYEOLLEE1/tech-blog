@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "articles": 117,
-  "sourceMarkdownFiles": 117,
-  "htmlFiles": 193,
-  "checkedLinks": 7733,
-  "checkedAssets": 1453,
+  "articles": 118,
+  "sourceMarkdownFiles": 118,
+  "htmlFiles": 194,
+  "checkedLinks": 7860,
+  "checkedAssets": 1492,
   "errors": [],
   "warnings": [],
   "externalResources": "not fetched by this check"

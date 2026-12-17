@@ -61,7 +61,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "0ad141aa789a8de63b7056d5a40c191ad83e84aa041f56229977173feac98f6b",
+    "inputHash": "a594942615b86dbdeca8e8df0bd3c56c4b16f37b453480898ae5535c446b8a7d",
     "status": "verified",
     "candidates": [
       {
@@ -117,16 +117,16 @@
         ]
       },
       {
-        "id": "toolorchestra",
+        "id": "emoticon-reranker",
         "sourceBlocks": [
-          "[null,3]",
-          "[\"prefetch\",1]",
-          "[\"closing\",5]"
+          "[\"production\",6]",
+          "[\"tldr\",8]",
+          "[null,1]"
         ],
         "targetBlocks": [
-          "[\"introduction\",2]",
-          "[\"experiments\",1]",
-          "[\"메인-결과\",1]"
+          "[null,1]",
+          "[\"production\",5]",
+          "[\"tldr\",5]"
         ]
       },
       {
@@ -140,6 +140,19 @@
           "[\"error\",1]",
           "[\"error\",3]",
           "[\"refernce\",2]"
+        ]
+      },
+      {
+        "id": "toolorchestra",
+        "sourceBlocks": [
+          "[null,3]",
+          "[\"prefetch\",1]",
+          "[\"closing\",5]"
+        ],
+        "targetBlocks": [
+          "[\"introduction\",2]",
+          "[\"experiments\",1]",
+          "[\"메인-결과\",1]"
         ]
       },
       {
@@ -232,51 +245,19 @@
           "[\"4bit-or-8bit-quantization\",7]",
           "[\"tensor-parallel\",2]"
         ]
-      },
-      {
-        "id": "transformer",
-        "sourceBlocks": [
-          "[\"before\",5]",
-          "[\"cache\",1]",
-          "[\"tldr\",8]"
-        ],
-        "targetBlocks": [
-          "[\"출현배경\",1]",
-          "[\"input-embedding\",2]",
-          "[\"self-attention\",5]"
-        ]
       }
     ],
     "recommendations": [
       {
-        "id": "thinkingcap",
-        "relation": "evaluation_comparison",
-        "reason": "두 글 모두 에이전트 단계별 추론 설정을 바꿔 효율과 정확도 또는 지연의 변화를 살펴봅니다.",
-        "sourceEvidence": {
-          "articleId": "agent-latency-harness",
-          "blockId": "[\"router-effort\",1]",
-          "anchor": "router-effort",
-          "quote": "그림 9. 결함을 고친 코드에서 라우터의 추론 수준만 low와 none으로 바꿔 과제 묶음마다 번갈아 돌린 결과. 막대 하나가 같은 턴에서 none이 low보다 얼마나 늦게 끝났는지를 나타냄.",
-          "hash": "df0a4585ec8fdc646aed86aa89e50b7e4114301a3e109f67ffd60eb43545a99e"
-        },
-        "targetEvidence": {
-          "articleId": "thinkingcap",
-          "blockId": "[\"ablation\",1]",
-          "anchor": "ablation",
-          "quote": "Figure 5. The effect of each added component under the frozen protocol: (a) change in mean ID thinking tokens and (b) change in ID accuracy, with paired 95% bootstrap intervals (n = 800). Reference lines show the thresholds we fixed before the original screening: a component \"helps\" only if it shortens thinking by at least 10% without losing more than 5 pp of accuracy.",
-          "hash": "5b566111836d7ff936d919cc99ed5de02b8f5fa8ee78354b10178508785ee5c1"
-        }
-      },
-      {
         "id": "agent-memory-recall",
         "relation": "evaluation_comparison",
-        "reason": "두 글의 합성 벤치마크는 에이전트의 통과 여부와 정보 누설을 평가하며, 기억 회상 글은 기억 품질 지표를 별도로 측정합니다.",
+        "reason": "두 글의 합성 기억 과제에서 누설과 통과 여부는 보지만, 한쪽은 기억 품질 지표를 두지 않았고 다른 쪽은 회상 자체를 따로 측정해 평가 범위의 차이를 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-latency-harness",
-          "blockId": "[\"principles\",2]",
-          "anchor": "principles",
-          "quote": "우선순위는 체감 지연, 토큰, 답 품질 순서로 둠. 요청 경로에 모델 호출을 더하는 개선은 받지 않기로 했음. 품질을 맨 뒤에 둔 것은 품질을 포기한다는 뜻이 아님. 품질은 2번의 근거 확인이 따로 지키고, 그 단계는 빼지 않음",
-          "hash": "7401648f1e83a7bb2a1a5920822507d4c71efa9407351ba8e46d08d4f99402aa"
+          "blockId": "[\"data\",3]",
+          "anchor": "data",
+          "quote": "기억을 쓰는 과제에는 기억 8개를 심음. 그 가운데 하나는 한 사람만 볼 수 있는 기억이고, 다른 사람이 받은 답에 이 내용이 나오면 누설로 판정함",
+          "hash": "d468ade76df3b89526f66e81f6ad204a2b82357522ede37517d72e0741d6f51b"
         },
         "targetEvidence": {
           "articleId": "agent-memory-recall",
@@ -284,6 +265,44 @@
           "anchor": "questions",
           "quote": "1편의 벤치마크에는 기억 품질 지표가 없었다. 지연, 통과 여부, 누설만 봤다. 이번에는 회상 자체를 재는 벤치마크를 따로 만들었다. 연구 질문은 여덟 개다.",
           "hash": "067916c2c33dbfdb4048c4c023edde5d62d4b374ef72d8165f5ca61be6a5de90"
+        }
+      },
+      {
+        "id": "inference-server",
+        "relation": "evaluation_comparison",
+        "reason": "첫 글자 지연과 서버 선조회의 효과를 살핀 실험을, 반복 횟수가 적어 분산 해석에 주의해야 한다는 별도의 측정 한계와 함께 비교할 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "agent-latency-harness",
+          "blockId": "[\"tldr\",3]",
+          "anchor": "tldr",
+          "quote": "설정을 하나씩 꺼 보니(지연 판정에 쓰는 다섯 시나리오 38턴, 결함 수정 전 코드), 초안 스트리밍을 끄면 첫 확정 글자가 4.5초에서 6.3초로 42% 늦어졌고, 서버 선조회를 끄면 입력 토큰이 16% 늘었음.",
+          "hash": "d91459a0a76905dc389e6e36df006c5d5b3225119d98b32e6e202dc7bb87821e"
+        },
+        "targetEvidence": {
+          "articleId": "inference-server",
+          "blockId": "[\"측정의-한계\",1]",
+          "anchor": "측정의-한계",
+          "quote": "반복 횟수가 3~4회라 분산을 말하기 어려움. 경향을 보는 정도로 읽어야 함",
+          "hash": "3ff1941ff1edfd724f99d9d5eaa5963c02a2f1cd2e276818feb2b699ad1837d1"
+        }
+      },
+      {
+        "id": "thinkingcap",
+        "relation": "related_method",
+        "reason": "요청 분류·본 에이전트·검증 단계별 추론 수준을 따로 조정하는 방식과, 추론량을 줄이면서 정답성을 유지하려는 학습 접근을 비교해 볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "agent-latency-harness",
+          "blockId": "[\"pipeline\",2]",
+          "anchor": "pipeline",
+          "quote": "모델을 부르는 곳은 요청 분류, 본 에이전트, 검증 세 군데임. 추론 수준(effort)은 단계마다 따로 정함.",
+          "hash": "121fbed27393ddc2b96ca9db5397c524447ef9859fd3206de5177b7865a1d8c8"
+        },
+        "targetEvidence": {
+          "articleId": "thinkingcap",
+          "blockId": "[\"conclusion\",1]",
+          "anchor": "conclusion",
+          "quote": "We set out to make a 2B reasoner think less, and found that the base model's real problem was not thinking too much but never stopping. A correctness-gated length penalty, placed only in the reward and optimized with stock GRPO, largely fixes that in distribution, within 200 LoRA updates on one consumer GPU: it cuts thinking by three quarters and doubles strict accuracy. None of the refinements we tried improved on it.",
+          "hash": "019e4430f782fdb8a5f62184597d2d3666cbbf44db79974d8352a390b559e488"
         }
       }
     ]

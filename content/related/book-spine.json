@@ -83,7 +83,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "cabe144653db12b86dfd2723bb41d8107d11d806bfed0867d5b3c62586bc5d43",
+    "inputHash": "955aa45960abff62edd6ff24bf7d6abef74a7189c6750939ca937912e6ef796e",
     "status": "verified",
     "candidates": [
       {
@@ -204,16 +204,16 @@
         ]
       },
       {
-        "id": "ohem",
+        "id": "emoticon-reranker",
         "sourceBlocks": [
-          "[\"system\",2]",
-          "[\"setup\",1]",
-          "[\"tldr\",1]"
+          "[\"system\",4]",
+          "[\"tldr\",4]",
+          "[\"open-set\",1]"
         ],
         "targetBlocks": [
-          "[\"abstract\",1]",
-          "[\"introduction\",3]",
-          "[\"introduction\",1]"
+          "[\"reranker\",1]",
+          "[\"tldr\",6]",
+          "[\"blind-judging\",3]"
         ]
       },
       {
@@ -286,7 +286,7 @@
       {
         "id": "reranking",
         "relation": "concept_explanation",
-        "reason": "책 제목 후보에 문자열 유사도와 규칙을 적용해 재정렬하는 과정을 설명하고, 관련 응답의 점수를 매겨 순서를 바꾸는 기본 개념을 배울 수 있습니다.",
+        "reason": "책 제목 후보를 점수화해 재정렬하는 과정과, 관련성 점수를 기준으로 응답 순서를 바꾸는 리랭킹의 기본 개념을 함께 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "book-spine",
           "blockId": "[\"system\",4]",
@@ -303,22 +303,22 @@
         }
       },
       {
-        "id": "map-evaluation",
-        "relation": "concept_explanation",
-        "reason": "책등을 OBB로 탐지하는 시스템에서 쓰는 객체 탐지 평가 지표 mAP의 의미와 계산에 필요한 precision, recall, IoU를 배울 수 있습니다.",
+        "id": "emoticon-reranker",
+        "relation": "related_method",
+        "reason": "책 제목 후보를 재정렬하는 방식과 임베딩으로 이모티콘 후보를 추린 뒤 교차 인코더로 순서를 정하는 2단계 구조를 비교할 수 있습니다.",
         "sourceEvidence": {
           "articleId": "book-spine",
-          "blockId": "[\"system\",2]",
+          "blockId": "[\"system\",4]",
           "anchor": "system",
-          "quote": "A photo is first downscaled so that its long side is at most 1,600 px. A one-class oriented bounding box (OBB) detector finds the spines. Near-duplicate boxes are merged (Section 3.5), and the number of boxes scoring 0.4 or more is the book count. Each box is then cut out with a margin of 8% of its short side, rotated so that its long side is vertical, and upscaled if its short side is below 96 px.",
-          "hash": "47a6b7f2df9dece4417da0ca5bd70c47f8e2d281e5d4511a6cf0cf29c50c19b1"
+          "quote": "Matching normalizes the query, retrieves 50 candidates from a 50,000-book dictionary with character 2-gram and 3-gram BM25, and rescores them with string similarity plus a few rules (Section 5). Each spine ends in one of three states: confirmed (the dictionary entry is taken as the answer), review (candidates are shown and the user picks), or unmatched.",
+          "hash": "42e4da97f352cf20759e335c63c692349941e96920844bb8ef223bed57187f05"
         },
         "targetEvidence": {
-          "articleId": "map-evaluation",
-          "blockId": "[\"mapmean-average-precision\",1]",
-          "anchor": "mapmean-average-precision",
-          "quote": "AP는 Faster R-CNN, SSD와 같이 객체탐지의 정확도를 측정하는데있어서 가장 인기있는 metric이다. AP는 0과 1사이의 값을 가지는 recall을 통해 average precision값을 계산한다. 꽤나 복잡한 얘기로 들릴수 있겠지만 예시와 함께 설명하고자한다. 그전에, precision, recall, IoU에 대해 알아보자.",
-          "hash": "01b98da19a8d4cd15cc9fb7a64670351f90a987efd64d39a5808b9cab4a29f63"
+          "articleId": "emoticon-reranker",
+          "blockId": "[\"reranker\",1]",
+          "anchor": "reranker",
+          "quote": "검색에서 널리 쓰는 두 단계 구조를 가져왔다. 빠른 임베딩이 후보를 추리고, 질의와 후보를 한 입력으로 읽는 교차 인코더가 순서를 다시 정한다(참고 1, 2). 교차 인코더는 후보마다 계산이 필요해서 후보가 많으면 느리다. 다행히 이 서비스의 실제 후보는 34장뿐이라 모두 채점할 수 있다.",
+          "hash": "ac18a044403d58b98aa95dfde9b4e6badb1efce68f8a89070675e3205dd93001"
         }
       }
     ]

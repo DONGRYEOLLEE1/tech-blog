@@ -39,7 +39,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "75f007f898c53d4197a749113d527a8fb3c6bb8ad5b2100ab6ba9d3f125d3de2",
+    "inputHash": "d7b1d452f2df1f85f08cc16af994801254bfef4f2f28ff4ad399f6b93c334d63",
     "status": "verified",
     "candidates": [
       {
@@ -225,14 +225,16 @@
         ]
       },
       {
-        "id": "swin-transformer",
+        "id": "cuda-device-troubleshooting",
         "sourceBlocks": [
           "[\"error\",3]",
-          "[\"solution\",1]",
-          "[\"env\",3]"
+          "[\"env\",1]",
+          "[\"solution\",1]"
         ],
         "targetBlocks": [
-          "[\"swin-transformer\",1]"
+          "[\"env\",2]",
+          "[\"원인\",2]",
+          "[\"issue\",1]"
         ]
       }
     ],
@@ -240,7 +242,7 @@
       {
         "id": "qlora",
         "relation": "concept_explanation",
-        "reason": "Trainer 학습 중 OOM이 발생할 때, QLoRA의 4비트 양자화와 CPU 오프로딩이 메모리를 줄이고 OOM을 방지하는 원리를 배울 수 있습니다.",
+        "reason": "QLoRA가 LoRA와 4-bit 양자화로 학습 메모리를 줄이고 OOM을 방지하는 원리를 설명합니다.",
         "sourceEvidence": {
           "articleId": "transformers-training-oom",
           "blockId": "[\"error\",1]",
@@ -250,10 +252,29 @@
         },
         "targetEvidence": {
           "articleId": "qlora",
-          "blockId": "[\"qlora-finetuning\",3]",
-          "anchor": "qlora-finetuning",
-          "quote": "Paged Optimizers offload-CPU 방식이랑 비슷한 메커니즘. Out-of-memory 에러를 방지하여 CPU RAM에 대신 적재시키는 방법.",
-          "hash": "fd9644f416f9d623a925f6622a3e79a734a8b017a0956824aa67db57713391db"
+          "blockId": "[\"background\",2]",
+          "anchor": "background",
+          "quote": "Low-rank Adapters Full-finetune model과 달리 LoRA 파인튜닝 방법은 적은 trainable 파라미터를 사용하여 필요 메모리 자체를 줄이는 방법을 의미합니다. Stochastic gradient descent을 수행하는동안의 기울기는 adapter에서 고정된 사전학습모델 기울기를 거칩니다.",
+          "hash": "92f382a4e2188e39e15b010a45aa75d3ef4e2412cd8c1d5ff772185ab6ca7258"
+        }
+      },
+      {
+        "id": "llama2-training-oom",
+        "relation": "related_method",
+        "reason": "둘 다 Trainer를 이용한 파인튜닝 중 OOM이 발생하는 사례로, 설정과 문제 양상을 비교해 볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "transformers-training-oom",
+          "blockId": "[\"error\",3]",
+          "anchor": "error",
+          "quote": "GPU allocated memory가 stable 하지 않고 지속적으로 증가하는 memory leakage problem",
+          "hash": "26c7eac5ed259a0dc838a8f227518e1c5fb58edc3d1074caa1ba865cdcb2352b"
+        },
+        "targetEvidence": {
+          "articleId": "llama2-training-oom",
+          "blockId": "[\"error\",1]",
+          "anchor": "error",
+          "quote": "transformer.Trainer로 fine-tuning 작업 진행 시, 몇개의 스텝만 진행되다가 OOM 발생",
+          "hash": "daaab9894e8211822b39db93c7d31a7f26dbd9e74686469e3d75616734b8e408"
         }
       }
     ]

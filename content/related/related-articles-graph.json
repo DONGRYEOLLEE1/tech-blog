@@ -50,7 +50,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "c8f8dfcb50b7ba6e568ca4758101919e63f5ad010df0be0d36d8c0e03b9399d0",
+    "inputHash": "787727d75248fbdf3661dc747482d02975fe5c58370af33818ff6852c74316ad",
     "status": "verified",
     "candidates": [
       {
@@ -197,6 +197,19 @@
         ]
       },
       {
+        "id": "emoticon-reranker",
+        "sourceBlocks": [
+          "[\"candidates\",4]",
+          "[\"rerank\",2]",
+          "[\"tldr\",6]"
+        ],
+        "targetBlocks": [
+          "[\"reranker\",1]",
+          "[\"tldr\",8]",
+          "[\"limitations\",1]"
+        ]
+      },
+      {
         "id": "agent-latency-harness",
         "sourceBlocks": [
           "[\"candidates\",7]",
@@ -234,32 +247,19 @@
           "[\"querying-the-wikipedia-dataset-using-keyword-matching\",1]",
           "[\"conclusion\",5]"
         ]
-      },
-      {
-        "id": "k-browsecomp",
-        "sourceBlocks": [
-          "[\"tldr\",6]",
-          "[\"results\",3]",
-          "[\"failures\",1]"
-        ],
-        "targetBlocks": [
-          "[\"synthetic-split-100문제--이-논문의-핵심-기여\",8]",
-          "[\"trajectory-level-failure-patterns\",3]",
-          "[\"main-results\",13]"
-        ]
       }
     ],
     "recommendations": [
       {
         "id": "dense-retrieval",
         "relation": "concept_explanation",
-        "reason": "각 문서 블록을 임베딩해 유사도를 비교하는 방식이 밀집 검색의 작동 원리와 문서 분할의 이유를 설명합니다.",
+        "reason": "글을 블록으로 나누어 임베딩을 비교하는 구현이 dense retrieval의 문서·단락 벡터 검색과 어떻게 연결되는지 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
-          "blockId": "[\"candidates\",4]",
-          "anchor": "candidates",
-          "quote": "a block-embedding ranker, where each block of the source is matched to its most similar block in the target and the pair's score is the mean of the three best cosines.",
-          "hash": "70f2f2bf9936fd35c829585ecc9e8602e63f1536d6ff1bf372ac278f47da7839"
+          "blockId": "[\"models\",30]",
+          "anchor": "models",
+          "quote": "Each post is first cut into blocks. A block is one paragraph, code block, table row, figure caption or list item, and an element longer than 480 characters is split into several blocks. Each block is stored with a SHA-256 hash of its text. Blocks under a references heading are dropped, which leaves 3,826. A block is embedded together with the article title and its section heading. Identical inputs share a vector, so the 3,826 blocks need 3,811 vectors.",
+          "hash": "f7e9638f0952bf12364640123a20d16c0a40dc651e1dfd0561ec301c71c88041"
         },
         "targetEvidence": {
           "articleId": "dense-retrieval",
@@ -270,9 +270,28 @@
         }
       },
       {
+        "id": "reranking",
+        "relation": "concept_explanation",
+        "reason": "후보별로 점수를 매겨 순서를 정하는 reranking의 기본 개념과, 후보 검색 뒤 상위 결과를 고르는 방식을 배울 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "related-articles-graph",
+          "blockId": "[\"rerank\",2]",
+          "anchor": "rerank",
+          "quote": "Reranking is one call per post. The request holds all candidates with their blocks (about 20,600 characters on average), and the answer is a list of 0 to 4 picks, best first. Each pick gives the target, a relation type, one Korean sentence and the index of one block on each side. An empty list is a valid answer, and 14 posts got one.",
+          "hash": "ec0644bbca985e8e87693b70711dc77349f07da6ccddbe195f02307fe0c3df9b"
+        },
+        "targetEvidence": {
+          "articleId": "reranking",
+          "blockId": "[\"결론\",1]",
+          "anchor": "결론",
+          "quote": "Reranking은 특정 쿼리에 가장 관련성이 높은 응답을 찾는 데 매우 유용한 방법입니다. 이는 dense retrieval을 개선하기 위한 키워드 검색의 보완 방식으로도 유용합니다. 이번 포스트에서는 키워드 검색을 통해 답을 포함할 가능성이 있는 20개의 문서를 먼저 검색한 뒤, 재정렬 엔드포인트를 사용하여 그 중 상위 3개를 선택함으로써 키워드 검색 결과를 크게 향상시켰습니다.",
+          "hash": "d03185c1f96687e82a0a21a6b9f63dba6fe3a917452f9793de8fe2ca09b0a0da"
+        }
+      },
+      {
         "id": "keyword-search",
         "relation": "concept_explanation",
-        "reason": "제목·설명·본문의 단어로 후보를 순위화하는 과정이 키워드 검색의 단어 매칭 방식과 한계를 보여줍니다.",
+        "reason": "제목·본문의 단어를 활용하는 어휘 순위화가 키워드 검색과 어떻게 이어지는지 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
           "blockId": "[\"candidates\",3]",
@@ -291,7 +310,7 @@
       {
         "id": "book-spine",
         "relation": "related_method",
-        "reason": "두 글 모두 후보를 먼저 검색한 뒤 유사도나 규칙으로 재채점하는 검색 파이프라인을 다룹니다.",
+        "reason": "두 글 모두 후보를 먼저 검색한 뒤 재채점하며, 검색 단위와 유사도 기준이 어떻게 다른지 살펴볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "related-articles-graph",
           "blockId": "[\"candidates\",3]",
@@ -301,10 +320,10 @@
         },
         "targetEvidence": {
           "articleId": "book-spine",
-          "blockId": "[\"system\",4]",
-          "anchor": "system",
-          "quote": "Matching normalizes the query, retrieves 50 candidates from a 50,000-book dictionary with character 2-gram and 3-gram BM25, and rescores them with string similarity plus a few rules (Section 5). Each spine ends in one of three states: confirmed (the dictionary entry is taken as the answer), review (candidates are shown and the user picks), or unmatched.",
-          "hash": "42e4da97f352cf20759e335c63c692349941e96920844bb8ef223bed57187f05"
+          "blockId": "[\"retrieval\",2]",
+          "anchor": "retrieval",
+          "quote": "The query's character 2-grams and 3-grams retrieve 50 candidates with BM25 (k1 = 1.2, b = 0.75), and only those 50 are rescored. Character n-grams tolerate missing spaces and one or two wrong characters; on the synthetic spines the right title is among the 50 candidates for 83.6% of spines.",
+          "hash": "8b6f47144d030e3c871a88ea3775b5f2fc4252e1f3505c72fac09d72d1c72f74"
         }
       }
     ]
