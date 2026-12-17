@@ -61,20 +61,20 @@
     "review": []
   },
   "entry": {
-    "inputHash": "37205e9f6269ea24cb5697299c6fb6fdad921e8b4f5d3134c9396af54c55369e",
-    "status": "abstained",
+    "inputHash": "4d7a63e3d490a2729b197242f255c031db35aab773bf6cd54bf9d53aced33441",
+    "status": "verified",
     "candidates": [
       {
-        "id": "agent-latency-harness",
+        "id": "k-browsecomp",
         "sourceBlocks": [
-          "[\"introduction\",2]",
           "[\"experiments\",1]",
-          "[\"harness의-효과\",1]"
+          "[\"introduction\",3]",
+          "[\"정리\",1]"
         ],
         "targetBlocks": [
-          "[null,1]",
-          "[null,3]",
-          "[\"references\",3]"
+          "[\"정리\",1]",
+          "[\"introduction\",4]",
+          "[\"setup\",2]"
         ]
       },
       {
@@ -91,29 +91,16 @@
         ]
       },
       {
-        "id": "k-browsecomp",
+        "id": "agent-latency-harness",
         "sourceBlocks": [
+          "[\"introduction\",2]",
           "[\"experiments\",1]",
-          "[\"introduction\",3]",
-          "[\"정리\",1]"
+          "[\"harness의-효과\",1]"
         ],
         "targetBlocks": [
-          "[\"정리\",1]",
-          "[\"introduction\",4]",
-          "[\"setup\",2]"
-        ]
-      },
-      {
-        "id": "agent-memory-recall",
-        "sourceBlocks": [
-          "[\"main-distributes-sub-executes\",2]",
-          "[\"experiments\",1]",
-          "[\"정리\",1]"
-        ],
-        "targetBlocks": [
-          "[null,2]",
-          "[\"questions\",1]",
-          "[\"tldr\",11]"
+          "[null,1]",
+          "[null,3]",
+          "[\"references\",3]"
         ]
       },
       {
@@ -130,16 +117,16 @@
         ]
       },
       {
-        "id": "message-history",
+        "id": "agent-memory-recall",
         "sourceBlocks": [
           "[\"main-distributes-sub-executes\",2]",
-          "[\"supervised-fine-tuning\",3]",
-          "[\"experiments\",8]"
+          "[\"experiments\",1]",
+          "[\"정리\",1]"
         ],
         "targetBlocks": [
-          "[\"message-history\",3]",
-          "[\"message-history\",1]",
-          "[\"message-history\",2]"
+          "[null,2]",
+          "[\"questions\",1]",
+          "[\"tldr\",11]"
         ]
       },
       {
@@ -169,6 +156,19 @@
         ]
       },
       {
+        "id": "message-history",
+        "sourceBlocks": [
+          "[\"main-distributes-sub-executes\",2]",
+          "[\"supervised-fine-tuning\",3]",
+          "[\"experiments\",8]"
+        ],
+        "targetBlocks": [
+          "[\"message-history\",3]",
+          "[\"message-history\",1]",
+          "[\"message-history\",2]"
+        ]
+      },
+      {
         "id": "bfcl-reasoning-option",
         "sourceBlocks": [
           "[\"experiments\",1]",
@@ -192,6 +192,19 @@
           "[\"method\",1]",
           "[\"정리\",1]",
           "[\"supervised-stage-critique--revision\",1]"
+        ]
+      },
+      {
+        "id": "agent-delete-approval",
+        "sourceBlocks": [
+          "[\"experiments\",1]",
+          "[\"harness-design\",2]",
+          "[\"introduction\",1]"
+        ],
+        "targetBlocks": [
+          "[\"references\",15]",
+          "[null,1]",
+          "[\"tldr\",5]"
         ]
       },
       {
@@ -245,21 +258,47 @@
           "[\"unlikelihood-training-and-length-normalization\",1]",
           "[\"model-and-datasets\",4]"
         ]
-      },
-      {
-        "id": "loftq",
-        "sourceBlocks": [
-          "[\"experiments\",8]",
-          "[\"정리\",1]",
-          "[\"introduction\",3]"
-        ],
-        "targetBlocks": [
-          "[\"experiments\",10]",
-          "[\"loftq\",1]",
-          "[\"glue-with-4-bit\",5]"
-        ]
       }
     ],
-    "recommendations": []
+    "recommendations": [
+      {
+        "id": "toolorchestra",
+        "relation": "evaluation_comparison",
+        "reason": "두 연구 모두 deep research 에이전트의 도구 활용을 다루며, BrowseComp subset에서는 위임 설계별 성능을 비교하고 ToolOrchestra는 도구 구성별 에이전트 평가를 수행한 점을 살펴볼 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "searchswarm",
+          "blockId": "[\"harness의-효과\",1]",
+          "anchor": "harness의-효과",
+          "quote": "200문항 BrowseComp subset에서 DeepSeek V3.2로 ablation을 수행: (1) 원래 Tongyi DeepResearch framework 47.7 → (2) call_sub_agent 도구를 schema만 알려준 경우 50.0 (+2.3) → (3) full harness 57.7 (+10.0). 도구만 제공하면 향상은 미미하고, 위임 장려·포괄적 brief·citation 보고 같은 설계 원칙을 갖춘 full harness에서 큰 폭의 향상이 나옴.",
+          "hash": "765d4f753b53a0e5f12fdc3cac283d9e37dbe2870470cd8762492b9cad8d4812"
+        },
+        "targetEvidence": {
+          "articleId": "toolorchestra",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "평가는 HLE(text-only subset), FRAMES(multi-hop factuality), τ2\\tau^2-Bench(대화형 function calling) 세 벤치마크에서 함. Baseline은 같은 LLM을 (1) 도구 없이, (2) basic tools만, (3) basic tools + specialized + generalist LLM 전체를 주고 프롬프트로 orchestrator를 시킨 세 설정임. 비용은 API 모델은 공식 가격, 오픈소스는 Together AI 가격으로 계산하고, temperature 0, 최대 50 turn으로 고정함.",
+          "hash": "7cd23d39e5026b813f0c56323eab86cd4de781d1cff316e5dbdfda185ea419d6"
+        }
+      },
+      {
+        "id": "k-browsecomp",
+        "relation": "evaluation_comparison",
+        "reason": "SearchSwarm은 BrowseComp 등 deep research 벤치마크로 평가하고, K-BrowseComp은 한국어 browsing agent의 multi-turn 상태 관리를 평가해 에이전트 평가 과제의 차이를 비교할 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "searchswarm",
+          "blockId": "[\"experiments\",1]",
+          "anchor": "experiments",
+          "quote": "base model은 Tongyi DeepResearch-30B-A3B이며, BrowseComp·BrowseComp-ZH·GAIA·xbench-DeepSearch-2505 네 벤치마크로 평가함. (judge model은 DeepSeek-V4-Flash, 판정은 수기 검증)",
+          "hash": "7814b0ea9aa504324e656a8083505a009feb780fd635ba1c6f27197727784642"
+        },
+        "targetEvidence": {
+          "articleId": "k-browsecomp",
+          "blockId": "[\"introduction\",4]",
+          "anchor": "introduction",
+          "quote": "Browsing agent는 instruction following·tool calling·multi-turn interaction을 동시에 요구하는 compositional task라, 한국어 agentic 능력을 종합적으로 측정하는 testbed가 됨.",
+          "hash": "0d7ba0566800e2c82c330937c0bb67a8a9ad059e072fccb34065468c9c5e7a3f"
+        }
+      }
+    ]
   }
 }

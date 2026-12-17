@@ -77,7 +77,7 @@
     ]
   },
   "entry": {
-    "inputHash": "36cc3a3a5b96782ba4004a6dee0a86537f1af1c21e0d71355e05264d60dc88ff",
+    "inputHash": "c1d001718c4489f459d734285d33baac71c31479af89239a1fefdd95ab3e74e5",
     "status": "verified",
     "candidates": [
       {
@@ -91,6 +91,19 @@
           "[null,3]",
           "[\"data\",3]",
           "[\"principles\",2]"
+        ]
+      },
+      {
+        "id": "agent-delete-approval",
+        "sourceBlocks": [
+          "[\"questions\",1]",
+          "[null,1]",
+          "[\"limitations\",6]"
+        ],
+        "targetBlocks": [
+          "[null,1]",
+          "[\"limitations\",6]",
+          "[\"gap\",5]"
         ]
       },
       {
@@ -261,26 +274,32 @@
           "[\"environment\",1]",
           "[\"구조-분석\",2]"
         ]
-      },
-      {
-        "id": "transformer",
-        "sourceBlocks": [
-          "[\"embedding-table\",3]",
-          "[\"query-embedding\",1]",
-          "[\"references\",1]"
-        ],
-        "targetBlocks": [
-          "[\"input-embedding\",2]",
-          "[\"self-attention-1\",19]",
-          "[\"self-attention\",11]"
-        ]
       }
     ],
     "recommendations": [
       {
+        "id": "semantic-search",
+        "relation": "concept_explanation",
+        "reason": "글자 겹침이 없는 바꿔 말한 요청도 찾도록 임베딩을 더한 회상에서, 의미 기반 검색이 키워드 검색과 어떻게 다른지 배울 수 있습니다.",
+        "sourceEvidence": {
+          "articleId": "agent-memory-recall",
+          "blockId": "[\"leaks\",1]",
+          "anchor": "leaks",
+          "quote": "첫째, 어휘가 다르면 찾지 못한다. '재즈 바를 좋아한다'는 기억과 '이번 주말에 음악 들으면서 쉴 만한 곳 추천해 줘'라는 요청은 2-gram을 하나도 나누지 않는다. 사람이 보기에는 이 기억을 떠올려야 하는 요청이다.",
+          "hash": "cda19cd616d0af3abb33ea28a17c35c73f45013a11b226c5644a315d4e4cb0bf"
+        },
+        "targetEvidence": {
+          "articleId": "semantic-search",
+          "blockId": "[\"how-to-search-using-text-embedding\",1]",
+          "anchor": "how-to-search-using-text-embedding",
+          "quote": "임베딩은 각 문장에 숫자 목록인 벡터를 할당하는 방식입니다. Embedding의 가장 중요한 요소는 바로 텍스트 조각에 더 비슷한 vetor를 할당하는 것입니다. 예를들어 \"Hello, how are you?\" 문장과 \"Hi, what's up?\" 문장을 매우 유사한 수의 리스트 데이터가 할당될 것인데 반해, \"Tomorrow is Friday\" 문장과는 이전 문장과 다르게 꽤 다른 수의 리스트 데이터가 할당될 것입니다.",
+          "hash": "01d74c7cd003fae5b5348d8f7d0d1c57c1086fbe52d87c425f1661db9de991b8"
+        }
+      },
+      {
         "id": "dense-retrieval",
         "relation": "concept_explanation",
-        "reason": "글자와 임베딩 점수를 결합해 기억을 찾는 방식에서 임베딩이 의미상 유사한 텍스트를 검색하는 원리를 배울 수 있습니다.",
+        "reason": "글자와 임베딩 점수를 결합한 회상 방식과 연결해, 임베딩으로 비슷한 의미의 문서를 찾는 Dense Retrieval의 원리를 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "agent-memory-recall",
           "blockId": "[\"scoring\",3]",
@@ -294,44 +313,6 @@
           "anchor": "querying-the-dataset-using-dense-retrieval",
           "quote": "Dense Retrieval은 query와 유사한 문서를 찾기위해 text embedding을 사용합니다. Embedding은 숫자로 된 긴 리스트 데이터인 vector를 텍스트의 각각(token)에 할당합니다. Embedding에서의 주요 속성 중 하나는 비슷한 텍스트 조각이 비슷한 벡터로 이동한다는 것입니다.",
           "hash": "f7396af47501ae2109752e37f93113ae64f0e1f15b7a584115a015b911de96bf"
-        }
-      },
-      {
-        "id": "semantic-search",
-        "relation": "concept_explanation",
-        "reason": "회상에 쓰이는 임베딩 검색의 기본 개념과, 키워드 매칭 대신 의미를 바탕으로 찾는 원리를 설명합니다.",
-        "sourceEvidence": {
-          "articleId": "agent-memory-recall",
-          "blockId": "[\"tldr\",1]",
-          "anchor": "tldr",
-          "quote": "회상을 바꿨다. 이전에는 라우터가 회상이라고 판단할 때만 글자 2-gram으로 찾고 기억 1,200자를 관련도와 상관없이 모든 답에 붙였다. 지금은 SQL 범위 조건을 먼저 건 뒤 웹 조사나 쓰기가 섞이지 않은 답 요청마다 글자와 임베딩 점수를 합쳐 하한을 넘는 기억만 넣고, 늘 붙는 기억은 사람이 직접 말한 부탁과 오늘 새로 기억한 것(400자)만 남겼다.",
-          "hash": "b3727f87b20c4d10c2c703d7eef2b600368fdc1ab0f54d6cc6c3d05216f8f15a"
-        },
-        "targetEvidence": {
-          "articleId": "semantic-search",
-          "blockId": "[\"how-to-search-using-text-embedding\",1]",
-          "anchor": "how-to-search-using-text-embedding",
-          "quote": "임베딩은 각 문장에 숫자 목록인 벡터를 할당하는 방식입니다. Embedding의 가장 중요한 요소는 바로 텍스트 조각에 더 비슷한 vetor를 할당하는 것입니다. 예를들어 \"Hello, how are you?\" 문장과 \"Hi, what's up?\" 문장을 매우 유사한 수의 리스트 데이터가 할당될 것인데 반해, \"Tomorrow is Friday\" 문장과는 이전 문장과 다르게 꽤 다른 수의 리스트 데이터가 할당될 것입니다.",
-          "hash": "01d74c7cd003fae5b5348d8f7d0d1c57c1086fbe52d87c425f1661db9de991b8"
-        }
-      },
-      {
-        "id": "searchswarm",
-        "relation": "related_method",
-        "reason": "두 글 모두 에이전트의 장기 작업을 위해 관련 정보만 문맥에 담는 접근을 다루며, SearchSwarm은 brief와 report를 활용합니다.",
-        "sourceEvidence": {
-          "articleId": "agent-memory-recall",
-          "blockId": "[null,2]",
-          "anchor": null,
-          "quote": "이 글은 같은 에이전트의 장기 기억을 다룬다. 에이전트는 사람이 말한 취향, 사실, 부탁을 기억으로 저장하고 다음 대화에서 꺼내 쓴다. Anthropic은 최근 에이전트 기억의 구성 요소를 정리한 글(참고 4)에서 무언가를 기억으로 적어 두는 일 자체를 하나의 예측으로 본다. 규칙이나 확인한 사실을 남기는 것은 다음 세션에서 그 내용이 다시 필요하리라고 예측하는 일이고, 그렇다면 회상은 그 예측이 맞는 순간을 골라 기억을 꺼내는 일이다. 이 꺼내는 쪽, 곧 회상이 이번 작업의 대상이다. 이전 회상은 글자가 겹쳐야만 기억을 찾았고, 그 대신 관련도와 무관한 기억 1,200자를 모든 답에 붙였다. 이것을 범위 조건을 먼저 건 뒤 글자와 말뜻(임베딩)을 함께 보는 회상으로 바꿨다.",
-          "hash": "3d15866286a9803dacc13c3a00328de5b68c71e9649cc0b51d7b8d3dc2f5e7c5"
-        },
-        "targetEvidence": {
-          "articleId": "searchswarm",
-          "blockId": "[\"main-distributes-sub-executes\",2]",
-          "anchor": "main-distributes-sub-executes",
-          "quote": "흥미로운 관점은 이 구조가 multi-agent가 아니라 single-agent context management라는 것. subagent는 별도 모델이 아니라 동일 모델을 fresh context로 다시 부른 것이며, brief와 report는 모두 모델이 생성함. 즉 고정 규칙 기반의 truncation/summarization 대신, 모델이 생성한 brief·report를 content-aware compression으로 사용해 스스로 context를 더 똑똑하게 관리하는 셈. 덕분에 기존 context 관리 기법들과 동일 선상에서 공정한 비교가 가능함.",
-          "hash": "5e3ce7553c22a1489d9e82acccab91065d9b6e9600134e5aa33ad8d6a19fc2ba"
         }
       }
     ]

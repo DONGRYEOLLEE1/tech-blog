@@ -28,7 +28,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "6202177203de2a8780e8c1ec8233816bce77cde0f124080283bd04233bc499bb",
+    "inputHash": "ded3dcc428db21d70ff2665e4037ed13eb7596518eb9d7b6aabccf96850e8b12",
     "status": "verified",
     "candidates": [
       {
@@ -201,16 +201,16 @@
         ]
       },
       {
-        "id": "faster-r-cnn",
+        "id": "dora",
         "sourceBlocks": [
-          "[\"abstract\",1]",
-          "[\"lstm에-relu함수가-잘-어울릴-수-있다\",3]",
-          "[\"bptt를-보완한-truncated-bptt\",1]"
+          "[\"abstract\",4]",
+          "[\"1-peephole-connection\",1]",
+          "[\"lstm에-relu함수가-잘-어울릴-수-있다\",3]"
         ],
         "targetBlocks": [
-          "[\"abstract\",3]",
-          "[\"의의\",3]",
-          "[\"preview\",3]"
+          "[\"weight-decomposition-analysis\",1]",
+          "[\"weight-decomposed-low-rank-adaptation\",2]",
+          "[\"introduction\",1]"
         ]
       },
       {
@@ -231,7 +231,7 @@
       {
         "id": "elmo",
         "relation": "related_method",
-        "reason": "ELMO가 여러 층의 BiLSTM으로 문맥 정보를 반영한 단어 표현을 만드는 방식을 살펴볼 수 있습니다.",
+        "reason": "LSTM의 게이트와 상태 구조를 살펴본 뒤, 여러 층의 BiLSTM을 언어 모델에 적용하고 hidden state를 조합하는 방법을 배울 수 있습니다.",
         "sourceEvidence": {
           "articleId": "lstm",
           "blockId": "[\"abstract\",3]",

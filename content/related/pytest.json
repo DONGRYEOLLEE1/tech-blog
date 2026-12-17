@@ -28,7 +28,7 @@
     "review": []
   },
   "entry": {
-    "inputHash": "1ec5e484a25af501ada6180bfdd7d9a5e8411a25804d46c0d8ad2532fa00ada6",
+    "inputHash": "6fb13658373f672fb6b59593c29611adbeb068b92c31f906be3f44934fcab028",
     "status": "verified",
     "candidates": [
       {
@@ -55,6 +55,19 @@
           "[\"enumerate\",1]",
           "[\"장점\",1]",
           "[\"예시\",16]"
+        ]
+      },
+      {
+        "id": "agent-delete-approval",
+        "sourceBlocks": [
+          "[null,1]",
+          "[\"주요-특징\",2]",
+          "[\"주요-특징\",3]"
+        ],
+        "targetBlocks": [
+          "[\"setup\",2]",
+          "[\"results\",1]",
+          "[\"conclusion\",6]"
         ]
       },
       {
@@ -149,19 +162,6 @@
         ]
       },
       {
-        "id": "python-venv-troubleshooting",
-        "sourceBlocks": [
-          "[\"주요-특징\",7]",
-          "[null,1]",
-          "[\"주요-특징\",9]"
-        ],
-        "targetBlocks": [
-          "[\"해결\",1]",
-          "[\"issue\",4]",
-          "[\"env\",2]"
-        ]
-      },
-      {
         "id": "rnn",
         "sourceBlocks": [
           "[\"주요-특징\",1]",
@@ -175,16 +175,16 @@
         ]
       },
       {
-        "id": "lora-finetuning",
+        "id": "python-venv-troubleshooting",
         "sourceBlocks": [
-          "[\"주요-특징\",11]",
+          "[\"주요-특징\",7]",
           "[null,1]",
-          "[\"주요-특징\",23]"
+          "[\"주요-특징\",9]"
         ],
         "targetBlocks": [
-          "[\"dataset\",1]",
-          "[\"envs\",1]",
-          "[\"model\",3]"
+          "[\"해결\",1]",
+          "[\"issue\",4]",
+          "[\"env\",2]"
         ]
       },
       {
@@ -201,16 +201,16 @@
         ]
       },
       {
-        "id": "agent-latency-harness",
+        "id": "lora-finetuning",
         "sourceBlocks": [
-          "[\"주요-특징\",9]",
+          "[\"주요-특징\",11]",
           "[null,1]",
-          "[\"주요-특징\",8]"
+          "[\"주요-특징\",23]"
         ],
         "targetBlocks": [
-          "[\"closing\",6]",
-          "[\"limitations\",7]",
-          "[\"result-all\",1]"
+          "[\"dataset\",1]",
+          "[\"envs\",1]",
+          "[\"model\",3]"
         ]
       },
       {
@@ -231,7 +231,7 @@
       {
         "id": "python-assert",
         "relation": "related_method",
-        "reason": "pytest 테스트의 조건 확인에 쓰이는 assert가 값을 보증하고 조건을 검사하는 방법을 보여줍니다.",
+        "reason": "pytest의 실패 예시에서 assert로 조건을 검사하는 방식을 보여 주며, assert가 값의 조건을 보증하는 목적과 사용법을 더 알아볼 수 있습니다.",
         "sourceEvidence": {
           "articleId": "pytest",
           "blockId": "[\"주요-특징\",6]",

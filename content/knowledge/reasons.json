@@ -28,12 +28,20 @@
   },
   "agent-latency-harness": {
     "inference-server": "모델을 서빙하는 쪽에서 TTFT와 처리량을 백분위로 잰 기록이라, 이 글이 요청 경로에서 줄인 지연과 모델 호출 한 번에 드는 지연을 나눠 볼 수 있습니다.",
-    "agent-memory-recall": "같은 에이전트의 후속 글로, 이 글의 벤치마크에 없던 기억 회상 품질을 사전 가설과 합성 데이터로 따로 잰 기록입니다."
+    "agent-memory-recall": "같은 에이전트의 후속 글로, 이 글의 벤치마크에 없던 기억 회상 품질을 사전 가설과 합성 데이터로 따로 잰 기록입니다.",
+    "agent-delete-approval": "같은 에이전트의 후속 글로, 일정 삭제를 사람의 승인 뒤로 옮기고 화면 이벤트를 AG-UI로 바꾼 과정과 실패 상황 시험을 볼 수 있습니다."
   },
   "searchswarm": {
     "k-browsecomp": "두 연구 모두 BrowseComp을 평가에 포함하므로, deep research 에이전트의 평가 설정과 한국어 웹 브라우징 벤치마크를 비교해 볼 수 있습니다."
   },
   "speculative-decoding-paper": {
     "dflash": "두 글 모두 초안 토큰을 만들고 target model이 병렬로 검증하는 speculative decoding을 다루며, DFlash는 초안까지 diffusion으로 한 번에 만드는 방식을 설명합니다."
+  },
+  "agent-delete-approval": {
+    "agent-latency-harness": "같은 에이전트의 첫 글로, 이번에 AG-UI로 바꾼 화면 이벤트가 처음에 어떤 요청 경로와 스트리밍 구조에서 나왔는지 볼 수 있습니다.",
+    "agent-memory-recall": "같은 에이전트의 앞선 글로, 실제 사용 기록 대신 합성 데이터로 기억 회상 품질을 측정한 방법을 이 글의 실패 상황 시험과 비교해 볼 수 있습니다."
+  },
+  "agent-memory-recall": {
+    "agent-delete-approval": "같은 에이전트의 다음 글로, 일정을 지우기 전에 사람의 승인을 받게 만들고 안전장치를 하나씩 빼며 시험한 기록입니다."
   }
 }
